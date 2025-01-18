@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { FaGoogle } from "react-icons/fa";
+import { FaFacebook } from "react-icons/fa";
 
 function Register() {
   return (
@@ -70,11 +72,29 @@ function Register() {
                 to="/login">
                 Sign In
               </Link>
-              {/* <a
-                className="text-sm font-bold"
-                href="/login">
-                Sign In
-              </a> */}
+            </div>
+
+            {/* Line for separation */}
+            <div className="w-full flex justify-center items-center mb-3">
+              <div className="w-[45%] bg-slate-700 h-[1px]"></div>
+              <div className="w-[10%] flex justify-center items-center">
+                <span className="pb-1">or</span>
+              </div>
+              <div className="w-[45%] bg-slate-700 h-[1px]"></div>
+            </div>
+
+            {/* React Icons for */}
+            <div className="flex justify-center items-center gap-3">
+              <div className="w-[135px] h-[35px] flex rounded-md bg-orange-700 shadow-lg hover: shadow-orange-700/50 justify-center cursor-pointer items-center overflow-hidden">
+                <span>
+                  <FaGoogle />
+                </span>
+              </div>
+              <div className="w-[135px] h-[35px] flex rounded-md bg-blue-700 shadow-lg hover: shadow-blue-700/50 justify-center cursor-pointer items-center overflow-hidden">
+                <span>
+                  <FaFacebook />
+                </span>
+              </div>
             </div>
           </form>
         </div>
