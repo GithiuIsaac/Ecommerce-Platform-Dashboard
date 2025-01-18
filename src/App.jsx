@@ -1,9 +1,16 @@
-export default function App() {
+import { useState } from "react";
+import Router from "./router/Router";
+import publicRoutes from "./router/routes/publicRoutes";
+
+function App() {
+  const [allRoutes, setAllRoutes] = useState([...publicRoutes]);
+  // Display all routes
+  console.log(allRoutes);
   return (
-    <>
-      <h1 className="text-3xl font-bold underline text-center">
-        Darware Systems!
-      </h1>
-    </>
+    <div>
+      <Router allRoutes={allRoutes} />
+    </div>
   );
 }
+
+export default App;
