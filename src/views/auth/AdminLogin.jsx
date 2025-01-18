@@ -15,6 +15,7 @@ function AdminLogin() {
   // Submit user input
   function handleSubmit(e) {
     e.preventDefault();
+    console.log(state);
   }
 
   return (
@@ -28,9 +29,7 @@ function AdminLogin() {
             <div className="w-[180px] h-[50px]">
               <img
                 className="w-full h-full"
-                // src="../../public/images/logo.png"
                 src="/images/logo.png"
-                // src="http://localhost:5173/images/logo.png"
                 alt="Logo"
               />
             </div>
