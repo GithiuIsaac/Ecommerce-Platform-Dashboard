@@ -5,6 +5,7 @@ import { lazy } from "react";
 const Login = lazy(() => import("../../views/auth/Login"));
 // import Register from "../../views/auth/Register";
 const Register = lazy(() => import("../../views/auth/Register"));
+const AdminLogin = lazy(() => import("../../views/auth/AdminLogin"));
 
 const publicRoutes = [
   {
@@ -14,6 +15,10 @@ const publicRoutes = [
   {
     path: "/register",
     element: <Register />,
+  },
+  {
+    path: "/admin/login",
+    element: <AdminLogin />,
   },
 ];
 
