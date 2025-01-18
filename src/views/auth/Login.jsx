@@ -1,8 +1,25 @@
 import { Link } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import { FaFacebook } from "react-icons/fa";
+import { useState } from "react";
 
 function Login() {
+  const [state, setState] = useState({
+    email: "",
+    password: "",
+  });
+
+  // Handle user input
+  function handleInput(e) {
+    setState({ ...state, [e.target.name]: e.target.value });
+  }
+
+  // Submit user input
+  function handleSubmit(e) {
+    e.preventDefault();
+    console.log(state);
+  }
+
   return (
     <div className="min-w-screen min-h-screen bg-[#cdcae9] flex justify-center items-center">
       <div className="w-[350px] text-[#ffffff] p-2">
@@ -12,12 +29,14 @@ function Login() {
             Please sign in to your account
           </p>
 
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="flex flex-col w-full gap-1 mb-3">
               <label htmlFor="email">Email</label>
               <input
+                onChange={handleInput}
+                value={state.email}
                 className="px-3 py-2 outline-none border border-slate-700 bg-transparent rounded-md"
-                type="text"
+                type="email"
                 name="email"
                 placeholder="Email"
                 id="email"
@@ -28,6 +47,8 @@ function Login() {
             <div className="flex flex-col w-full gap-1 mb-3">
               <label htmlFor="password">Password</label>
               <input
+                onChange={handleInput}
+                value={state.password}
                 className="px-3 py-2 outline-none border border-slate-700 bg-transparent rounded-md"
                 type="password"
                 name="password"
