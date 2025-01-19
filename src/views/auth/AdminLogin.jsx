@@ -1,7 +1,9 @@
-import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import { useState } from "react";
+import { admin_login } from "../../store/Reducers/authReducer";
 
 function AdminLogin() {
+  const dispatch = useDispatch();
   const [state, setState] = useState({
     email: "",
     password: "",
@@ -15,7 +17,8 @@ function AdminLogin() {
   // Submit user input
   function handleSubmit(e) {
     e.preventDefault();
-    console.log(state);
+    dispatch(admin_login(state));
+    // console.log(state);
   }
 
   return (
