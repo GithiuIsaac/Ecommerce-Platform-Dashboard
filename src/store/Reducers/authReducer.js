@@ -10,7 +10,9 @@ export const admin_login = createAsyncThunk(
         withCredentials: true,
       });
       console.log(data);
-    } catch (error) {}
+    } catch (error) {
+      console.log(error.response.data);
+    }
   }
 );
 
@@ -23,7 +25,20 @@ export const authReducer = createSlice({
     userInfo: "",
   },
   reducers: {},
-  extraReducers: () => {},
+  extraReducers: (builder) => {
+    builder.addCase(admin_login.pending, (state, { payload }) => {
+      state.loader = true;
+    });
+    // .addCase(admin_login.fulfilled, (state, action) => {
+    //   state.loader = false;
+    //   state.successMessage = action.payload.message;
+    //   state.userInfo = action.payload.userInfo;
+    // })
+    // .addCase(admin_login.rejected, (state, action) => {
+    //   state.loader = false;
+    //   state.errorMessage = action.payload.message;
+    // });
+  },
 });
 
 export default authReducer.reducer;
