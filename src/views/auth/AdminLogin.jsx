@@ -1,9 +1,13 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import { admin_login } from "../../store/Reducers/authReducer";
+import { PropagateLoader } from "react-spinners";
 
 function AdminLogin() {
   const dispatch = useDispatch();
+
+  const { loader } = useSelector((state) => state.auth);
+
   const [state, setState] = useState({
     email: "",
     password: "",
@@ -77,8 +81,10 @@ function AdminLogin() {
               <label htmlFor="checkbox">Remember Me</label>
             </div>
 
-            <button className="bg-slate-800 w-full hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3">
-              Log In
+            <button
+              disabled={loader ? true : false}
+              className="bg-slate-800 w-full hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3">
+              {loader ? <PropagateLoader /> : "Login"}
             </button>
           </form>
         </div>
