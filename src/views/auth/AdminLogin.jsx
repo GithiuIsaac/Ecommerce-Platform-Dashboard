@@ -1,12 +1,18 @@
 import { useDispatch, useSelector } from "react-redux";
-import { useState } from "react";
-import { admin_login } from "../../store/Reducers/authReducer";
+import { useEffect, useState } from "react";
+import { admin_login, messageClear } from "../../store/Reducers/authReducer";
 import { PropagateLoader } from "react-spinners";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 function AdminLogin() {
   const dispatch = useDispatch();
 
-  const { loader } = useSelector((state) => state.auth);
+  const navigate = useNavigate();
+
+  const { loader, errorMessage, successMessage } = useSelector(
+    (state) => state.auth
+  );
 
   const [state, setState] = useState({
     email: "",
@@ -24,6 +30,27 @@ function AdminLogin() {
     dispatch(admin_login(state));
     // console.log(state);
   }
+
+  const overrideStyle = {
+    display: "flex",
+    margin: "0 auto",
+    height: "24px",
+    justifyContent: "center",
+    alignItem: "center",
+  };
+
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+      // Redirect the admin user on successful login
+      navigate("/");
+    }
+  }, [dispatch, errorMessage, navigate, successMessage]);
 
   return (
     <div className="min-w-screen min-h-screen bg-[#cdcae9] flex justify-center items-center">
@@ -84,7 +111,14 @@ function AdminLogin() {
             <button
               disabled={loader ? true : false}
               className="bg-slate-800 w-full hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3">
-              {loader ? <PropagateLoader /> : "Login"}
+              {loader ? (
+                <PropagateLoader
+                  cssOverride={overrideStyle}
+                  color="#fff"
+                />
+              ) : (
+                "Login"
+              )}
             </button>
           </form>
         </div>
