@@ -10,6 +10,7 @@ function App() {
 
   useEffect(() => {
     const routes = getRoutes();
+    setAllRoutes([...allRoutes, routes]);
     console.log(routes);
   }, []);
   return (
