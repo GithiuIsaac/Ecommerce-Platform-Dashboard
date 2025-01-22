@@ -6,12 +6,12 @@ import { getRoutes } from "./router/routes";
 function App() {
   const [allRoutes, setAllRoutes] = useState([...publicRoutes]);
   // Display all routes
-  console.log(allRoutes);
+  // console.log(allRoutes);
 
   useEffect(() => {
     const routes = getRoutes();
     setAllRoutes([...allRoutes, routes]);
-    console.log(routes);
+    // console.log(routes);
   }, []);
   return (
     <div>
