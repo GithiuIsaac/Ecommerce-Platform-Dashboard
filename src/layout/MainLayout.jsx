@@ -1,7 +1,11 @@
+import { Outlet } from "react-router-dom";
+
 function MainLayout() {
   return (
     <div>
-      <h1>MainLayout</h1>
+      <h1>
+        Main Layout <Outlet />
+      </h1>
     </div>
   );
 }
