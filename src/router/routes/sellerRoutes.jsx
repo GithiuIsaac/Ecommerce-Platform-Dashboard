@@ -11,4 +11,4 @@ const sellerRoutes = [
   },
 ];
 
-export default sellerRoutes;
+export { sellerRoutes };
