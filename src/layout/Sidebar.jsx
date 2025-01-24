@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { getNav } from "../navigation";
 import { SlLogout } from "react-icons/sl";
 
-function SideBar() {
+function SideBar({ showSidebar, setShowSidebar }) {
   // Get current path name from the route
   const { pathname } = useLocation();
   // console.log("Path Name: " + pathname);
@@ -16,10 +16,15 @@ function SideBar() {
 
   return (
     <div>
-      {/* <h1>SideBar</h1> */}
-      <div></div>
       <div
-        className={`w-[260px] fixed bg-[#b5b8ef] z-50 top-0 h-screen shadow-[0_0_15px_0_rgb(34_41_47_/_5%)] transition-all`}>
+        onClick={() => setShowSidebar(false)}
+        className={`fixed duration-200 ${
+          !showSidebar ? "invisible" : "visible"
+        } w-screen h-screen bg-[#22292f80] top-0 left-0 z-10`}></div>
+      <div
+        className={`w-[260px] fixed bg-[#b5b8ef] z-50 top-0 h-screen shadow-[0_0_15px_0_rgb(34_41_47_/_5%)] transition-all ${
+          showSidebar ? "left-0" : "-left-[260px] lg:left-0"
+        }`}>
         <div className="h-[70px] flex justify-center items-center">
           <Link
             to="/"
