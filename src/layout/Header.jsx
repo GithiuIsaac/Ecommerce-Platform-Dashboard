@@ -8,7 +8,7 @@ function Header({ showSidebar, setShowSidebar }) {
           <h1>Header Section</h1>
           <div
             onClick={() => setShowSidebar(!showSidebar)}
-            className="w-[35px] flex lg:hidden">
+            className="w-[35px] flex lg:hidden h-[35px] rounded-sm bg-indigo-500 shadow-lg hover:shadow-indigo-500/50 justify-center items-center cursor-pointer">
             <span>
               <FaList />
             </span>
