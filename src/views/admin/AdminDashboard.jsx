@@ -131,6 +131,7 @@ function AdminDashboard() {
         </div>
       </div>
 
+      {/* Chart Section */}
       <div className="w-full flex flex-wrap mt-7">
         <div className="w-full lg:w-7/12 lg:pr-3">
           <div className="w-full bg-[#6a5fdf] p-4 rounded-md">
@@ -143,10 +144,11 @@ function AdminDashboard() {
           </div>
         </div>
 
+        {/* Recent Seller Messages Section */}
         <div className="w-full lg:w-5/12 lg:pl-4 mt-6 lg:mt-0">
           <div className="w-full bg-[#6a5fdf] p-4 rounded-md text-[#d0d2d6]">
             <div className="flex justify-between items-center">
-              <h2 className="font-semibold text-lg text-[#d0d2d6] pb-3">
+              <h2 className="font-semibold text-lg text-[#d0d2d6] pb-0">
                 Recent Seller Messages
               </h2>
               <Link className="font-semibold text-sm text-[#d0d2d6]">
@@ -217,6 +219,80 @@ function AdminDashboard() {
               </ol>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Recent Orders Section */}
+      <div className="w-full p-4 bg-[#6a5fdf] rounded-md mt-6">
+        <div className="flex justify-between items-center">
+          <h2 className="font-semibold text-lg text-[#d0d2d6] pb-3">
+            Recent Orders
+          </h2>
+          <Link className="font-semibold text-sm text-[#d0d2d6]">View All</Link>
+        </div>
+
+        {/* Recent Orders Table */}
+        <div className="relative overflow-x-auto">
+          <table className="w-full text-sm text-left text-[#d0d2d6]">
+            <thead className="text-sm text-[#d0d2d6] uppercase border-b border-slate-700">
+              <tr>
+                <th
+                  scope="col"
+                  className="py-3 px-4">
+                  Order Id
+                </th>
+                <th
+                  scope="col"
+                  className="py-3 px-4">
+                  Price
+                </th>
+                <th
+                  scope="col"
+                  className="py-3 px-4">
+                  Payment Status
+                </th>
+                <th
+                  scope="col"
+                  className="py-3 px-4">
+                  Order Status
+                </th>
+                <th
+                  scope="col"
+                  className="py-3 px-4">
+                  Active
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td
+                  scope="row"
+                  className="py-3 px-4 font-medium whitespace-nowrap">
+                  #34344
+                </td>
+                <td
+                  scope="row"
+                  className="py-3 px-4 font-medium whitespace-nowrap">
+                  KES. 45,000
+                </td>
+                <td
+                  scope="row"
+                  className="py-3 px-4 font-medium whitespace-nowrap">
+                  Pending
+                </td>
+                <td
+                  scope="row"
+                  className="py-3 px-4 font-medium whitespace-nowrap">
+                  Pending
+                </td>
+                <td
+                  scope="row"
+                  className="py-3 px-4 font-medium whitespace-nowrap">
+                  View
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
