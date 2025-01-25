@@ -264,33 +264,35 @@ function AdminDashboard() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td
-                  scope="row"
-                  className="py-3 px-4 font-medium whitespace-nowrap">
-                  #34344
-                </td>
-                <td
-                  scope="row"
-                  className="py-3 px-4 font-medium whitespace-nowrap">
-                  KES. 45,000
-                </td>
-                <td
-                  scope="row"
-                  className="py-3 px-4 font-medium whitespace-nowrap">
-                  Pending
-                </td>
-                <td
-                  scope="row"
-                  className="py-3 px-4 font-medium whitespace-nowrap">
-                  Pending
-                </td>
-                <td
-                  scope="row"
-                  className="py-3 px-4 font-medium whitespace-nowrap">
-                  View
-                </td>
-              </tr>
+              {[1, 2, 3, 4, 5].map((data, index) => (
+                <tr key={index}>
+                  <td
+                    scope="row"
+                    className="py-3 px-4 font-medium whitespace-nowrap">
+                    #34344
+                  </td>
+                  <td
+                    scope="row"
+                    className="py-3 px-4 font-medium whitespace-nowrap">
+                    KES. 45,000
+                  </td>
+                  <td
+                    scope="row"
+                    className="py-3 px-4 font-medium whitespace-nowrap">
+                    Pending
+                  </td>
+                  <td
+                    scope="row"
+                    className="py-3 px-4 font-medium whitespace-nowrap">
+                    Pending
+                  </td>
+                  <td
+                    scope="row"
+                    className="py-3 px-4 font-medium whitespace-nowrap">
+                    <Link>View</Link>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
