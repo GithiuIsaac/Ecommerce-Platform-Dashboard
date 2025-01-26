@@ -43,19 +43,13 @@ function Orders() {
                 <div className="py-3 w-[25%] font-medium whitespace-nowrap">
                   #34344
                 </div>
-                <div className="py-3 w-[13%] font-medium whitespace-nowrap">
-                  KES. 45,000
-                </div>
-                <div className="py-3 w-[18%] font-medium whitespace-nowrap">
-                  Pending
-                </div>
-                <div className="py-3 w-[18%] font-medium whitespace-nowrap">
-                  Pending
-                </div>
-                <div className="py-3 w-[18%] font-medium whitespace-nowrap">
+                <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                <div className="py-3 w-[18%] font-medium">Pending</div>
+                <div className="py-3 w-[18%] font-medium">Pending</div>
+                <div className="py-3 w-[18%] font-medium">
                   <Link>View</Link>
                 </div>
-                <div className="py-3 w-[8%] font-medium whitespace-nowrap">
+                <div className="py-3 w-[8%] font-medium">
                   <FaArrowDownWideShort />
                 </div>
               </div>
