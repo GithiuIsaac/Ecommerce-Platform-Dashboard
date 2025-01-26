@@ -83,12 +83,144 @@ function Orders() {
                 </div>
               </div>
             </div>
+
+            <div className="text-[#d0d2d6]">
+              <div className="flex justify-between items-start border-b border-slate-700">
+                <div className="py-3 px-2 w-[25%] font-medium whitespace-nowrap">
+                  #34344
+                </div>
+                <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                <div className="py-3 w-[18%] font-medium">Pending</div>
+                <div className="py-3 w-[18%] font-medium">Pending</div>
+                <div className="py-3 w-[18%] font-medium">
+                  <Link>View</Link>
+                </div>
+                <div
+                  onClick={(event) => setShowOrder(!showOrder)}
+                  className="py-3 w-[8%] font-medium cursor-pointer">
+                  <FaArrowDownWideShort />
+                </div>
+              </div>
+
+              {/* More Order Info */}
+              <div
+                className={
+                  showOrder
+                    ? "block border-b border-slate-700 bg-[#8288ed]"
+                    : "hidden"
+                }>
+                <div className="flex justify-start items-start border-b border-slate-700">
+                  <div className="py-3 pl-6 w-[25%] font-medium whitespace-nowrap">
+                    #34344
+                  </div>
+                  <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                </div>
+
+                <div className="flex justify-start items-start border-b border-slate-700">
+                  <div className="py-3 pl-6 w-[25%] font-medium whitespace-nowrap">
+                    #34344
+                  </div>
+                  <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-[#d0d2d6]">
+              <div className="flex justify-between items-start border-b border-slate-700">
+                <div className="py-3 px-2 w-[25%] font-medium whitespace-nowrap">
+                  #34344
+                </div>
+                <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                <div className="py-3 w-[18%] font-medium">Pending</div>
+                <div className="py-3 w-[18%] font-medium">Pending</div>
+                <div className="py-3 w-[18%] font-medium">
+                  <Link>View</Link>
+                </div>
+                <div
+                  onClick={(event) => setShowOrder(!showOrder)}
+                  className="py-3 w-[8%] font-medium cursor-pointer">
+                  <FaArrowDownWideShort />
+                </div>
+              </div>
+
+              {/* More Order Info */}
+              <div
+                className={
+                  showOrder
+                    ? "block border-b border-slate-700 bg-[#8288ed]"
+                    : "hidden"
+                }>
+                <div className="flex justify-start items-start border-b border-slate-700">
+                  <div className="py-3 pl-6 w-[25%] font-medium whitespace-nowrap">
+                    #34344
+                  </div>
+                  <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                </div>
+
+                <div className="flex justify-start items-start border-b border-slate-700">
+                  <div className="py-3 pl-6 w-[25%] font-medium whitespace-nowrap">
+                    #34344
+                  </div>
+                  <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-[#d0d2d6]">
+              <div className="flex justify-between items-start border-b border-slate-700">
+                <div className="py-3 px-2 w-[25%] font-medium whitespace-nowrap">
+                  #34344
+                </div>
+                <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                <div className="py-3 w-[18%] font-medium">Pending</div>
+                <div className="py-3 w-[18%] font-medium">Pending</div>
+                <div className="py-3 w-[18%] font-medium">
+                  <Link>View</Link>
+                </div>
+                <div
+                  onClick={(event) => setShowOrder(!showOrder)}
+                  className="py-3 w-[8%] font-medium cursor-pointer">
+                  <FaArrowDownWideShort />
+                </div>
+              </div>
+
+              {/* More Order Info */}
+              <div
+                className={
+                  showOrder
+                    ? "block border-b border-slate-700 bg-[#8288ed]"
+                    : "hidden"
+                }>
+                <div className="flex justify-start items-start border-b border-slate-700">
+                  <div className="py-3 pl-6 w-[25%] font-medium whitespace-nowrap">
+                    #34344
+                  </div>
+                  <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                </div>
+
+                <div className="flex justify-start items-start border-b border-slate-700">
+                  <div className="py-3 pl-6 w-[25%] font-medium whitespace-nowrap">
+                    #34344
+                  </div>
+                  <div className="py-3 w-[13%] font-medium">KES. 45,000</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                  <div className="py-3 w-[18%] font-medium">Pending</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      <h1>Orders</h1>
-      <p>Orders page</p>
     </div>
   );
 }
