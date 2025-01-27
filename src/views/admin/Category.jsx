@@ -4,6 +4,7 @@ import { MdOutlineDeleteForever } from "react-icons/md";
 
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
+import { FaEdit } from "react-icons/fa";
 
 function Category() {
   const [perPage, setPerPage] = useState(5);
@@ -40,12 +41,12 @@ function Category() {
                     <th
                       scope="col"
                       className="py-3 px-4">
-                      Category Image
+                      Image
                     </th>
                     <th
                       scope="col"
                       className="py-3 px-4">
-                      Category Name
+                      Name
                     </th>
                     <th
                       scope="col"
@@ -59,24 +60,34 @@ function Category() {
                     <tr key={index}>
                       <td
                         scope="row"
-                        className="py-3 px-4 font-medium whitespace-nowrap">
+                        className="py-1 px-4 font-medium whitespace-nowrap">
                         {data}
                       </td>
                       <td
                         scope="row"
-                        className="py-3 px-4 font-medium whitespace-nowrap">
-                        Image
+                        className="py-1 px-4 font-medium whitespace-nowrap">
+                        <img
+                          className="w-[45px] h-[45px]"
+                          src={`/images/category/${data}.jpg`}
+                        />
                       </td>
                       <td
                         scope="row"
-                        className="py-3 px-4 font-medium whitespace-nowrap">
+                        className="py-1 px-4 font-medium whitespace-nowrap">
                         Sports
                       </td>
                       <td
                         scope="row"
-                        className="py-3 px-4 font-medium whitespace-nowrap">
-                        <RiEditBoxLine />
-                        <MdOutlineDeleteForever />
+                        className="py-1 px-4 font-medium whitespace-nowrap">
+                        <div className="flex justify-start items-center gap-4">
+                          <Link className="p-[6px] bg-yellow-500 rounded hover:shadow-lg hover:shadow-yellow-500/50">
+                            <RiEditBoxLine />
+                          </Link>
+
+                          <Link className="p-[6px] bg-red-500 rounded hover:shadow-lg hover:shadow-red-500/50">
+                            <MdOutlineDeleteForever />
+                          </Link>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -87,7 +98,7 @@ function Category() {
         </div>
 
         {/* Add New Category Section */}
-        <div className="w-full lg:w-5/12 lg:pl-2">
+        <div className="w-full lg:w-5/12 lg:pl-2 mt-6 lg:mt-0">
           <div className="w-full bg-[#6a5fdf] p-4 rounded-md text-[#d0d2d6]">
             <div className="flex justify-center items-center">
               <h2 className="font-semibold text-lg text-[#d0d2d6] pb-0">
