@@ -110,12 +110,37 @@ function Category() {
         </div>
 
         {/* Add New Category Section */}
-        <div className="w-full lg:w-5/12 lg:pl-2 mt-6 lg:mt-0">
+        {/* <div className="w-full lg:w-5/12 lg:pl-2 mt-6 lg:mt-0">
           <div className="w-full bg-[#6a5fdf] p-4 rounded-md text-[#d0d2d6]">
             <div className="flex justify-center items-center">
               <h2 className="font-semibold text-lg text-[#d0d2d6] pb-0">
                 Add Category
               </h2>
+            </div>
+          </div>
+        </div> */}
+        <div
+          className={`w-[320px] lg:w-5/12 translate-x-0 lg:relative lg:right-0 fixed ${
+            showOrder ? "right-0" : "-right-[340px]"
+          } z-20 top-0 transition-all duration-500
+        }`}>
+          <div className="w-full pl-5">
+            <div className="bg-[#6a5fdf] h-screen lg:h-auto px-3 py-2 lg:rounded-md text-[#d0d2d6]">
+              <h1 className="text-[#d0d2d6] font-semibold text-xl mb-4 mt-2 w-full text-center">
+                Add Category
+              </h1>
+              <form>
+                <div className="flex flex-col w-full gap-1 mt-5 mb-0">
+                  <label htmlFor="name">Category Name</label>
+                  <input
+                    className="px-4 py-2 mt-3 focus:border-indigo-500 focus:bg-white outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-black"
+                    type="text"
+                    id="category_name"
+                    name="category_name"
+                    placeholder="Category Name"
+                  />
+                </div>
+              </form>
             </div>
           </div>
         </div>
