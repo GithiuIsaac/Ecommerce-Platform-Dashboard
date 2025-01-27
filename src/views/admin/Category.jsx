@@ -4,6 +4,7 @@ import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
 import { FaImage } from "react-icons/fa6";
+import { IoMdCloseCircle } from "react-icons/io";
 
 function Category() {
   const [perPage, setPerPage] = useState(5);
@@ -13,6 +14,16 @@ function Category() {
 
   return (
     <div className="px-2 lg:px-7 pt-5">
+      {/* Hidden "Add Category" section - To be visible on smaller screen sizes */}
+      <div className="flex lg:hidden justify-between items-center mb-5 p-4 bg-[#6a5fdf] rounded-md">
+        <h1 className="text-[#d0d2d6] font-semibold text-lg">Category</h1>
+        <button
+          onClick={() => setShowOrder(true)}
+          className="bg-red-500 shadow-lg hover:shadow-red-500/40 px-4 py-2 cursor-pointer text-white rounded-sm text-sm">
+          Add
+        </button>
+      </div>
+
       <div className="flex flex-wrap w-full">
         <div className="w-full lg:w-7/12 lg:pr-2">
           <div className="w-full p-4 bg-[#6a5fdf] rounded-md">
@@ -123,13 +134,21 @@ function Category() {
         <div
           className={`w-[320px] lg:w-5/12 translate-x-0 lg:relative lg:right-0 fixed ${
             showOrder ? "right-0" : "-right-[340px]"
-          } z-20 top-0 transition-all duration-500
+          } z-50 top-0 transition-all duration-500
         }`}>
           <div className="w-full pl-5">
             <div className="bg-[#6a5fdf] h-screen lg:h-auto px-3 py-2 lg:rounded-md text-[#d0d2d6]">
-              <h1 className="text-[#d0d2d6] font-semibold text-xl mb-3 mt-2 w-full text-center">
-                Add Category
-              </h1>
+              <div className="flex justify-between items-center mb-4">
+                <h1 className="text-[#d0d2d6] font-semibold text-xl mb-3 mt-2 w-full text-center">
+                  Add Category
+                </h1>
+
+                <div
+                  onClick={() => setShowOrder(false)}
+                  className="block lg:hidden">
+                  <IoMdCloseCircle />
+                </div>
+              </div>
               <form>
                 <div className="flex flex-col w-full gap-1 mt-2 mb-0">
                   <label htmlFor="name">Category Name</label>
