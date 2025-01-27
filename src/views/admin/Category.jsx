@@ -3,6 +3,7 @@ import { RiEditBoxLine } from "react-icons/ri";
 import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
+import { FaImage } from "react-icons/fa6";
 
 function Category() {
   const [perPage, setPerPage] = useState(5);
@@ -126,19 +127,42 @@ function Category() {
         }`}>
           <div className="w-full pl-5">
             <div className="bg-[#6a5fdf] h-screen lg:h-auto px-3 py-2 lg:rounded-md text-[#d0d2d6]">
-              <h1 className="text-[#d0d2d6] font-semibold text-xl mb-4 mt-2 w-full text-center">
+              <h1 className="text-[#d0d2d6] font-semibold text-xl mb-3 mt-2 w-full text-center">
                 Add Category
               </h1>
               <form>
-                <div className="flex flex-col w-full gap-1 mt-5 mb-0">
+                <div className="flex flex-col w-full gap-1 mt-2 mb-0">
                   <label htmlFor="name">Category Name</label>
                   <input
-                    className="px-4 py-2 mt-3 focus:border-indigo-500 focus:bg-white outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-black"
+                    className="py-2 mt-1 focus:border-indigo-500 focus:bg-white outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-black"
                     type="text"
                     id="category_name"
                     name="category_name"
                     placeholder="Category Name"
                   />
+                </div>
+
+                <div>
+                  <label
+                    className="flex my-3 justify-center items-center flex-col h-[227px] cursor-pointer border border-dashed hover:border-indigo-400 w-full border-[#d0d2d6] rounded"
+                    htmlFor="image">
+                    <span>
+                      <FaImage />
+                    </span>
+                    <span>Select Category Image</span>
+                  </label>
+                  <input
+                    className="hidden"
+                    type="file"
+                    name="image"
+                    id="image"
+                  />
+
+                  <div>
+                    <button className="bg-red-500 w-full hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 mb-1">
+                      Add Category
+                    </button>
+                  </div>
                 </div>
               </form>
             </div>
