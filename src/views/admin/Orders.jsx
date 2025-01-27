@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowDownWideShort } from "react-icons/fa6";
+import Pagination from "../Pagination";
 
 function Orders() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -219,6 +220,17 @@ function Orders() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Pagination  */}
+        <div className="w-full flex justify-end mt-4 bottom-4 right-4">
+          <Pagination
+            pageNumber={currentPage}
+            setPageNumber={setCurrentPage}
+            totalItem={50}
+            perPage={perPage}
+            showItem={3}
+          />
         </div>
       </div>
     </div>
