@@ -1,16 +1,12 @@
 import { lazy } from "react";
-// import ManageSellers from "../../views/admin/ManageSellers";
-// import PaymentRequest from "../../views/admin/PaymentRequest";
-// import Sellers from "../../views/admin/Sellers";
-// import Category from "../../views/admin/Category";
-// import Orders from "../../views/admin/Orders";
-// import AdminDashboard from "../../views/admin/AdminDashboard";
+
 const AdminDashboard = lazy(() => import("../../views/admin/AdminDashboard"));
 const Orders = lazy(() => import("../../views/admin/Orders"));
 const Category = lazy(() => import("../../views/admin/Category"));
 const Sellers = lazy(() => import("../../views/admin/Sellers"));
 const PaymentRequest = lazy(() => import("../../views/admin/PaymentRequest"));
 const ManageSellers = lazy(() => import("../../views/admin/ManageSellers"));
+const SellerRequests = lazy(() => import("../../views/admin/SellerRequests"));
 
 const adminRoutes = [
   {
@@ -47,6 +43,12 @@ const adminRoutes = [
     path: "admin/dashboard/manage-sellers",
     element: <ManageSellers />,
     // Access the ManageSellers route only as admin
+    role: "admin",
+  },
+  {
+    path: "admin/dashboard/seller-request",
+    element: <SellerRequests />,
+    // Access the SellerRequests route only as admin
     role: "admin",
   },
 ];
