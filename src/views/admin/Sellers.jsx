@@ -12,6 +12,8 @@ function Sellers() {
   return (
     <div className="px-2 lg:px-7 pt-5">
       <div className="w-full p-4 bg-[#6a5fdf] rounded-md">
+        <h2 className="font-medium text-xl text-[#d0d2d6] pb-5">Sellers</h2>
+
         <div className="flex justify-between items-center">
           <select
             onChange={(e) => setPerPage(parseInt(e.target.value))}
