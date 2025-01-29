@@ -62,7 +62,7 @@ export const allNav = [
     title: "Live Chat",
     icon: <IoMdChatbubbles />,
     role: "admin",
-    path: "/admin/dashboard/chat-seller",
+    path: "/admin/dashboard/chat-sellers",
   },
   // {
   //   id: 9,
