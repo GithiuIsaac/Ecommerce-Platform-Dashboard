@@ -5,7 +5,6 @@ import { FaCodePullRequest } from "react-icons/fa6";
 import { IoMdChatbubbles } from "react-icons/io";
 import { MdPayment } from "react-icons/md";
 import { RxDashboard } from "react-icons/rx";
-import { SlLogout } from "react-icons/sl";
 
 export const allNav = [
   {
@@ -71,4 +70,60 @@ export const allNav = [
   //   role: "admin",
   //   path: "/admin/dashboard/logout",
   // },
+  {
+    id: 10,
+    title: "Dashboard",
+    icon: <RxDashboard />,
+    role: "seller",
+    path: "/seller/dashboard",
+  },
+  {
+    id: 11,
+    title: "Add Product",
+    icon: <RxDashboard />,
+    role: "seller",
+    path: "/seller/dashboard/add-product",
+  },
+  {
+    id: 12,
+    title: "All Products",
+    icon: <RxDashboard />,
+    role: "seller",
+    path: "/seller/dashboard/products",
+  },
+  {
+    id: 13,
+    title: "Discount Products",
+    icon: <RxDashboard />,
+    role: "seller",
+    path: "/seller/dashboard/discount-product",
+  },
+  {
+    id: 14,
+    title: "Orders",
+    icon: <AiOutlineShoppingCart />,
+    role: "seller",
+    path: "/seller/dashboard/orders",
+  },
+  {
+    id: 15,
+    title: "Payments",
+    icon: <MdPayment />,
+    role: "seller",
+    path: "/seller/dashboard/payments",
+  },
+  {
+    id: 16,
+    title: "Customer Chat",
+    icon: <IoMdChatbubbles />,
+    role: "seller",
+    path: "/seller/dashboard/customer-chat",
+  },
+  {
+    id: 17,
+    title: "Support Chat",
+    icon: <IoMdChatbubbles />,
+    role: "seller",
+    path: "/seller/dashboard/support-chat",
+  },
 ];
