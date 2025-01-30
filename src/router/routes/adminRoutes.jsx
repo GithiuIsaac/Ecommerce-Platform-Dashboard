@@ -9,6 +9,7 @@ const ManageSellers = lazy(() => import("../../views/admin/ManageSellers"));
 const SellerRequests = lazy(() => import("../../views/admin/SellerRequests"));
 const SellerDetails = lazy(() => import("../../views/admin/SellerDetails"));
 const ChatSeller = lazy(() => import("../../views/admin/ChatSeller"));
+const OrderDetails = lazy(() => import("../../views/admin/OrderDetails"));
 
 const adminRoutes = [
   {
@@ -62,7 +63,13 @@ const adminRoutes = [
   {
     path: "admin/dashboard/chat-sellers",
     element: <ChatSeller />,
-    // Access the SellerDetails route only as admin
+    // Access the ChatSeller route only as admin
+    role: "admin",
+  },
+  {
+    path: "admin/dashboard/order-details/:orderId",
+    element: <OrderDetails />,
+    // Access the OrderDetails route only as admin
     role: "admin",
   },
 ];
