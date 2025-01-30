@@ -9,7 +9,7 @@ function SideBar({ showSidebar, setShowSidebar }) {
   // console.log("Path Name: " + pathname);
   const [allNav, setAllNav] = useState([]);
   useEffect(() => {
-    const navs = getNav("admin");
+    const navs = getNav("seller");
     setAllNav(navs);
   }, []);
   // console.log(allNav);
