@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IoMdImages } from "react-icons/io";
+import { IoMdImages, IoMdCloseCircle } from "react-icons/io";
 import { Link } from "react-router-dom";
 
 function NewProduct() {
@@ -123,6 +123,15 @@ function NewProduct() {
       setShowImage([...tempUrl]);
       setImages([...tempImages]);
     }
+  }
+
+  // Remove already selected image
+  function removeImage(i) {
+    const filterImage = images.filter((img, index) => index !== i);
+    const filterImageUrl = showImage.filter((img, index) => index !== i);
+
+    setImages(filterImage);
+    setShowImage(filterImageUrl);
   }
 
   return (
@@ -284,7 +293,7 @@ function NewProduct() {
                   className="h-[180px] relative">
                   <label htmlFor={index}>
                     <img
-                      className="w-full h-full rounded-sm"
+                      className="w-full h-full rounded-sm cursor-grab"
                       src={img.url}
                     />
                   </label>
@@ -294,6 +303,11 @@ function NewProduct() {
                     id={index}
                     className="hidden"
                   />
+                  <span
+                    onClick={() => removeImage(index)}
+                    className="p-2 z-10 cursor-pointer bg-slate-700 hover:shadow-lg hover:shadow-slate-400/50 text-white absolute top-1 right-1 rounded-full">
+                    <IoMdCloseCircle />
+                  </span>
                 </div>
               ))}
               <label
@@ -309,7 +323,14 @@ function NewProduct() {
                 onChange={handleImage}
                 multiple
                 type="file"
-                id="image"></input>
+                id="image"
+              />
+            </div>
+
+            <div className="flex">
+              <button className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 mb-1">
+                Add Product
+              </button>
             </div>
           </form>
         </div>
