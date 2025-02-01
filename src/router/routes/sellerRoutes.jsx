@@ -9,6 +9,7 @@ const Products = lazy(() => import("../../views/seller/Products"));
 const DiscountProducts = lazy(() =>
   import("../../views/seller/DiscountProducts")
 );
+const Orders = lazy(() => import("../../views/seller/Orders"));
 
 const sellerRoutes = [
   {
@@ -39,6 +40,12 @@ const sellerRoutes = [
     path: "/seller/dashboard/discount-product",
     element: <DiscountProducts />,
     // Access the Discounted Products Dashboard as the seller
+    ability: ["seller"],
+  },
+  {
+    path: "/seller/dashboard/orders",
+    element: <Orders />,
+    // Access the Seller Orders Dashboard as the seller
     ability: ["seller"],
   },
 ];
