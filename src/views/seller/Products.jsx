@@ -3,15 +3,13 @@ import { RiEditBoxLine } from "react-icons/ri";
 import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
-import { FaImage } from "react-icons/fa6";
-import { IoMdCloseCircle } from "react-icons/io";
 import Search from "../components/Search";
+import { FaEye } from "react-icons/fa";
 
 function Products() {
   const [perPage, setPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState("");
-  const [showOrder, setShowOrder] = useState(false);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -22,10 +20,12 @@ function Products() {
         <Search
           placeholder="Search Products"
           setPerPage={setPerPage}
+          setSearchValue={setSearchValue}
+          searchValue={searchValue}
         />
 
         {/* Products Table Section */}
-        <div className="relative overflow-x-auto">
+        <div className="relative overflow-x-auto mt-5">
           <table className="w-full text-sm text-left text-[#d0d2d6]">
             <thead className="text-sm text-[#d0d2d6] uppercase border-b border-slate-700">
               <tr>
@@ -128,6 +128,10 @@ function Products() {
                     <div className="flex justify-start items-center gap-4">
                       <Link className="p-[6px] bg-yellow-500 rounded hover:shadow-lg hover:shadow-yellow-500/50">
                         <RiEditBoxLine />
+                      </Link>
+
+                      <Link className="p-[6px] bg-green-500 rounded hover:shadow-lg hover:shadow-green-500/50">
+                        <FaEye />
                       </Link>
 
                       <Link className="p-[6px] bg-red-500 rounded hover:shadow-lg hover:shadow-red-500/50">
