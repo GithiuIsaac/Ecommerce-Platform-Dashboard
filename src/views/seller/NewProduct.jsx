@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { IoMdImages } from "react-icons/io";
 import { Link } from "react-router-dom";
 
 function NewProduct() {
@@ -67,7 +68,7 @@ function NewProduct() {
     });
   }
 
-  // Search Category
+  // Search Categories
   function categorySearch(e) {
     const value = e.target.value;
     setSearchValue(value);
@@ -80,6 +81,47 @@ function NewProduct() {
         (item) => item.name.toLowerCase().indexOf(value.toLowerCase()) > -1
       );
       setAllCategories(filteredCategories);
+    }
+  }
+
+  // Save images into the state
+  const [images, setImages] = useState([]);
+  const [showImage, setShowImage] = useState([]);
+
+  // Handle multiple images
+  function handleImage(e) {
+    // e.target.files returns a FileList {0: File, 1: File, 2: File, length: 3}
+    // consisting of a list of the selected files, and the length (number of files)
+    // console.log(e.target.files);
+    const files = e.target.files;
+    const length = files.length;
+
+    if (length > 0) {
+      // If there are images, store the data in the images state
+      setImages([...images, ...files]);
+      let imageUrl = [];
+
+      for (let i = 0; i < length; i++) {
+        imageUrl.push({ url: URL.createObjectURL(files[i]) });
+      }
+
+      setShowImage([...showImage, ...imageUrl]);
+    }
+  }
+  // console.log(images);
+  // console.log(showImage);
+
+  // Change already selected image(s)
+  function changeImage(img, index) {
+    if (img) {
+      let tempUrl = showImage;
+      let tempImages = images;
+
+      tempImages[index] = img;
+      tempUrl[index] = { url: URL.createObjectURL(img) };
+
+      setShowImage([...tempUrl]);
+      setImages([...tempImages]);
     }
   }
 
@@ -222,7 +264,7 @@ function NewProduct() {
               </div>
             </div>
 
-            <div className="flex flex-col w-full gap-2 text-[#d0d2d6] mb-3 ">
+            <div className="flex flex-col w-full gap-2 text-[#d0d2d6] mb-4 ">
               <label htmlFor="description">Description</label>
               <textarea
                 className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
@@ -231,8 +273,43 @@ function NewProduct() {
                 name="description"
                 id="description"
                 placeholder="Product Description"
-                cols="8"
+                cols="6"
                 rows="4"></textarea>
+            </div>
+
+            <div className="grid lg:grid-cols-4 grid-cols-1 md:grid-cols-3 sm:grid-cols-2 sm:gap-4 md:gap-4 gap-3 w-full text-[#d0d2d6] mb-4">
+              {showImage.map((img, index) => (
+                <div
+                  key={index}
+                  className="h-[180px] relative">
+                  <label htmlFor={index}>
+                    <img
+                      className="w-full h-full rounded-sm"
+                      src={img.url}
+                    />
+                  </label>
+                  <input
+                    onChange={(e) => changeImage(e.target.files[0], index)}
+                    type="file"
+                    id={index}
+                    className="hidden"
+                  />
+                </div>
+              ))}
+              <label
+                className="flex justify-center items-center flex-col h-[180px] cursor-pointer border border-dashed hover:border-red-500 w-full text-[#d0d2d6] rounded-md"
+                htmlFor="image">
+                <span>
+                  <IoMdImages />
+                </span>
+                <span>Add Product Image(s)</span>
+              </label>
+              <input
+                className="hidden"
+                onChange={handleImage}
+                multiple
+                type="file"
+                id="image"></input>
             </div>
           </form>
         </div>
