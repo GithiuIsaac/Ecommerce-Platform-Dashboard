@@ -5,9 +5,8 @@ import { getRoutes } from "./router/routes";
 
 function App() {
   const [allRoutes, setAllRoutes] = useState([...publicRoutes]);
+  // Add loading state tracking
   const [isLoading, setIsLoading] = useState(true);
-  // Display all routes
-  // console.log(allRoutes);
 
   useEffect(() => {
     const routes = getRoutes();
@@ -16,8 +15,10 @@ function App() {
   }, []);
 
   if (isLoading) {
-    return <div>Loading...</div>; // or a loading component
+    return <div>Loading...</div>; // Loading component
   }
+
+  console.log("Current routes:", allRoutes);
 
   return (
     <div>
