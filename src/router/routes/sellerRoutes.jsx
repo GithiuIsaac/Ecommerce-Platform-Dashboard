@@ -5,6 +5,7 @@ const SellerDashboard = lazy(() =>
   import("../../views/seller/SellerDashboard")
 );
 const NewProduct = lazy(() => import("../../views/seller/NewProduct"));
+const Products = lazy(() => import("../../views/seller/Products"));
 
 const sellerRoutes = [
   {
@@ -22,6 +23,12 @@ const sellerRoutes = [
   {
     path: "/seller/dashboard/add-product",
     element: <NewProduct />,
+    // Access the New Product Dashboard as the seller
+    ability: ["seller"],
+  },
+  {
+    path: "/seller/dashboard/products",
+    element: <Products />,
     // Access the New Product Dashboard as the seller
     ability: ["seller"],
   },
