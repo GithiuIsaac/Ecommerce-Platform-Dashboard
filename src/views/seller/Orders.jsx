@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { RiEditBoxLine } from "react-icons/ri";
-import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
 import Search from "../components/Search";
