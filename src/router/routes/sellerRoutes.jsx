@@ -11,6 +11,10 @@ const DiscountProducts = lazy(() =>
 );
 const Orders = lazy(() => import("../../views/seller/Orders"));
 const Payments = lazy(() => import("../../views/seller/Payments"));
+const SellerToCustomer = lazy(() =>
+  import("../../views/seller/SellerToCustomer")
+);
+const SellerToAdmin = lazy(() => import("../../views/seller/SellerToAdmin"));
 
 const sellerRoutes = [
   {
@@ -52,13 +56,35 @@ const sellerRoutes = [
     element: <Orders />,
     // Access the Seller Orders Dashboard as the seller
     role: "seller",
-    // Even inactive sellers should be able to view their orders
+    // Inactive sellers should be able to view their orders
     ability: ["active, inactive"],
   },
   {
     path: "/seller/dashboard/payments",
     element: <Payments />,
     // Access the Seller Payments Dashboard as the seller
+    role: "seller",
+    status: "active",
+  },
+  {
+    path: "/seller/dashboard/chat-support",
+    element: <SellerToAdmin />,
+    // Access the Chat to Support Dashboard as the seller
+    role: "seller",
+    // Inactive, new sellers should be able to chat with the admin
+    ability: ["active, inactive", "pending  "],
+  },
+  {
+    path: "/seller/dashboard/chat-customer/:customerId",
+    element: <SellerToCustomer />,
+    // Access the Chat to Customer Dashboard as the seller
+    role: "seller",
+    status: "active",
+  },
+  {
+    path: "/seller/dashboard/chat-customer",
+    element: <SellerToCustomer />,
+    // Access the Chat to Customer Dashboard as the seller
     role: "seller",
     status: "active",
   },
