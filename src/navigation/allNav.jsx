@@ -117,13 +117,13 @@ export const allNav = [
     title: "Customer Chat",
     icon: <IoMdChatbubbles />,
     role: "seller",
-    path: "/seller/dashboard/customer-chat",
+    path: "/seller/dashboard/chat-customer",
   },
   {
     id: 17,
     title: "Support Chat",
     icon: <IoMdChatbubbles />,
     role: "seller",
-    path: "/seller/dashboard/support-chat",
+    path: "/seller/dashboard/chat-support",
   },
 ];
