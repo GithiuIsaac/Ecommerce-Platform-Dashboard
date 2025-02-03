@@ -15,6 +15,7 @@ const SellerToCustomer = lazy(() =>
   import("../../views/seller/SellerToCustomer")
 );
 const SellerToAdmin = lazy(() => import("../../views/seller/SellerToAdmin"));
+const Profile = lazy(() => import("../../views/seller/Profile"));
 
 const sellerRoutes = [
   {
@@ -85,6 +86,13 @@ const sellerRoutes = [
     path: "/seller/dashboard/chat-customer",
     element: <SellerToCustomer />,
     // Access the Chat to Customer Dashboard as the seller
+    role: "seller",
+    status: "active",
+  },
+  {
+    path: "/seller/dashboard/profile",
+    element: <Profile />,
+    // Access the Seller Profile Dashboard as the seller
     role: "seller",
     status: "active",
   },
