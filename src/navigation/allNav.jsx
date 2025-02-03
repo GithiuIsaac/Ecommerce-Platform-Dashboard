@@ -5,6 +5,7 @@ import { FaCodePullRequest } from "react-icons/fa6";
 import { IoMdChatbubbles } from "react-icons/io";
 import { MdPayment } from "react-icons/md";
 import { RxDashboard } from "react-icons/rx";
+import { CgProfile } from "react-icons/cg";
 
 export const allNav = [
   {
@@ -125,5 +126,12 @@ export const allNav = [
     icon: <IoMdChatbubbles />,
     role: "seller",
     path: "/seller/dashboard/chat-support",
+  },
+  {
+    id: 18,
+    title: "Profile",
+    icon: <CgProfile />,
+    role: "seller",
+    path: "/seller/dashboard/profile",
   },
 ];
