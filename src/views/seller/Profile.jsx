@@ -99,7 +99,7 @@ function Profile() {
             </div>
 
             <div className="px-0 md:px-5 py-2">
-              {userInfo && (
+              {!userInfo ? (
                 <form>
                   <div className="flex flex-col w-full gap-1 mb-2">
                     <label htmlFor="seller">Seller Name</label>
@@ -139,12 +139,77 @@ function Profile() {
                     </button>
                   </div>
                 </form>
+              ) : (
+                <div className="flex justify-between text-sm flex-col gap-2 p-4 bg-slate-800 rounded-md relative">
+                  <span className="bg-amber-500 p-2 text-white rounded hover:shadow-lg hover:shadow-yellow-500/50 absolute right-2 top-2 cursor-pointer">
+                    <FaEdit />
+                  </span>
+                  <div className="flex gap-2">
+                    <span>Seller Name:</span>
+                    <span>Darware Sellers</span>
+                  </div>
+                  <div className="flex gap-2">
+                    <span>Location:</span>
+                    <span>Westlands</span>
+                  </div>
+                  <div className="flex gap-2">
+                    <span>Town:</span>
+                    <span>Nairobi</span>
+                  </div>
+                </div>
               )}
             </div>
           </div>
         </div>
 
-        <div className="w-full md:w-6/12"></div>
+        <div className="w-full md:w-6/12">
+          <div className="w-full pl-0 md:pl-7 mt-6 md:mt-0">
+            <div className="bg-[#6a5fdf] rounded-md text-[#d0d2d6] p-4">
+              <h1 className="text-[#d0d2d6] text-lg mb-3 font-semibold">
+                Change Password
+              </h1>
+              <form>
+                <div className="flex flex-col w-full gap-1 mb-2">
+                  <label htmlFor="email">Email</label>
+                  <input
+                    className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
+                    type="text"
+                    name="sellerEmail"
+                    id="email"
+                    placeholder="Seller Email"
+                  />
+                </div>
+
+                <div className="flex flex-col w-full gap-1 mb-2">
+                  <label htmlFor="currentPassword">Current Password</label>
+                  <input
+                    className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
+                    type="password"
+                    name="currentPassword"
+                    id="currentPassword"
+                    placeholder="Current Password"
+                  />
+                </div>
+
+                <div className="flex flex-col w-full gap-1 mb-2">
+                  <label htmlFor="newPassword">New Password</label>
+                  <input
+                    className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
+                    type="password"
+                    name="newPassword"
+                    id="newPassword"
+                    placeholder="New Password"
+                  />
+                </div>
+                <div className="flex">
+                  <button className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2">
+                    Change Password
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
