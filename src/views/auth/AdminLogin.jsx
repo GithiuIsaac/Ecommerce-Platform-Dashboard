@@ -4,6 +4,7 @@ import { admin_login, messageClear } from "../../store/Reducers/authReducer";
 import { PropagateLoader } from "react-spinners";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { overrideStyle } from "../../utils/utils";
 
 function AdminLogin() {
   const dispatch = useDispatch();
@@ -30,14 +31,6 @@ function AdminLogin() {
     dispatch(admin_login(state));
     // console.log(state);
   }
-
-  const overrideStyle = {
-    display: "flex",
-    margin: "0 auto",
-    height: "24px",
-    justifyContent: "center",
-    alignItem: "center",
-  };
 
   useEffect(() => {
     if (errorMessage) {
