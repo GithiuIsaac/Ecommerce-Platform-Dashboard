@@ -20,6 +20,25 @@ export const admin_login = createAsyncThunk(
   }
 );
 
+export const seller_register = createAsyncThunk(
+  "auth/seller-register",
+  async (info, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      console.log(info);
+      const { data } = await api.post("/seller-register", info, {
+        withCredentials: true,
+      });
+      // Save the token to local storage
+      // localStorage.setItem("accessToken", data.token);
+      console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const authReducer = createSlice({
   name: "auth",
   initialState: {
