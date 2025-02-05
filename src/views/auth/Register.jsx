@@ -1,9 +1,19 @@
 import { Link } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import { FaFacebook } from "react-icons/fa";
+import { PropagateLoader } from "react-spinners";
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { overrideStyle } from "../../utils/utils";
+import { seller_register } from "../../store/Reducers/authReducer";
 
 function Register() {
+  // Dispatch actions to the redux store
+  const dispatch = useDispatch();
+
+  // Access the auth properties defined in authReducer.js
+  const { loader } = useSelector((state) => state.auth);
+
   const [state, setState] = useState({
     name: "",
     email: "",
@@ -16,7 +26,8 @@ function Register() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    console.log(state);
+    // console.log(state);
+    dispatch(seller_register(state));
   }
 
   return (
@@ -83,8 +94,17 @@ function Register() {
               </label>
             </div>
 
-            <button className="bg-slate-800 w-full hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3">
-              Sign Up
+            <button
+              disabled={loader ? true : false}
+              className="bg-slate-800 w-full hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3">
+              {loader ? (
+                <PropagateLoader
+                  cssOverride={overrideStyle}
+                  color="#fff"
+                />
+              ) : (
+                "Sign Up"
+              )}
             </button>
 
             <div className="flex items-center mb-3 gap-3 justify-center">
