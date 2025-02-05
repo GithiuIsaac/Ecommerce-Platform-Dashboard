@@ -1,18 +1,24 @@
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import { FaFacebook } from "react-icons/fa";
 import { PropagateLoader } from "react-spinners";
-import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { overrideStyle } from "../../utils/utils";
-import { seller_register } from "../../store/Reducers/authReducer";
+import {
+  seller_register,
+  messageClear,
+} from "../../store/Reducers/authReducer";
 
 function Register() {
   // Dispatch actions to the redux store
   const dispatch = useDispatch();
 
   // Access the auth properties defined in authReducer.js
-  const { loader } = useSelector((state) => state.auth);
+  const { loader, successMessage, errorMessage } = useSelector(
+    (state) => state.auth
+  );
 
   const [state, setState] = useState({
     name: "",
@@ -29,6 +35,17 @@ function Register() {
     // console.log(state);
     dispatch(seller_register(state));
   }
+
+  useEffect(() => {
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+    }
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+  }, [successMessage, errorMessage, dispatch]);
 
   return (
     <div className="min-w-screen min-h-screen bg-[#cdcae9] flex justify-center items-center">
