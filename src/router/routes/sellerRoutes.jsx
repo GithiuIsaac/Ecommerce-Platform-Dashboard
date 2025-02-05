@@ -17,6 +17,7 @@ const SellerToCustomer = lazy(() =>
 const SellerToAdmin = lazy(() => import("../../views/seller/SellerToAdmin"));
 const Profile = lazy(() => import("../../views/seller/Profile"));
 const EditProduct = lazy(() => import("../../views/seller/EditProduct"));
+const OrderDetails = lazy(() => import("../../views/seller/OrderDetails"));
 
 const sellerRoutes = [
   {
@@ -64,6 +65,14 @@ const sellerRoutes = [
     path: "/seller/dashboard/orders",
     element: <Orders />,
     // Access the Seller Orders Dashboard as the seller
+    role: "seller",
+    // Inactive sellers should be able to view their orders
+    ability: ["active, inactive"],
+  },
+  {
+    path: "/seller/dashboard/order/details/:orderId",
+    element: <OrderDetails />,
+    // Access the Seller Order Details Dashboard as the seller
     role: "seller",
     // Inactive sellers should be able to view their orders
     ability: ["active, inactive"],
