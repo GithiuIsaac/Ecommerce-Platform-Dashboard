@@ -16,6 +16,7 @@ const SellerToCustomer = lazy(() =>
 );
 const SellerToAdmin = lazy(() => import("../../views/seller/SellerToAdmin"));
 const Profile = lazy(() => import("../../views/seller/Profile"));
+const EditProduct = lazy(() => import("../../views/seller/EditProduct"));
 
 const sellerRoutes = [
   {
@@ -35,6 +36,13 @@ const sellerRoutes = [
     path: "/seller/dashboard/add-product",
     element: <NewProduct />,
     // Access the New Product Dashboard as the seller
+    role: "seller",
+    status: "active",
+  },
+  {
+    path: "/seller/dashboard/edit-product/:productId",
+    element: <EditProduct />,
+    // Access the Edit Product Dashboard as the seller
     role: "seller",
     status: "active",
   },
