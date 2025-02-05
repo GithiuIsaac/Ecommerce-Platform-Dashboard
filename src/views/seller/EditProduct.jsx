@@ -88,48 +88,14 @@ function EditProduct() {
   const [images, setImages] = useState([]);
   const [showImage, setShowImage] = useState([]);
 
-  // Handle multiple images
-  function handleImage(e) {
-    // e.target.files returns a FileList {0: File, 1: File, 2: File, length: 3}
-    // consisting of a list of the selected files, and the length (number of files)
-    // console.log(e.target.files);
-    const files = e.target.files;
-    const length = files.length;
-
-    if (length > 0) {
-      // If there are images, store the data in the images state
-      setImages([...images, ...files]);
-      let imageUrl = [];
-
-      for (let i = 0; i < length; i++) {
-        imageUrl.push({ url: URL.createObjectURL(files[i]) });
-      }
-
-      setShowImage([...showImage, ...imageUrl]);
-    }
-  }
-
   // Change already selected image(s)
-  function changeImage(img, index) {
-    if (img) {
-      let tempUrl = showImage;
-      let tempImages = images;
-
-      tempImages[index] = img;
-      tempUrl[index] = { url: URL.createObjectURL(img) };
-
-      setShowImage([...tempUrl]);
-      setImages([...tempImages]);
+  // img - Current image
+  // files - Newly selected image
+  function changeImage(img, files) {
+    if (files.length > 0) {
+      console.log(img);
+      console.log(files[0]);
     }
-  }
-
-  // Remove already selected image
-  function removeImage(i) {
-    const filterImage = images.filter((img, index) => index !== i);
-    const filterImageUrl = showImage.filter((img, index) => index !== i);
-
-    setImages(filterImage);
-    setShowImage(filterImageUrl);
   }
 
   useEffect(() => {
@@ -308,43 +274,18 @@ function EditProduct() {
 
             <div className="grid lg:grid-cols-4 grid-cols-1 md:grid-cols-3 sm:grid-cols-2 sm:gap-4 md:gap-4 gap-3 w-full text-[#d0d2d6] mb-4">
               {showImage.map((img, index) => (
-                <div
-                  key={index}
-                  className="h-[180px] relative">
+                <div key={index}>
                   <label htmlFor={index}>
-                    <img
-                      className="w-full h-full rounded-sm cursor-grab"
-                      src={img}
-                    />
+                    <img src={img} />
                   </label>
                   <input
-                    onChange={(e) => changeImage(e.target.files[0], index)}
                     type="file"
                     id={index}
                     className="hidden"
+                    onChange={(e) => changeImage(img, e.target.files)}
                   />
-                  <span
-                    onClick={() => removeImage(index)}
-                    className="p-2 z-10 cursor-pointer bg-slate-700 hover:shadow-lg hover:shadow-slate-400/50 text-white absolute top-1 right-1 rounded-full">
-                    <IoMdCloseCircle />
-                  </span>
                 </div>
               ))}
-              <label
-                className="flex justify-center items-center flex-col h-[180px] cursor-pointer border border-dashed hover:border-red-500 w-full text-[#d0d2d6] rounded-md"
-                htmlFor="image">
-                <span>
-                  <IoMdImages />
-                </span>
-                <span>Add Product Image(s)</span>
-              </label>
-              <input
-                className="hidden"
-                onChange={handleImage}
-                multiple
-                type="file"
-                id="image"
-              />
             </div>
 
             <div className="flex">
