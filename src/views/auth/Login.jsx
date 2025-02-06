@@ -1,9 +1,21 @@
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { FaGoogle } from "react-icons/fa";
-import { FaFacebook } from "react-icons/fa";
-import { useState } from "react";
+import { FaGoogle, FaFacebook } from "react-icons/fa";
+import { useState, useEffect } from "react";
+import { overrideStyle } from "../../utils/utils";
+import { PropagateLoader } from "react-spinners";
+import toast from "react-hot-toast";
+import { seller_login, messageClear } from "../../store/Reducers/authReducer";
 
 function Login() {
+  // Dispatch actions to the redux store
+  const dispatch = useDispatch();
+
+  // Access the auth properties defined in authReducer.js
+  const { loader, errorMessage, successMessage } = useSelector(
+    (state) => state.auth
+  );
+
   const [state, setState] = useState({
     email: "",
     password: "",
@@ -17,8 +29,21 @@ function Login() {
   // Submit user input
   function handleSubmit(e) {
     e.preventDefault();
-    console.log(state);
+    // console.log(state);
+    // Dispatch the submitted user input to the redux state store
+    dispatch(seller_login(state));
   }
+
+  useEffect(() => {
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+    }
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+  }, [successMessage, errorMessage, dispatch]);
 
   return (
     <div className="min-w-screen min-h-screen bg-[#cdcae9] flex justify-center items-center">
@@ -68,8 +93,17 @@ function Login() {
               <label htmlFor="checkbox">Remember Me</label>
             </div>
 
-            <button className="bg-slate-800 w-full hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3">
-              Log In
+            <button
+              disabled={loader ? true : false}
+              className="bg-slate-800 w-full hover:shadow-blue-300/50 hover:shadow-lg text-white rounded-md px-7 py-2 mb-3">
+              {loader ? (
+                <PropagateLoader
+                  cssOverride={overrideStyle}
+                  color="#fff"
+                />
+              ) : (
+                "Log In"
+              )}
             </button>
 
             <div className="flex items-center mb-3 gap-3 justify-center">
