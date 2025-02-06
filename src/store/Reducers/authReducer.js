@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import api from "../../api/api";
+import { jwtDecode } from "jwt-decode";
 
 export const admin_login = createAsyncThunk(
   "auth/admin-login",
@@ -39,6 +40,22 @@ export const seller_login = createAsyncThunk(
   }
 );
 
+export const get_user_info = createAsyncThunk(
+  "auth/get-user-info",
+  async (_, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get("/get-user-info", {
+        withCredentials: true,
+      });
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const seller_register = createAsyncThunk(
   "auth/seller-register",
   async (info, { rejectWithValue, fulfillWithValue }) => {
@@ -58,6 +75,32 @@ export const seller_register = createAsyncThunk(
   }
 );
 
+// The returnRole function decodes the accessToken
+function returnRole(token) {
+  // The token is retrieved from local storage
+  if (token) {
+    // console.log(token);
+    const decodedToken = jwtDecode(token);
+    console.log(decodedToken);
+    const expiryTime = new Date(decodedToken.exp * 1000);
+    // console.log(expiryTime);
+    // console.log(new Date());
+
+    // Check validity of the accessToken
+    if (new Date() > expiryTime) {
+      console.log("Token expired");
+      localStorage.removeItem("accessToken");
+      return "";
+    } else {
+      return decodedToken.role;
+    }
+  } else {
+    console.log("No token found");
+    return "";
+  }
+}
+
+// When a user logs in successfully, their user info is stored in userInfo
 export const authReducer = createSlice({
   name: "auth",
   initialState: {
@@ -65,6 +108,8 @@ export const authReducer = createSlice({
     errorMessage: "",
     loader: false,
     userInfo: "",
+    role: returnRole(localStorage.getItem("accessToken")),
+    token: localStorage.getItem("accessToken"),
   },
   reducers: {
     messageClear: (state, _) => {
@@ -84,7 +129,8 @@ export const authReducer = createSlice({
       .addCase(admin_login.fulfilled, (state, { payload }) => {
         state.loader = false;
         state.successMessage = payload.message;
-        state.userInfo = payload.userInfo;
+        state.token = payload.token;
+        state.role = returnRole(payload.token);
       })
 
       .addCase(seller_login.pending, (state, { payload }) => {
@@ -97,7 +143,8 @@ export const authReducer = createSlice({
       .addCase(seller_login.fulfilled, (state, { payload }) => {
         state.loader = false;
         state.successMessage = payload.message;
-        state.userInfo = payload.userInfo;
+        state.token = payload.token;
+        state.role = returnRole(payload.token);
       })
 
       .addCase(seller_register.pending, (state, { payload }) => {
@@ -110,6 +157,12 @@ export const authReducer = createSlice({
       .addCase(seller_register.fulfilled, (state, { payload }) => {
         state.loader = false;
         state.successMessage = payload.message;
+        state.token = payload.token;
+        state.role = returnRole(payload.token);
+      })
+
+      .addCase(get_user_info.fulfilled, (state, { payload }) => {
+        state.loader = false;
         state.userInfo = payload.userInfo;
       });
   },
