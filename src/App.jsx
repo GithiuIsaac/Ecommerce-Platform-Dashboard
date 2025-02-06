@@ -18,7 +18,7 @@ function App() {
     return <div>Loading...</div>; // Loading component
   }
 
-  console.log("Current routes:", allRoutes);
+  // console.log("Current routes:", allRoutes);
 
   return (
     <div>
