@@ -1,17 +1,24 @@
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getNav } from "../navigation";
 import { SlLogout } from "react-icons/sl";
 
 function SideBar({ showSidebar, setShowSidebar }) {
+  const dispatch = useDispatch();
+  const { role } = useSelector((state) => state.auth);
   // Get current path name from the route
   const { pathname } = useLocation();
+
   // console.log("Path Name: " + pathname);
   const [allNav, setAllNav] = useState([]);
+
+  // Get the logged in user, whether seller or admin
+  // Display the sidebar appropriately
   useEffect(() => {
-    const navs = getNav("seller");
+    const navs = getNav(role);
     setAllNav(navs);
-  }, []);
+  }, [role]);
   // console.log(allNav);
 
   return (
