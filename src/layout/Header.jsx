@@ -1,11 +1,12 @@
+import { useSelector } from "react-redux";
 import { FaList } from "react-icons/fa";
 
 function Header({ showSidebar, setShowSidebar }) {
+  const { role } = useSelector((state) => state.auth);
   return (
     <header>
       <div className="fixed top-0 left-0 w-full py-3 px-1 lg:px-1 z-40">
         <div className="ml-0 lg:ml-[260px] rounded-md h-[65px] flex justify-between items-center bg-[#b5b8ef] px-5 transition-all">
-          {/* <h1> </h1> */}
           <div
             onClick={() => setShowSidebar(!showSidebar)}
             className="w-[35px] flex lg:hidden h-[35px] rounded-sm bg-indigo-500 shadow-lg hover:shadow-indigo-500/50 justify-center items-center cursor-pointer">
@@ -26,8 +27,12 @@ function Header({ showSidebar, setShowSidebar }) {
             <div className="flex justify-center items-center">
               <div className="flex justify-center items-center gap-3">
                 <div className="flex justify-center items-center flex-col text-end">
-                  <h2 className="text-md font-semibold">Darware Systems</h2>
-                  <span className="text-[14px] w-full font-normal">Admin</span>
+                  <h2 className="text-md font-semibold">
+                    {role === "seller" ? "Darware Seller" : "Darware Admin"}
+                  </h2>
+                  <span className="text-[14px] w-full font-normal">
+                    {role === "seller" ? "Seller" : "Admin"}
+                  </span>
                 </div>
                 <img
                   className="w-[45px] h-[45px] rounded-full overflow-hidden"
