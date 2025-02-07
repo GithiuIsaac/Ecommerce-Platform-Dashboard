@@ -1,9 +1,14 @@
 import { AiOutlineShoppingCart } from "react-icons/ai";
-import { BiSolidCategoryAlt } from "react-icons/bi";
+import { BiSolidCategoryAlt, BiSolidDiscount } from "react-icons/bi";
 import { FaUserCog, FaUsers } from "react-icons/fa";
 import { FaCodePullRequest } from "react-icons/fa6";
 import { IoMdChatbubbles } from "react-icons/io";
-import { MdPayment } from "react-icons/md";
+import {
+  MdChatBubble,
+  MdLibraryAdd,
+  MdPayment,
+  MdViewList,
+} from "react-icons/md";
 import { RxDashboard } from "react-icons/rx";
 import { CgProfile } from "react-icons/cg";
 
@@ -81,21 +86,21 @@ export const allNav = [
   {
     id: 11,
     title: "Add Product",
-    icon: <RxDashboard />,
+    icon: <MdLibraryAdd />,
     role: "seller",
     path: "/seller/dashboard/add-product",
   },
   {
     id: 12,
     title: "All Products",
-    icon: <RxDashboard />,
+    icon: <MdViewList />,
     role: "seller",
     path: "/seller/dashboard/products",
   },
   {
     id: 13,
     title: "Discount Products",
-    icon: <RxDashboard />,
+    icon: <BiSolidDiscount />,
     role: "seller",
     path: "/seller/dashboard/discount-product",
   },
@@ -123,7 +128,7 @@ export const allNav = [
   {
     id: 17,
     title: "Support Chat",
-    icon: <IoMdChatbubbles />,
+    icon: <MdChatBubble />,
     role: "seller",
     path: "/seller/dashboard/chat-support",
   },
