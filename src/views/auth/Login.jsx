@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaGoogle, FaFacebook } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import { overrideStyle } from "../../utils/utils";
@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { seller_login, messageClear } from "../../store/Reducers/authReducer";
 
 function Login() {
+  const navigate = useNavigate();
   // Dispatch actions to the redux store
   const dispatch = useDispatch();
 
@@ -38,6 +39,8 @@ function Login() {
     if (successMessage) {
       toast.success(successMessage);
       dispatch(messageClear());
+      // Redirect the seller on successful login
+      navigate("/");
     }
     if (errorMessage) {
       toast.error(errorMessage);

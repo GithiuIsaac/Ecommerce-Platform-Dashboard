@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import { FaFacebook } from "react-icons/fa";
 import { PropagateLoader } from "react-spinners";
@@ -12,6 +12,7 @@ import {
 } from "../../store/Reducers/authReducer";
 
 function Register() {
+  const navigate = useNavigate();
   // Dispatch actions to the redux store
   const dispatch = useDispatch();
 
@@ -40,6 +41,8 @@ function Register() {
     if (successMessage) {
       toast.success(successMessage);
       dispatch(messageClear());
+      // Redirect the seller on successful register
+      navigate("/");
     }
     if (errorMessage) {
       toast.error(errorMessage);
