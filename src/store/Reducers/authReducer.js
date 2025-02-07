@@ -40,11 +40,12 @@ export const seller_login = createAsyncThunk(
   }
 );
 
+// Requests sent to the /get-user-info on the backend
 export const get_user_info = createAsyncThunk(
   "auth/get-user-info",
   async (_, { rejectWithValue, fulfillWithValue }) => {
     try {
-      const { data } = await api.get("/get-user-info", {
+      const { data } = await api.get("/get-user", {
         withCredentials: true,
       });
       // console.log(data);
