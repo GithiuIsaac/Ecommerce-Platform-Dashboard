@@ -1,10 +1,28 @@
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Navigate } from "react-router-dom";
 
 function ProtectRoute({ route, children }) {
   // Fetch the role and user info data from the redux state store
   const { role, userInfo } = useSelector((state) => state.auth);
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (!userInfo) {
+      const timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 2000); // Wait for 2 seconds
+
+      return () => clearTimeout(timer);
+    } else {
+      setIsLoading(false);
+    }
+  }, [userInfo]);
+
+  if (isLoading) {
+    return <div>Loading...</div>; // Or any loading indicator
+  }
 
   if (!role) {
     // If the role is not present in the state store, user is not logged in
@@ -99,6 +117,7 @@ function ProtectRoute({ route, children }) {
           }
         }
       } else {
+        console.log("Here is the user info: ", userInfo);
         return (
           // When there is no user info, the user is not authorized to access the page
           <Navigate

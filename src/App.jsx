@@ -22,7 +22,6 @@ function App() {
   useEffect(() => {
     if (token) {
       dispatch(get_user_info());
-      // setAllRoutes([...allRoutes, routes]);
     }
   }, [token]);
 
