@@ -5,7 +5,7 @@ import { jwtDecode } from "jwt-decode";
 export const admin_login = createAsyncThunk(
   "auth/admin-login",
   async (info, { rejectWithValue, fulfillWithValue }) => {
-    console.log(info);
+    // console.log(info);
     try {
       const { data } = await api.post("/admin-login", info, {
         withCredentials: true,
@@ -24,12 +24,12 @@ export const admin_login = createAsyncThunk(
 export const seller_login = createAsyncThunk(
   "auth/seller-login",
   async (info, { rejectWithValue, fulfillWithValue }) => {
-    console.log(info);
+    // console.log(info);
     try {
       const { data } = await api.post("/seller-login", info, {
         withCredentials: true,
       });
-      console.log(data);
+      // console.log(data);
       // Save the token to local storage
       localStorage.setItem("accessToken", data.token);
       return fulfillWithValue(data);
@@ -82,7 +82,7 @@ function returnRole(token) {
   if (token) {
     // console.log(token);
     const decodedToken = jwtDecode(token);
-    console.log(decodedToken);
+    // console.log(decodedToken);
     const expiryTime = new Date(decodedToken.exp * 1000);
     // console.log(expiryTime);
     // console.log(new Date());

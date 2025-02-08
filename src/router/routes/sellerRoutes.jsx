@@ -17,8 +17,22 @@ const SellerToAdmin = lazy(() => import("../../views/seller/SellerToAdmin"));
 const Profile = lazy(() => import("../../views/seller/Profile"));
 const EditProduct = lazy(() => import("../../views/seller/EditProduct"));
 const OrderDetails = lazy(() => import("../../views/seller/OrderDetails"));
+const Pending = lazy(() => import("../../views/Pending"));
+const Inactive = lazy(() => import("../../views/Inactive"));
 
 const sellerRoutes = [
+  {
+    path: "/seller/account-pending",
+    element: <Pending />,
+    // Account Pending
+    ability: "seller",
+  },
+  {
+    path: "/seller/account-inactive",
+    element: <Inactive />,
+    // Account Inactive
+    ability: "seller",
+  },
   {
     path: "/seller/dashboard",
     element: <SellerDashboard />,
