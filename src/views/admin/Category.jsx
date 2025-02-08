@@ -5,12 +5,41 @@ import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
 import { FaImage } from "react-icons/fa6";
 import { IoMdCloseCircle } from "react-icons/io";
+import { PropagateLoader } from "react-spinners";
+import { overrideStyle } from "../../utils/utils";
 
 function Category() {
   const [perPage, setPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState("");
   const [showOrder, setShowOrder] = useState(false);
+  const [showImage, setShowImage] = useState("");
+
+  const [state, setState] = useState({
+    category_name: "",
+    image: "",
+  });
+
+  const loader = false;
+
+  function handleImage(e) {
+    let files = e.target.files;
+    // Display the selected image
+    if (files.length > 0) {
+      let selectedImage = files[0];
+      // Get the uploaded image URL
+      setShowImage(URL.createObjectURL(selectedImage));
+      setState({
+        ...state,
+        image: selectedImage,
+      });
+    }
+  }
+
+  function addCategory(e) {
+    e.preventDefault();
+    console.log(state);
+  }
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -121,16 +150,6 @@ function Category() {
           </div>
         </div>
 
-        {/* Add New Category Section */}
-        {/* <div className="w-full lg:w-5/12 lg:pl-2 mt-6 lg:mt-0">
-          <div className="w-full bg-[#6a5fdf] p-4 rounded-md text-[#d0d2d6]">
-            <div className="flex justify-center items-center">
-              <h2 className="font-semibold text-lg text-[#d0d2d6] pb-0">
-                Add Category
-              </h2>
-            </div>
-          </div>
-        </div> */}
         <div
           className={`w-[320px] lg:w-5/12 translate-x-0 lg:relative lg:right-0 fixed ${
             showOrder ? "right-0" : "-right-[340px]"
@@ -149,11 +168,19 @@ function Category() {
                   <IoMdCloseCircle />
                 </div>
               </div>
-              <form>
+              <form onSubmit={addCategory}>
                 <div className="flex flex-col w-full gap-1 mt-2 mb-0">
-                  <label htmlFor="name">Category Name</label>
+                  <label
+                    className="px-2"
+                    htmlFor="name">
+                    Category Name
+                  </label>
                   <input
-                    className="py-2 mt-1 focus:border-indigo-500 focus:bg-white outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-black"
+                    value={state.category_name}
+                    onChange={(event) =>
+                      setState({ ...state, category_name: event.target.value })
+                    }
+                    className="p-2 mt-1 focus:border-indigo-500 focus:bg-white outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-black"
                     type="text"
                     id="category_name"
                     name="category_name"
@@ -165,12 +192,22 @@ function Category() {
                   <label
                     className="flex my-3 justify-center items-center flex-col h-[227px] cursor-pointer border border-dashed hover:border-indigo-400 w-full border-[#d0d2d6] rounded"
                     htmlFor="image">
-                    <span>
-                      <FaImage />
-                    </span>
-                    <span>Select Category Image</span>
+                    {showImage ? (
+                      <img
+                        className="w-full h-full rounded-md"
+                        src={showImage}
+                      />
+                    ) : (
+                      <>
+                        <span>
+                          <FaImage />
+                        </span>
+                        <span>Select Category Image</span>
+                      </>
+                    )}
                   </label>
                   <input
+                    onChange={handleImage}
                     className="hidden"
                     type="file"
                     name="image"
@@ -178,8 +215,17 @@ function Category() {
                   />
 
                   <div>
-                    <button className="bg-red-500 w-full hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 mb-1">
-                      Add Category
+                    <button
+                      disabled={loader ? true : false}
+                      className="bg-red-500 w-full hover:shadow-red-500/40 hover:shadow-lg text-white rounded-md px-7 py-2 mb-1">
+                      {loader ? (
+                        <PropagateLoader
+                          cssOverride={overrideStyle}
+                          color="#fff"
+                        />
+                      ) : (
+                        "Add Category"
+                      )}
                     </button>
                   </div>
                 </div>
