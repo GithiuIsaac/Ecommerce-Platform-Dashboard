@@ -7,8 +7,13 @@ import { FaImage } from "react-icons/fa6";
 import { IoMdCloseCircle } from "react-icons/io";
 import { PropagateLoader } from "react-spinners";
 import { overrideStyle } from "../../utils/utils";
+import { add_category } from "../../store/Reducers/categoryReducer";
+import { useDispatch, useSelector } from "react-redux";
 
 function Category() {
+  const dispatch = useDispatch();
+  const { loader } = useSelector((state) => state.category);
+
   const [perPage, setPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState("");
@@ -19,8 +24,6 @@ function Category() {
     category_name: "",
     image: "",
   });
-
-  const loader = false;
 
   function handleImage(e) {
     let files = e.target.files;
@@ -38,7 +41,8 @@ function Category() {
 
   function addCategory(e) {
     e.preventDefault();
-    console.log(state);
+    // console.log(state);
+    dispatch(add_category(state));
   }
 
   return (
