@@ -60,7 +60,7 @@ const sellerRoutes = [
     // Access the Seller Orders Dashboard as the seller
     role: "seller",
     // Inactive sellers should be able to view their orders
-    ability: ["active, inactive"],
+    visibility: ["active, inactive"],
   },
   {
     path: "/seller/dashboard/order/details/:orderId",
@@ -68,7 +68,7 @@ const sellerRoutes = [
     // Access the Seller Order Details Dashboard as the seller
     role: "seller",
     // Inactive sellers should be able to view their orders
-    ability: ["active, inactive"],
+    visibility: ["active, inactive"],
   },
   {
     path: "/seller/dashboard/payments",
@@ -83,7 +83,7 @@ const sellerRoutes = [
     // Access the Chat to Support Dashboard as the seller
     role: "seller",
     // Inactive, new sellers should be able to chat with the admin
-    ability: ["active, inactive", "pending  "],
+    visibility: ["active, inactive", "pending"],
   },
   {
     path: "/seller/dashboard/chat-customer/:customerId",
