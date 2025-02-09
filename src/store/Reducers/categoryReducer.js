@@ -11,7 +11,7 @@ export const add_category = createAsyncThunk(
       const { data } = await api.post("/add-category", formData, {
         withCredentials: true,
       });
-      console.log(data);
+      // console.log(data);
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
@@ -41,13 +41,12 @@ export const categoryReducer = createSlice({
       .addCase(add_category.rejected, (state, { payload }) => {
         state.loader = false;
         state.errorMessage = payload.error;
+      })
+      .addCase(add_category.fulfilled, (state, { payload }) => {
+        state.loader = false;
+        state.successMessage = payload.message;
+        state.categories = [...state.categories, payload.category];
       });
-    // .addCase(add_category.fulfilled, (state, { payload }) => {
-    //   state.loader = false;
-    //   state.successMessage = payload.message;
-    //   state.token = payload.token;
-    //   state.role = returnRole(payload.token);
-    // })
   },
 });
 

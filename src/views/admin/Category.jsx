@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { RiEditBoxLine } from "react-icons/ri";
 import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link } from "react-router-dom";
@@ -7,12 +8,17 @@ import { FaImage } from "react-icons/fa6";
 import { IoMdCloseCircle } from "react-icons/io";
 import { PropagateLoader } from "react-spinners";
 import { overrideStyle } from "../../utils/utils";
-import { add_category } from "../../store/Reducers/categoryReducer";
+import {
+  add_category,
+  messageClear,
+} from "../../store/Reducers/categoryReducer";
 import { useDispatch, useSelector } from "react-redux";
 
 function Category() {
   const dispatch = useDispatch();
-  const { loader } = useSelector((state) => state.category);
+  const { loader, errorMessage, successMessage } = useSelector(
+    (state) => state.category
+  );
 
   const [perPage, setPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
@@ -44,6 +50,23 @@ function Category() {
     // console.log(state);
     dispatch(add_category(state));
   }
+
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+      // Reset the name and image
+      setState({
+        category_name: "",
+        image: "",
+      });
+      setShowImage("");
+    }
+  }, [dispatch, errorMessage, successMessage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
