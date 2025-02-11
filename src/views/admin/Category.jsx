@@ -18,7 +18,7 @@ import Search from "../components/Search";
 
 function Category() {
   const dispatch = useDispatch();
-  const { loader, errorMessage, successMessage } = useSelector(
+  const { loader, errorMessage, successMessage, categories } = useSelector(
     (state) => state.category
   );
 
@@ -130,25 +130,25 @@ function Category() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[1, 2, 3, 4, 5].map((data, index) => (
+                  {categories.map((data, index) => (
                     <tr key={index}>
                       <td
                         scope="row"
                         className="py-1 px-4 font-medium whitespace-nowrap">
-                        {data}
+                        {index + 1}
                       </td>
                       <td
                         scope="row"
                         className="py-1 px-4 font-medium whitespace-nowrap">
                         <img
                           className="w-[45px] h-[45px]"
-                          src={`/images/category/${data}.jpg`}
+                          src={data.image}
                         />
                       </td>
                       <td
                         scope="row"
                         className="py-1 px-4 font-medium whitespace-nowrap">
-                        Sports
+                        {data.category_name}
                       </td>
                       <td
                         scope="row"
@@ -205,7 +205,7 @@ function Category() {
                 <div className="flex flex-col w-full gap-1 mt-2 mb-0">
                   <label
                     className="px-2"
-                    htmlFor="name">
+                    htmlFor="category_name">
                     Category Name
                   </label>
                   <input

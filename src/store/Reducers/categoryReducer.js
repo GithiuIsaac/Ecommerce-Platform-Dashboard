@@ -33,7 +33,7 @@ export const get_category = createAsyncThunk(
           withCredentials: true,
         }
       );
-      console.log(data);
+      // console.log(data);
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
@@ -49,6 +49,7 @@ export const categoryReducer = createSlice({
     errorMessage: "",
     loader: false,
     categories: [],
+    totalCategories: 0,
   },
   reducers: {
     messageClear: (state, _) => {
@@ -68,6 +69,12 @@ export const categoryReducer = createSlice({
         state.loader = false;
         state.successMessage = payload.message;
         state.categories = [...state.categories, payload.category];
+      })
+
+      .addCase(get_category.fulfilled, (state, { payload }) => {
+        // Store the totalCategories and categories values in the category state store
+        state.totalCategories = payload.totalCategories;
+        state.categories = payload.categories;
       });
   },
 });
