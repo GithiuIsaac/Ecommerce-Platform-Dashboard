@@ -3,6 +3,7 @@ import { IoMdImages, IoMdCloseCircle } from "react-icons/io";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { get_category } from "../../store/Reducers/categoryReducer";
+import { add_product } from "../../store/Reducers/productReducer";
 
 function NewProduct() {
   // Sample Categories
@@ -69,7 +70,7 @@ function NewProduct() {
   const [searchValue, setSearchValue] = useState("");
 
   const [state, setState] = useState({
-    name: "",
+    product_name: "",
     description: "",
     discount: "",
     price: "",
@@ -156,6 +157,20 @@ function NewProduct() {
   function addProduct(e) {
     e.preventDefault();
     // console.log(state);
+    const formData = new FormData();
+    formData.append("product_name", state.product_name);
+    formData.append("description", state.description);
+    formData.append("discount", state.discount);
+    formData.append("price", state.price);
+    formData.append("brand", state.brand);
+    formData.append("stock", state.stock);
+    formData.append("sellerName", "Darware Systems");
+    formData.append("category", Category);
+    for (let i = 0; i < images.length; i++) {
+      formData.append("images", images[i]);
+    }
+
+    dispatch(add_product(formData));
   }
 
   // Retrieve categories from backend
@@ -182,14 +197,14 @@ function NewProduct() {
           <form onSubmit={addProduct}>
             <div className="flex flex-col mb-3 md:flex-row gap-4 w-full text-[#d0d2d6]">
               <div className="flex flex-col w-full gap-1">
-                <label htmlFor="name">Product Name</label>
+                <label htmlFor="product_name">Product Name</label>
                 <input
                   className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                   onChange={handleInput}
-                  value={state.name}
+                  value={state.product_name}
                   type="text"
-                  name="name"
-                  id="name"
+                  name="product_name"
+                  id="product_name"
                   placeholder="Product Name"
                 />
               </div>
@@ -232,6 +247,7 @@ function NewProduct() {
                   }`}>
                   <div className="w-full px-4 py-2 fixed">
                     <input
+                      id="search"
                       value={searchValue}
                       onChange={categorySearch}
                       className="px-3 py-1 w-full focus:border-indigo-500 outline-none bg-transparent border border-slate-700 rounded-md text-[#d0d2d6] overflow-hidden"
