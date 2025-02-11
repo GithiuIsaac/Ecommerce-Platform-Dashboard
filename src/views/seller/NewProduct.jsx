@@ -1,55 +1,71 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IoMdImages, IoMdCloseCircle } from "react-icons/io";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { get_category } from "../../store/Reducers/categoryReducer";
 
 function NewProduct() {
   // Sample Categories
-  const categories = [
-    {
-      id: 1,
-      name: "Electronics",
-    },
-    {
-      id: 2,
-      name: "Sports",
-    },
-    {
-      id: 3,
-      name: "Clothing",
-    },
-    {
-      id: 4,
-      name: "Furniture",
-    },
-    {
-      id: 5,
-      name: "Household",
-    },
-    {
-      id: 6,
-      name: "Kitchen",
-    },
-    {
-      id: 7,
-      name: "Vehicle",
-    },
-    {
-      id: 8,
-      name: "Accessories",
-    },
-    {
-      id: 9,
-      name: "AudioVisual",
-    },
-    {
-      id: 10,
-      name: "Bathroom",
-    },
-  ];
+  // const categories = [
+  //   {
+  //     id: 1,
+  //     name: "Electronics",
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Sports",
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Clothing",
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Furniture",
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "Household",
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Kitchen",
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "Vehicle",
+  //   },
+  //   {
+  //     id: 8,
+  //     name: "Accessories",
+  //   },
+  //   {
+  //     id: 9,
+  //     name: "AudioVisual",
+  //   },
+  //   {
+  //     id: 10,
+  //     name: "Bathroom",
+  //   },
+  // ];
+
+  const dispatch = useDispatch();
+
+  const { categories } = useSelector((state) => state.category);
+
+  useEffect(() => {
+    dispatch(
+      get_category({
+        searchValue: "",
+        perPage: "",
+        page: "",
+      })
+    );
+  }, [dispatch]);
 
   const [showCategory, setShowCategory] = useState(false);
   const [Category, setCategory] = useState("");
-  const [allCategories, setAllCategories] = useState(categories);
+  const [allCategories, setAllCategories] = useState([]);
   const [searchValue, setSearchValue] = useState("");
 
   const [state, setState] = useState({
@@ -72,15 +88,17 @@ function NewProduct() {
   function categorySearch(e) {
     const value = e.target.value;
     setSearchValue(value);
-    if (value === "") {
+    if (value) {
+      // Filter the categories based on the entered search value
+      let srcValue = allCategories.filter(
+        (item) =>
+          item.category_name.toLowerCase().indexOf(value.toLowerCase()) > -1
+      );
+      console.log(srcValue);
+      setAllCategories(srcValue);
+    } else {
       // If the search value is empty, return all categories
       setAllCategories(categories);
-    } else {
-      // Filter the categories based on the entered search value
-      const filteredCategories = allCategories.filter(
-        (item) => item.name.toLowerCase().indexOf(value.toLowerCase()) > -1
-      );
-      setAllCategories(filteredCategories);
     }
   }
 
@@ -134,6 +152,18 @@ function NewProduct() {
     setShowImage(filterImageUrl);
   }
 
+  // Create new product
+  function addProduct(e) {
+    e.preventDefault();
+    // console.log(state);
+  }
+
+  // Retrieve categories from backend
+  useEffect(() => {
+    setAllCategories(categories);
+    console.log(categories);
+  }, [categories]);
+
   return (
     <div className="px-2 lg:px-7 pt-5">
       <div className="w-full p-4 bg-[#6a5fdf] rounded-md">
@@ -149,7 +179,7 @@ function NewProduct() {
         </div>
 
         <div>
-          <form>
+          <form onSubmit={addProduct}>
             <div className="flex flex-col mb-3 md:flex-row gap-4 w-full text-[#d0d2d6]">
               <div className="flex flex-col w-full gap-1">
                 <label htmlFor="name">Product Name</label>
@@ -214,16 +244,17 @@ function NewProduct() {
                       {allCategories.map((category, index) => (
                         <span
                           className={`px-4 py-2 w-full hover:bg-indigo-500 hover:text-white hover:shadow-lg cursor-pointer ${
-                            Category === category.name && "bg-indigo-500"
+                            Category === category.category_name &&
+                            "bg-indigo-500"
                           }`}
                           key={index}
                           onClick={() => {
                             setShowCategory(false);
-                            setCategory(category.name);
+                            setCategory(category.category_name);
                             setSearchValue("");
                             setAllCategories(categories);
                           }}>
-                          {category.name}
+                          {category.category_name}
                         </span>
                       ))}
                     </div>
