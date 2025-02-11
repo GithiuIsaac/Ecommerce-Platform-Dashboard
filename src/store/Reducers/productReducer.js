@@ -3,15 +3,12 @@ import api from "../../api/api";
 
 export const add_product = createAsyncThunk(
   "product/add-product",
-  async ({ product_name, image }, { rejectWithValue, fulfillWithValue }) => {
+  async (product, { rejectWithValue, fulfillWithValue }) => {
     try {
-      const formData = new FormData();
-      formData.append("product_name", product_name);
-      formData.append("image", image);
-      const { data } = await api.post("/add-product", formData, {
+      const { data } = await api.post("/add-product", product, {
         withCredentials: true,
       });
-      // console.log(data);
+      console.log(data);
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
