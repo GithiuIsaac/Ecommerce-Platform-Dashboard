@@ -1,15 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { RiEditBoxLine } from "react-icons/ri";
 import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
 import Search from "../components/Search";
 import { FaEye } from "react-icons/fa";
+import { useDispatch, useSelector } from "react-redux";
+import { get_products } from "../../store/Reducers/productReducer";
 
 function Products() {
+  const dispatch = useDispatch();
+  // Access the product state store, and retrieve the products
+  const { products, totalProducts } = useSelector((state) => state.product);
+
   const [perPage, setPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState("");
+
+  // Retrieve the products and store them in the state store
+  useEffect(() => {
+    const obj = {
+      perPage: parseInt(perPage),
+      page: parseInt(currentPage),
+      searchValue,
+    };
+    dispatch(get_products(obj));
+  }, [dispatch, searchValue, currentPage, perPage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -77,50 +93,56 @@ function Products() {
               </tr>
             </thead>
             <tbody>
-              {[1, 2, 3, 4, 5].map((data, index) => (
+              {products.map((data, index) => (
                 <tr key={index}>
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    {data}
+                    {index + 1}
                   </td>
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
                     <img
                       className="w-[45px] h-[45px]"
-                      src={`/images/category/${data}.jpg`}
+                      src={data.images[0]}
                     />
                   </td>
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    Men Woven Round Neck
+                    {/* Limit the product name to 15 characters */}
+                    {data?.product_name?.slice(0, 15)}...
                   </td>
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    Clothing
+                    {data.category}
                   </td>
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    Vivo
+                    {data.brand}
                   </td>
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    KES. 4,500
+                    KES. {data.price}
                   </td>
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    20%
+                    {/* Condition to check whether there's a discount or not */}
+                    {data.discount === 0 ? (
+                      <span className="text-red-500">No Discount</span>
+                    ) : (
+                      <span className="text-green-500">{data.discount}%</span>
+                    )}
                   </td>
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    50
+                    {data.stock}
                   </td>
                   <td
                     scope="row"
