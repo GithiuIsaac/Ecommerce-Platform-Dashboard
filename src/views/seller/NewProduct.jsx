@@ -3,7 +3,10 @@ import { IoMdImages, IoMdCloseCircle } from "react-icons/io";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { get_category } from "../../store/Reducers/categoryReducer";
-import { add_product } from "../../store/Reducers/productReducer";
+import { add_product, messageClear } from "../../store/Reducers/productReducer";
+import toast from "react-hot-toast";
+import { PropagateLoader } from "react-spinners";
+import { overrideStyle } from "../../utils/utils";
 
 function NewProduct() {
   // Sample Categories
@@ -53,6 +56,9 @@ function NewProduct() {
   const dispatch = useDispatch();
 
   const { categories } = useSelector((state) => state.category);
+  const { loader, errorMessage, successMessage } = useSelector(
+    (state) => state.product
+  );
 
   useEffect(() => {
     dispatch(
@@ -164,7 +170,7 @@ function NewProduct() {
     formData.append("price", state.price);
     formData.append("brand", state.brand);
     formData.append("stock", state.stock);
-    formData.append("sellerName", "Darware Systems");
+    formData.append("seller_name", "Darware Systems");
     formData.append("category", Category);
     for (let i = 0; i < images.length; i++) {
       formData.append("images", images[i]);
@@ -173,10 +179,35 @@ function NewProduct() {
     dispatch(add_product(formData));
   }
 
+  // Display the response message on the dash, and if successful,
+  // clear the form fields
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+      // Reset the form fields
+      setShowImage([]);
+      setState({
+        product_name: "",
+        description: "",
+        discount: "",
+        price: "",
+        brand: "",
+        stock: "",
+      });
+      setImages([]);
+      setCategory("");
+    }
+  }, [dispatch, errorMessage, successMessage]);
+
   // Retrieve categories from backend
   useEffect(() => {
     setAllCategories(categories);
-    console.log(categories);
+    // console.log(categories);
   }, [categories]);
 
   return (
@@ -375,8 +406,17 @@ function NewProduct() {
             </div>
 
             <div className="flex">
-              <button className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 mb-1">
-                Add Product
+              <button
+                disabled={loader ? true : false}
+                className="bg-red-500 w-[300px] hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 mb-1">
+                {loader ? (
+                  <PropagateLoader
+                    cssOverride={overrideStyle}
+                    color="#fff"
+                  />
+                ) : (
+                  "Add Product"
+                )}
               </button>
             </div>
           </form>
