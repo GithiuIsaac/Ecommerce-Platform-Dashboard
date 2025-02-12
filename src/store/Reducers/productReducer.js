@@ -17,15 +17,15 @@ export const add_product = createAsyncThunk(
   }
 );
 
-export const get_product = createAsyncThunk(
-  "product/get-product",
+export const get_products = createAsyncThunk(
+  "product/get-products",
   async (
     { perPage, page, searchValue },
     { rejectWithValue, fulfillWithValue }
   ) => {
     try {
       const { data } = await api.get(
-        `/get-product?page=${page}&&searchValue=${searchValue}&&perPage=${perPage}`,
+        `/get-products?page=${page}&&searchValue=${searchValue}&&perPage=${perPage}`,
         {
           withCredentials: true,
         }
@@ -68,7 +68,7 @@ export const productReducer = createSlice({
         state.products = [...state.products, payload.product];
       })
 
-      .addCase(get_product.fulfilled, (state, { payload }) => {
+      .addCase(get_products.fulfilled, (state, { payload }) => {
         // Store the totalProducts and products values in the category state store
         state.totalProducts = payload.totalProducts;
         state.products = payload.products;
