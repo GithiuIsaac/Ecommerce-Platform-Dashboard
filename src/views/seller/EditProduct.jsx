@@ -1,55 +1,90 @@
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { IoMdImages, IoMdCloseCircle } from "react-icons/io";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { get_category } from "../../store/Reducers/categoryReducer";
+import { get_product } from "../../store/Reducers/productReducer";
 
 function EditProduct() {
   // Sample Categories
-  const categories = [
-    {
-      id: 1,
-      name: "Electronics",
-    },
-    {
-      id: 2,
-      name: "Sports",
-    },
-    {
-      id: 3,
-      name: "Clothing",
-    },
-    {
-      id: 4,
-      name: "Furniture",
-    },
-    {
-      id: 5,
-      name: "Household",
-    },
-    {
-      id: 6,
-      name: "Kitchen",
-    },
-    {
-      id: 7,
-      name: "Vehicle",
-    },
-    {
-      id: 8,
-      name: "Accessories",
-    },
-    {
-      id: 9,
-      name: "AudioVisual",
-    },
-    {
-      id: 10,
-      name: "Bathroom",
-    },
-  ];
+  // const categories = [
+  //   {
+  //     id: 1,
+  //     name: "Electronics",
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Sports",
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Clothing",
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Furniture",
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "Household",
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Kitchen",
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "Vehicle",
+  //   },
+  //   {
+  //     id: 8,
+  //     name: "Accessories",
+  //   },
+  //   {
+  //     id: 9,
+  //     name: "AudioVisual",
+  //   },
+  //   {
+  //     id: 10,
+  //     name: "Bathroom",
+  //   },
+  // ];
+
+  // useParams returns an object of key/value pairs of the dynamic params from the current URL
+  // that were matched by the routes.
+  // Child routes inherit all params from their parent routes.
+
+  const { productId } = useParams();
+  // console.log(productId);
+
+  const dispatch = useDispatch();
+
+  // Retrieve the categories from the category state store
+  const { categories } = useSelector((state) => state.category);
+  const { product, loader, errorMessage, successMessage } = useSelector(
+    (state) => state.product
+  );
+
+  // Run the get_category function to retrieve the categories from the DB
+  useEffect(() => {
+    dispatch(
+      get_category({
+        searchValue: "",
+        perPage: "",
+        page: "",
+      })
+    );
+  }, [dispatch]);
+
+  // Retrieve the specific product and store it in the state store
+  useEffect(() => {
+    dispatch(get_product(productId));
+  }, [dispatch, productId]);
+  // console.log(product);
 
   const [showCategory, setShowCategory] = useState(false);
   const [Category, setCategory] = useState("");
-  const [allCategories, setAllCategories] = useState(categories);
+  const [allCategories, setAllCategories] = useState([]);
   const [searchValue, setSearchValue] = useState("");
 
   const [state, setState] = useState({
@@ -72,15 +107,17 @@ function EditProduct() {
   function categorySearch(e) {
     const value = e.target.value;
     setSearchValue(value);
-    if (value === "") {
+    if (value) {
+      // Filter the categories based on the entered search value
+      let srcValue = allCategories.filter(
+        (item) =>
+          item.category_name.toLowerCase().indexOf(value.toLowerCase()) > -1
+      );
+      console.log(srcValue);
+      setAllCategories(srcValue);
+    } else {
       // If the search value is empty, return all categories
       setAllCategories(categories);
-    } else {
-      // Filter the categories based on the entered search value
-      const filteredCategories = allCategories.filter(
-        (item) => item.name.toLowerCase().indexOf(value.toLowerCase()) > -1
-      );
-      setAllCategories(filteredCategories);
     }
   }
 
@@ -102,25 +139,20 @@ function EditProduct() {
     // The values on the edit product page should be pre-filled
     // setState assigns the product information
     setState({
-      name: "Men Woven Round Neck",
-      description: "Woven Round Neck Sweater for men",
-      discount: 20,
-      price: 4500,
-      brand: "Vivo",
-      stock: 50,
+      name: product.product_name,
+      description: product.description,
+      discount: product.discount,
+      price: product.price,
+      brand: product.brand,
+      stock: product.stock,
     });
 
     // setCategory assigns the product category
-    setCategory("Clothing");
+    setCategory(product.category);
 
     // setShowImage assigns the product image(s)
-    setShowImage([
-      "/images/category/1.jpg",
-      "/images/category/2.jpg",
-      "/images/category/3.jpg",
-      "/images/category/4.jpg",
-    ]);
-  }, []);
+    setShowImage(product.images);
+  }, [product]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
