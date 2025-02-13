@@ -39,6 +39,22 @@ export const get_products = createAsyncThunk(
   }
 );
 
+export const get_product = createAsyncThunk(
+  "product/get-product",
+  async (productId, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get(`/get-product/${productId}`, {
+        withCredentials: true,
+      });
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const productReducer = createSlice({
   name: "product",
   initialState: {
@@ -46,6 +62,7 @@ export const productReducer = createSlice({
     errorMessage: "",
     loader: false,
     products: [],
+    product: "",
     totalProducts: 0,
   },
   reducers: {
@@ -69,9 +86,14 @@ export const productReducer = createSlice({
       })
 
       .addCase(get_products.fulfilled, (state, { payload }) => {
-        // Store the totalProducts and products values in the category state store
+        // Store the totalProducts and products values in the product state store
         state.totalProducts = payload.totalProducts;
         state.products = payload.products;
+      })
+
+      .addCase(get_product.fulfilled, (state, { payload }) => {
+        // Store product data in the product state store
+        state.product = payload.product;
       });
   },
 });
