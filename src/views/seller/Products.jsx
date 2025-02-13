@@ -149,7 +149,8 @@ function Products() {
                     className="py-1 px-4 font-medium whitespace-nowrap">
                     <div className="flex justify-start items-center gap-4">
                       <Link
-                        to={`/seller/dashboard/edit-product/12`}
+                        // Pass the product id for the current product
+                        to={`/seller/dashboard/edit-product/${data._id}`}
                         className="p-[6px] bg-yellow-500 rounded hover:shadow-lg hover:shadow-yellow-500/50">
                         <RiEditBoxLine />
                       </Link>
