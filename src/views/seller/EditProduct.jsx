@@ -116,38 +116,42 @@ function EditProduct() {
   useEffect(() => {
     // The values on the edit product page should be pre-filled
     // setState assigns the product information
-    setState({
-      product_name: product.product_name || "",
-      description: product.description || "",
-      discount: product.discount || "",
-      price: product.price || "",
-      brand: product.brand || "",
-      stock: product.stock || "",
-    });
+    // The condition ensures the state is only updated with the product
+    // data when the product data is available
+    if (product) {
+      setState({
+        product_name: product.product_name,
+        description: product.description,
+        discount: product.discount,
+        price: product.price,
+        brand: product.brand,
+        stock: product.stock,
+      });
 
-    // setCategory assigns the product category
-    setCategory(product.category || "");
+      // setCategory assigns the product category
+      setCategory(product.category);
 
-    // setShowImage assigns the product image(s)
-    // product.images may be undefined when the component first renders,
-    // before the product data is fetched
-    setShowImage(product.images || []);
+      // setShowImage assigns the product image(s)
+      // product.images may be undefined when the component first renders,
+      // before the product data is fetched
+      setShowImage(product.images);
+    }
     // console.log(showImage);
   }, [product]);
 
-  // Display the response message on the dash, and if successful,
-  // clear the form fields
+  // Display the response message on the dash
   useEffect(() => {
     if (errorMessage) {
       toast.error(errorMessage);
       dispatch(messageClear());
     }
     if (successMessage) {
+      console.log(successMessage);
       toast.success(successMessage);
       dispatch(messageClear());
       // There is no need to reset the form fields
     }
-  }, [dispatch, errorMessage, successMessage]);
+  }, [dispatch, successMessage, errorMessage]);
 
   // Retrieve categories from backend
   useEffect(() => {
@@ -171,14 +175,14 @@ function EditProduct() {
           <form onSubmit={updateProduct}>
             <div className="flex flex-col mb-3 md:flex-row gap-4 w-full text-[#d0d2d6]">
               <div className="flex flex-col w-full gap-1">
-                <label htmlFor="name">Product Name</label>
+                <label htmlFor="product_name">Product Name</label>
                 <input
                   className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                   onChange={handleInput}
                   value={state.product_name}
                   type="text"
-                  name="name"
-                  id="name"
+                  name="product_name"
+                  id="product_name"
                   placeholder="Product Name"
                 />
               </div>
@@ -221,6 +225,7 @@ function EditProduct() {
                   }`}>
                   <div className="w-full px-4 py-2 fixed">
                     <input
+                      id="search"
                       value={searchValue}
                       onChange={categorySearch}
                       className="px-3 py-1 w-full focus:border-indigo-500 outline-none bg-transparent border border-slate-700 rounded-md text-[#d0d2d6] overflow-hidden"
@@ -230,21 +235,23 @@ function EditProduct() {
                   </div>
                   <div className="pt-14">
                     <div className="flex justify-start items-start flex-col h-[200px] overflow-x-auto">
-                      {allCategories.map((category, index) => (
-                        <span
-                          className={`px-4 py-2 w-full hover:bg-indigo-500 hover:text-white hover:shadow-lg cursor-pointer ${
-                            Category === category.name && "bg-indigo-500"
-                          }`}
-                          key={index}
-                          onClick={() => {
-                            setShowCategory(false);
-                            setCategory(category.category_name);
-                            setSearchValue("");
-                            setAllCategories(categories);
-                          }}>
-                          {category.category_name}
-                        </span>
-                      ))}
+                      {allCategories.length > 0 &&
+                        allCategories.map((category, index) => (
+                          <span
+                            className={`px-4 py-2 w-full hover:bg-indigo-500 hover:text-white hover:shadow-lg cursor-pointer ${
+                              Category === category.category_name &&
+                              "bg-indigo-500"
+                            }`}
+                            key={index}
+                            onClick={() => {
+                              setShowCategory(false);
+                              setCategory(category.category_name);
+                              setSearchValue("");
+                              setAllCategories(categories);
+                            }}>
+                            {category.category_name}
+                          </span>
+                        ))}
                     </div>
                   </div>
                 </div>
@@ -320,19 +327,6 @@ function EditProduct() {
                     />
                   </div>
                 ))}
-              {/* {showImage.map((img, index) => (
-                <div key={index}>
-                  <label htmlFor={index}>
-                    <img src={img} />
-                  </label>
-                  <input
-                    type="file"
-                    id={index}
-                    className="hidden"
-                    onChange={(e) => changeImage(img, e.target.files)}
-                  />
-                </div>
-              ))} */}
             </div>
 
             <div className="flex">
