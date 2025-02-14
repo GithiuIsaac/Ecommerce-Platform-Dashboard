@@ -3,59 +3,20 @@ import { useEffect, useState } from "react";
 import { IoMdImages, IoMdCloseCircle } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
 import { get_category } from "../../store/Reducers/categoryReducer";
-import { get_product } from "../../store/Reducers/productReducer";
+import {
+  get_product,
+  messageClear,
+  update_product,
+} from "../../store/Reducers/productReducer";
+import toast from "react-hot-toast";
+import { PropagateLoader } from "react-spinners";
+import { overrideStyle } from "../../utils/utils";
 
 function EditProduct() {
-  // Sample Categories
-  // const categories = [
-  //   {
-  //     id: 1,
-  //     name: "Electronics",
-  //   },
-  //   {
-  //     id: 2,
-  //     name: "Sports",
-  //   },
-  //   {
-  //     id: 3,
-  //     name: "Clothing",
-  //   },
-  //   {
-  //     id: 4,
-  //     name: "Furniture",
-  //   },
-  //   {
-  //     id: 5,
-  //     name: "Household",
-  //   },
-  //   {
-  //     id: 6,
-  //     name: "Kitchen",
-  //   },
-  //   {
-  //     id: 7,
-  //     name: "Vehicle",
-  //   },
-  //   {
-  //     id: 8,
-  //     name: "Accessories",
-  //   },
-  //   {
-  //     id: 9,
-  //     name: "AudioVisual",
-  //   },
-  //   {
-  //     id: 10,
-  //     name: "Bathroom",
-  //   },
-  // ];
-
   // useParams returns an object of key/value pairs of the dynamic params from the current URL
   // that were matched by the routes.
   // Child routes inherit all params from their parent routes.
-
   const { productId } = useParams();
-  // console.log(productId);
 
   const dispatch = useDispatch();
 
@@ -80,7 +41,6 @@ function EditProduct() {
   useEffect(() => {
     dispatch(get_product(productId));
   }, [dispatch, productId]);
-  // console.log(product);
 
   const [showCategory, setShowCategory] = useState(false);
   const [Category, setCategory] = useState("");
@@ -88,7 +48,7 @@ function EditProduct() {
   const [searchValue, setSearchValue] = useState("");
 
   const [state, setState] = useState({
-    name: "",
+    product_name: "",
     description: "",
     discount: "",
     price: "",
@@ -118,6 +78,7 @@ function EditProduct() {
     } else {
       // If the search value is empty, return all categories
       setAllCategories(categories);
+      // console.log(allCategories);
     }
   }
 
@@ -135,24 +96,64 @@ function EditProduct() {
     }
   }
 
+  // Update the product
+  function updateProduct(e) {
+    e.preventDefault();
+    console.log("Edit Product");
+    const obj = {
+      productId: productId,
+      product_name: state.product_name,
+      description: state.description,
+      discount: state.discount,
+      price: state.price,
+      brand: state.brand,
+      stock: state.stock,
+    };
+
+    dispatch(update_product(obj));
+  }
+
   useEffect(() => {
     // The values on the edit product page should be pre-filled
     // setState assigns the product information
     setState({
-      name: product.product_name,
-      description: product.description,
-      discount: product.discount,
-      price: product.price,
-      brand: product.brand,
-      stock: product.stock,
+      product_name: product.product_name || "",
+      description: product.description || "",
+      discount: product.discount || "",
+      price: product.price || "",
+      brand: product.brand || "",
+      stock: product.stock || "",
     });
 
     // setCategory assigns the product category
-    setCategory(product.category);
+    setCategory(product.category || "");
 
     // setShowImage assigns the product image(s)
-    setShowImage(product.images);
+    // product.images may be undefined when the component first renders,
+    // before the product data is fetched
+    setShowImage(product.images || []);
+    // console.log(showImage);
   }, [product]);
+
+  // Display the response message on the dash, and if successful,
+  // clear the form fields
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+      // There is no need to reset the form fields
+    }
+  }, [dispatch, errorMessage, successMessage]);
+
+  // Retrieve categories from backend
+  useEffect(() => {
+    setAllCategories(categories);
+    // console.log(categories);
+  }, [categories]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -167,14 +168,14 @@ function EditProduct() {
         </div>
 
         <div>
-          <form>
+          <form onSubmit={updateProduct}>
             <div className="flex flex-col mb-3 md:flex-row gap-4 w-full text-[#d0d2d6]">
               <div className="flex flex-col w-full gap-1">
                 <label htmlFor="name">Product Name</label>
                 <input
                   className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                   onChange={handleInput}
-                  value={state.name}
+                  value={state.product_name}
                   type="text"
                   name="name"
                   id="name"
@@ -237,11 +238,11 @@ function EditProduct() {
                           key={index}
                           onClick={() => {
                             setShowCategory(false);
-                            setCategory(category.name);
+                            setCategory(category.category_name);
                             setSearchValue("");
                             setAllCategories(categories);
                           }}>
-                          {category.name}
+                          {category.category_name}
                         </span>
                       ))}
                     </div>
@@ -305,7 +306,21 @@ function EditProduct() {
             </div>
 
             <div className="grid lg:grid-cols-4 grid-cols-1 md:grid-cols-3 sm:grid-cols-2 sm:gap-4 md:gap-4 gap-3 w-full text-[#d0d2d6] mb-4">
-              {showImage.map((img, index) => (
+              {showImage &&
+                showImage.map((img, index) => (
+                  <div key={index}>
+                    <label htmlFor={index}>
+                      <img src={img} />
+                    </label>
+                    <input
+                      type="file"
+                      id={index}
+                      className="hidden"
+                      onChange={(e) => changeImage(img, e.target.files)}
+                    />
+                  </div>
+                ))}
+              {/* {showImage.map((img, index) => (
                 <div key={index}>
                   <label htmlFor={index}>
                     <img src={img} />
@@ -317,12 +332,21 @@ function EditProduct() {
                     onChange={(e) => changeImage(img, e.target.files)}
                   />
                 </div>
-              ))}
+              ))} */}
             </div>
 
             <div className="flex">
-              <button className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 mb-1">
-                Update Product
+              <button
+                disabled={loader ? true : false}
+                className="bg-red-500 w-[300px] hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 mb-1">
+                {loader ? (
+                  <PropagateLoader
+                    cssOverride={overrideStyle}
+                    color="#fff"
+                  />
+                ) : (
+                  "Update Product"
+                )}
               </button>
             </div>
           </form>
