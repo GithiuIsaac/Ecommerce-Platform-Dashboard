@@ -24,7 +24,7 @@ export const update_product = createAsyncThunk(
       const { data } = await api.post("/update-product", product, {
         withCredentials: true,
       });
-      // console.log(data);
+      console.log(data);
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
@@ -84,6 +84,7 @@ export const productReducer = createSlice({
   reducers: {
     messageClear: (state, _) => {
       state.errorMessage = "";
+      state.successMessage = "";
     },
   },
   extraReducers: (builder) => {
