@@ -148,6 +148,14 @@ export const productReducer = createSlice({
         state.loader = false;
         state.product = payload.product;
         state.successMessage = payload.message;
+      })
+
+      .addCase(update_product_image.rejected, (state, { payload }) => {
+        state.errorMessage = payload.error;
+      })
+      .addCase(update_product_image.fulfilled, (state, { payload }) => {
+        state.product = payload.product;
+        state.successMessage = payload.message;
       });
   },
 });
