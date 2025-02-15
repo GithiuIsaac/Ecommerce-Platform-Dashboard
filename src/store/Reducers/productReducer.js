@@ -71,6 +71,30 @@ export const get_product = createAsyncThunk(
   }
 );
 
+export const update_product_image = createAsyncThunk(
+  "product/update-product-image",
+  async (
+    { prevImage, newImage, productId },
+    { rejectWithValue, fulfillWithValue }
+  ) => {
+    try {
+      const formData = new FormData();
+      formData.append("prevImage", prevImage);
+      formData.append("newImage", newImage);
+      formData.append("productId", productId);
+
+      const { data } = await api.post("/update-product-image", formData, {
+        withCredentials: true,
+      });
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const productReducer = createSlice({
   name: "product",
   initialState: {
