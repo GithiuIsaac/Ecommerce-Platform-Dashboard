@@ -7,6 +7,7 @@ import {
   get_product,
   messageClear,
   update_product,
+  update_product_image,
 } from "../../store/Reducers/productReducer";
 import toast from "react-hot-toast";
 import { PropagateLoader } from "react-spinners";
@@ -82,8 +83,6 @@ function EditProduct() {
     }
   }
 
-  // Save images into the state
-  const [images, setImages] = useState([]);
   const [showImage, setShowImage] = useState([]);
 
   // Change already selected image(s)
@@ -91,6 +90,14 @@ function EditProduct() {
   // files - Newly selected image
   function changeImage(img, files) {
     if (files.length > 0) {
+      dispatch(
+        update_product_image({
+          productId,
+          prevImage: img,
+          newImage: files[0],
+        })
+      );
+
       console.log(img);
       console.log(files[0]);
     }
