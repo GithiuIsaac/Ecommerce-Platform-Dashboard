@@ -1,13 +1,52 @@
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { FaEdit, FaImage } from "react-icons/fa";
 import { FadeLoader } from "react-spinners";
+import toast from "react-hot-toast";
+import {
+  add_profile_image,
+  messageClear,
+} from "../../store/Reducers/authReducer";
 
 function Profile() {
-  const image = true;
-  const loader = true;
-  const paymentStatus = "inactive";
+  const dispatch = useDispatch();
 
-  // Does this seller already have their information?
-  const userInfo = true;
+  // Load the userInfo from the auth state
+  const { userInfo, loader, successMessage, errorMessage } = useSelector(
+    (state) => state.auth
+  );
+
+  // Save image into the state
+  const [image, setImage] = useState([]);
+  const [showImage, setShowImage] = useState([]);
+
+  // When the seller already has their information, userInfo is true
+  // const userInfo = true;
+
+  // Handle the image
+  function addImage(e) {
+    if (e.target.files.length > 0) {
+      console.log(e.target.files[0]);
+      const formData = new FormData();
+      formData.append("image", e.target.files[0]);
+      dispatch(add_profile_image(formData));
+    }
+  }
+
+  // Display the response message on the dash, and if successful,
+  // clear the form fields
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      messageClear();
+      // dispatch(messageClear());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      messageClear();
+      // dispatch(messageClear());
+    }
+  }, [dispatch, errorMessage, successMessage]);
 
   return (
     <div className="px-2 lg:px-7 py-5">
@@ -15,12 +54,12 @@ function Profile() {
         <div className="w-full md:w-6/12">
           <div className="w-full p-4 bg-[#6a5fdf] rounded-md text-[#d0d2d6]">
             <div className="flex justify-center items-center py-3 rounded-md">
-              {image ? (
+              {userInfo?.image ? (
                 <label
                   htmlFor="img"
                   className="h-[150px] w-[200px] relative p-3 cursor-pointer overflow-hidden rounded-md">
-                  <img src="/images/demo.jpg" />
-                  {!loader && (
+                  <img src={userInfo.image} />
+                  {loader && (
                     <div className="bg-slate-600 absolute left-0 top-0 w-full h-full opacity-70 flex justify-center items-center z-20 rounded-md">
                       <span className="rounded-md">
                         <FadeLoader />
@@ -46,6 +85,7 @@ function Profile() {
                 </label>
               )}
               <input
+                onChange={addImage}
                 type="file"
                 className="hidden rounded-md"
                 id="img"
@@ -58,42 +98,41 @@ function Profile() {
                 </span>
                 <div className="flex gap-2">
                   <span>Name:</span>
-                  <span>Darware Sellers</span>
+                  <span>{userInfo.name}</span>
                 </div>
                 <div className="flex gap-2">
                   <span>Email:</span>
-                  <span>seller@gmail.com</span>
+                  <span>{userInfo.email}</span>
                 </div>
                 <div className="flex gap-2">
                   <span>Role:</span>
-                  <span>Seller</span>
+                  <span>{userInfo.role}</span>
                 </div>
                 <div className="flex gap-1">
                   <span className="py-1">Status:</span>
-                  <span className="p-1 rounded-md bg-green-500 text-white">
-                    Active
-                  </span>
+                  {userInfo.status === "active" ? (
+                    <span className="bg-green-500 text-white cursor-pointer font-normal p-1 rounded-md">
+                      {/* {userInfo.status} */}
+                      Active
+                    </span>
+                  ) : (
+                    <span className="bg-gray-500 text-white cursor-pointer font-normal p-1 rounded-md">
+                      {/* {userInfo.status} */}
+                      Inactive - Click to enable
+                    </span>
+                  )}
                 </div>
                 <div className="flex gap-1">
                   <span className="py-1">Payment Account:</span>
-                  {paymentStatus === "active" ? (
-                    <span className="bg-amber-500 text-white cursor-pointer font-normal p-1 rounded-md">
-                      Pending
+                  {userInfo.paymentAccount === "active" ? (
+                    <span className="bg-green-500 text-white cursor-pointer font-normal p-1 rounded-md">
+                      Active
                     </span>
                   ) : (
                     <span className="bg-blue-500 text-white cursor-pointer font-normal p-1 rounded-md">
                       Enable
                     </span>
                   )}
-                  {/* {paymentStatus === "active" ? (
-                    <span className="p-1 rounded-md bg-green-500 text-white">
-                      Active
-                    </span>
-                  ) : (
-                    <span className="p-1 rounded-md bg-yellow-500 text-white">
-                      Pending
-                    </span>
-                  )} */}
                 </div>
               </div>
             </div>

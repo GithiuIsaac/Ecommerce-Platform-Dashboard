@@ -57,6 +57,22 @@ export const get_user_info = createAsyncThunk(
   }
 );
 
+export const add_profile_image = createAsyncThunk(
+  "auth/add-profile-image",
+  async (image, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.post("/add-profile-image", image, {
+        withCredentials: true,
+      });
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const seller_register = createAsyncThunk(
   "auth/seller-register",
   async (info, { rejectWithValue, fulfillWithValue }) => {
@@ -165,6 +181,19 @@ export const authReducer = createSlice({
       .addCase(get_user_info.fulfilled, (state, { payload }) => {
         state.loader = false;
         state.userInfo = payload.userInfo;
+      })
+
+      .addCase(add_profile_image.pending, (state, { payload }) => {
+        state.loader = true;
+      })
+      .addCase(add_profile_image.rejected, (state, { payload }) => {
+        state.loader = false;
+        state.errorMessage = payload.error;
+      })
+      .addCase(add_profile_image.fulfilled, (state, { payload }) => {
+        state.loader = false;
+        state.userInfo = payload.userInfo;
+        state.successMessage = payload.message;
       });
   },
 });
