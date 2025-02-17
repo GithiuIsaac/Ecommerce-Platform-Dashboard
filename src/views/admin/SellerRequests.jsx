@@ -1,13 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
 import { FaEye } from "react-icons/fa";
+import { useDispatch, useSelector } from "react-redux";
+import Search from "../components/Search";
+import { get_seller_requests } from "../../store/Reducers/sellerReducer";
 
 function SellerRequests() {
+  const dispatch = useDispatch();
+  const { sellers, totalSellers } = useSelector((state) => state.seller);
+
   const [perPage, setPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState("");
-  const [showOrder, setShowOrder] = useState(false);
+
+  useEffect(() => {
+    dispatch(
+      get_seller_requests({
+        perPage: parseInt(perPage),
+        page: parseInt(currentPage),
+        searchValue,
+      })
+    );
+  }, [searchValue, currentPage, perPage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -15,19 +30,12 @@ function SellerRequests() {
         <h2 className="font-medium text-xl text-[#d0d2d6] pb-5">
           Manage Seller Requests
         </h2>
-        <div className="flex justify-between items-center">
-          <select
-            onChange={(e) => setPerPage(parseInt(e.target.value))}
-            className="px-4 py-2 hover:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]">
-            <option value="5">5</option>
-            <option value="10">10</option>
-            <option value="20">20</option>
-          </select>
-          <input
-            className="px-4 py-2 focus focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
-            type="text"
-            placeholder="Search Sellers"></input>
-        </div>
+        <Search
+          placeholder="Search Seller Requests"
+          setPerPage={setPerPage}
+          setSearchValue={setSearchValue}
+          searchValue={searchValue}
+        />
 
         {/* Sellers Table Section */}
         <div className="relative overflow-x-auto">
@@ -72,7 +80,7 @@ function SellerRequests() {
               </tr>
             </thead>
             <tbody>
-              {[1, 2, 3, 4, 5].map((data, index) => (
+              {sellers.map((data, index) => (
                 <tr
                   className="border-b border-slate-700"
                   key={index}>
@@ -80,35 +88,35 @@ function SellerRequests() {
                   <td
                     scope="row"
                     className="py-2 px-4 font-medium whitespace-nowrap">
-                    {data}
+                    {index + 1}
                   </td>
 
                   {/* Name column */}
                   <td
                     scope="row"
                     className="py-2 px-4 font-medium whitespace-nowrap">
-                    Darware Seller
+                    {data.name}
                   </td>
 
                   {/* Email column */}
                   <td
                     scope="row"
                     className="py-2 px-4 font-medium whitespace-nowrap">
-                    seller@email.com
+                    {data.email}
                   </td>
 
                   {/* Payment Status column */}
                   <td
                     scope="row"
                     className="py-2 px-4 font-medium whitespace-nowrap">
-                    Active
+                    {data.paymentAccount}
                   </td>
 
                   {/* Status column */}
                   <td
                     scope="row"
                     className="py-2 px-4 font-medium whitespace-nowrap">
-                    Pending
+                    {data.status}
                   </td>
 
                   {/* Action column */}
@@ -117,7 +125,8 @@ function SellerRequests() {
                     className="py-2 px-4 font-medium whitespace-nowrap">
                     <div className="flex justify-start items-center gap-4">
                       <Link
-                        to="/admin/dashboard/seller-details/2"
+                        // Pass the seller id for the seller
+                        to={`/admin/dashboard/seller-details/${data._id}`}
                         className="p-[6px] bg-green-500 rounded hover:shadow-lg hover:shadow-green-500/50">
                         <FaEye />
                       </Link>
