@@ -92,6 +92,21 @@ export const seller_register = createAsyncThunk(
   }
 );
 
+export const add_user_profile = createAsyncThunk(
+  "auth/add-user-profile",
+  async (info, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.post("/add-user-profile", info, {
+        withCredentials: true,
+      });
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 // The returnRole function decodes the accessToken
 function returnRole(token) {
   // The token is retrieved from local storage
@@ -191,6 +206,19 @@ export const authReducer = createSlice({
         state.errorMessage = payload.error;
       })
       .addCase(add_profile_image.fulfilled, (state, { payload }) => {
+        state.loader = false;
+        state.userInfo = payload.userInfo;
+        state.successMessage = payload.message;
+      })
+
+      .addCase(add_user_profile.pending, (state, { payload }) => {
+        state.loader = true;
+      })
+      .addCase(add_user_profile.rejected, (state, { payload }) => {
+        state.loader = false;
+        state.errorMessage = payload.error;
+      })
+      .addCase(add_user_profile.fulfilled, (state, { payload }) => {
         state.loader = false;
         state.userInfo = payload.userInfo;
         state.successMessage = payload.message;

@@ -6,7 +6,10 @@ import toast from "react-hot-toast";
 import {
   add_profile_image,
   messageClear,
+  add_user_profile,
 } from "../../store/Reducers/authReducer";
+import { PropagateLoader } from "react-spinners";
+import { overrideStyle } from "../../utils/utils";
 
 function Profile() {
   const dispatch = useDispatch();
@@ -16,12 +19,11 @@ function Profile() {
     (state) => state.auth
   );
 
-  // Save image into the state
-  const [image, setImage] = useState([]);
-  const [showImage, setShowImage] = useState([]);
-
-  // When the seller already has their information, userInfo is true
-  // const userInfo = true;
+  const [state, setState] = useState({
+    location: "",
+    town: "",
+    seller_name: "",
+  });
 
   // Handle the image
   function addImage(e) {
@@ -31,6 +33,14 @@ function Profile() {
       formData.append("image", e.target.files[0]);
       dispatch(add_profile_image(formData));
     }
+  }
+
+  // Input seller info
+  function handleInput(e) {
+    setState({
+      ...state,
+      [e.target.name]: e.target.value,
+    });
   }
 
   // Display the response message on the dash, and if successful,
@@ -47,6 +57,12 @@ function Profile() {
       // dispatch(messageClear());
     }
   }, [dispatch, errorMessage, successMessage]);
+
+  function addUserInfo(e) {
+    e.preventDefault();
+    console.log(state);
+    dispatch(add_user_profile(state));
+  }
 
   return (
     <div className="px-2 lg:px-7 py-5">
@@ -109,7 +125,7 @@ function Profile() {
                   <span>{userInfo.role}</span>
                 </div>
                 <div className="flex gap-1">
-                  <span className="py-1">Status:</span>
+                  <span className="py-1 pr-1">Status:</span>
                   {userInfo.status === "active" ? (
                     <span className="bg-green-500 text-white cursor-pointer font-normal p-1 rounded-md">
                       {/* {userInfo.status} */}
@@ -123,7 +139,7 @@ function Profile() {
                   )}
                 </div>
                 <div className="flex gap-1">
-                  <span className="py-1">Payment Account:</span>
+                  <span className="py-1 pr-1">Payment Account:</span>
                   {userInfo.paymentAccount === "active" ? (
                     <span className="bg-green-500 text-white cursor-pointer font-normal p-1 rounded-md">
                       Active
@@ -138,15 +154,17 @@ function Profile() {
             </div>
 
             <div className="px-0 md:px-5 py-2">
-              {!userInfo ? (
-                <form>
+              {!userInfo?.sellerInfo ? (
+                <form onSubmit={addUserInfo}>
                   <div className="flex flex-col w-full gap-1 mb-2">
-                    <label htmlFor="seller">Seller Name</label>
+                    <label htmlFor="seller_name">Seller Name</label>
                     <input
+                      onChange={handleInput}
+                      value={state.seller_name}
                       className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                       type="text"
-                      name="sellerName"
-                      id="seller"
+                      name="seller_name"
+                      id="seller_name"
                       placeholder="Seller Name"
                     />
                   </div>
@@ -154,6 +172,8 @@ function Profile() {
                   <div className="flex flex-col w-full gap-1 mb-2">
                     <label htmlFor="location">Location</label>
                     <input
+                      onChange={handleInput}
+                      value={state.location}
                       className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                       type="text"
                       name="location"
@@ -165,6 +185,8 @@ function Profile() {
                   <div className="flex flex-col w-full gap-1 mb-2">
                     <label htmlFor="town">Town</label>
                     <input
+                      onChange={handleInput}
+                      value={state.town}
                       className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                       type="text"
                       name="town"
@@ -173,8 +195,17 @@ function Profile() {
                     />
                   </div>
                   <div className="flex">
-                    <button className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2">
-                      Save Changes
+                    <button
+                      disabled={loader ? true : false}
+                      className="bg-red-500 w-[300px] hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2">
+                      {loader ? (
+                        <PropagateLoader
+                          cssOverride={overrideStyle}
+                          color="#fff"
+                        />
+                      ) : (
+                        "Save Changes"
+                      )}
                     </button>
                   </div>
                 </form>
@@ -185,15 +216,15 @@ function Profile() {
                   </span>
                   <div className="flex gap-2">
                     <span>Seller Name:</span>
-                    <span>Darware Sellers</span>
+                    <span>{userInfo.sellerInfo?.seller_name}</span>
                   </div>
                   <div className="flex gap-2">
                     <span>Location:</span>
-                    <span>Westlands</span>
+                    <span>{userInfo.sellerInfo?.location}</span>
                   </div>
                   <div className="flex gap-2">
                     <span>Town:</span>
-                    <span>Nairobi</span>
+                    <span>{userInfo.sellerInfo?.town}</span>
                   </div>
                 </div>
               )}
@@ -209,34 +240,34 @@ function Profile() {
               </h1>
               <form>
                 <div className="flex flex-col w-full gap-1 mb-2">
-                  <label htmlFor="email">Email</label>
+                  <label htmlFor="seller_email">Email</label>
                   <input
                     className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                     type="text"
-                    name="sellerEmail"
-                    id="email"
+                    name="seller_email"
+                    id="seller_email"
                     placeholder="Seller Email"
                   />
                 </div>
 
                 <div className="flex flex-col w-full gap-1 mb-2">
-                  <label htmlFor="currentPassword">Current Password</label>
+                  <label htmlFor="current_password">Current Password</label>
                   <input
                     className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                     type="password"
-                    name="currentPassword"
-                    id="currentPassword"
+                    name="current_password"
+                    id="current_password"
                     placeholder="Current Password"
                   />
                 </div>
 
                 <div className="flex flex-col w-full gap-1 mb-2">
-                  <label htmlFor="newPassword">New Password</label>
+                  <label htmlFor="new_password">New Password</label>
                   <input
                     className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                     type="password"
-                    name="newPassword"
-                    id="newPassword"
+                    name="new_password"
+                    id="new_password"
                     placeholder="New Password"
                   />
                 </div>
