@@ -118,7 +118,8 @@ const sellerRoutes = [
     element: <Profile />,
     // Access the Seller Profile Dashboard as the seller
     role: "seller",
-    status: "active",
+    // status: "active",
+    visibility: ["active, inactive", "pending"],
   },
 ];
 
