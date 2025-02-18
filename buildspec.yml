@@ -9,6 +9,8 @@ phases:
       # Configure Git
       - git config --global user.email "your-email@example.com"
       - git config --global user.name "Your Name"
+      # Clear existing credential helpers first
+      - git config --global --unset-all credential.helper
       # Configure GitLab credentials
       - git config --global credential.helper '!aws codecommit credential-helper $@'
       - git config --global credential.UseHttpPath true
@@ -24,7 +26,7 @@ phases:
       # List all environment variables at once
       - echo "=== All Environment Variables ==="
       - env | sort
-  
+
   build:
     commands:
       # Clone CodeCommit repository
