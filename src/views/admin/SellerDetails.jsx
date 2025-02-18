@@ -1,4 +1,34 @@
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
+import { get_seller } from "../../store/Reducers/sellerReducer";
+
 function SellerDetails() {
+  // Grab the sellerId from the params
+  const { sellerId } = useParams();
+
+  const dispatch = useDispatch();
+
+  // Retrieve the seller details and store them in the seller state store
+  useEffect(() => {
+    console.log("Retrieving seller info:", sellerId);
+    dispatch(get_seller(sellerId));
+  }, [dispatch, sellerId]);
+
+  // Retrieve the seller from the seller state store
+  const { seller, loader, errorMessage, successMessage } = useSelector(
+    (state) => state.seller
+  );
+
+  const [state, setState] = useState({
+    name: "",
+    email: "",
+    role: "",
+    paymentAccount: "",
+    status: "",
+    sellerInfo: {},
+  });
+
   return (
     <div className="px-2 lg:px-7 pt-5">
       <div className="w-full p-4 bg-[#6a5fdf] rounded-md">
@@ -25,27 +55,31 @@ function SellerDetails() {
               <div className="flex justify-between text-sm flex-col gap-2 p-4 bg-[#9e97e9] rounded-md">
                 <div className="flex gap-2 font-bold text-black">
                   <span>Name: </span>
-                  <span>Darware Seller</span>
+                  <span>{seller.name}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Email: </span>
-                  <span>seller@email.com</span>
+                  <span>{seller.email}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Role: </span>
-                  <span>Seller</span>
+                  <span>{seller.role}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Status: </span>
-                  <span>Active</span>
+                  <span>{seller.status}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Payment Status: </span>
-                  <span>Active</span>
+                  <span>{seller.paymentAccount}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Location: </span>
-                  <span>Westlands, Nairobi</span>
+                  {seller?.sellerInfo && (
+                    <span>
+                      {seller.sellerInfo.location}, {seller.sellerInfo.town}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -59,7 +93,9 @@ function SellerDetails() {
               <div className="flex justify-between text-sm flex-col gap-2 p-4 bg-[#9e97e9] rounded-md">
                 <div className="flex gap-2 font-bold text-black">
                   <span>Shop Name: </span>
-                  <span>Darware Ecommerce</span>
+                  {seller?.sellerInfo && (
+                    <span>{seller.sellerInfo.seller_name}</span>
+                  )}
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Total Products: </span>
