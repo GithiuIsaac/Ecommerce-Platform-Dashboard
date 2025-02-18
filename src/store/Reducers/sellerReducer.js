@@ -23,6 +23,39 @@ export const get_seller_requests = createAsyncThunk(
   }
 );
 
+// Get specific seller details
+export const get_seller = createAsyncThunk(
+  "seller/get-seller",
+  async (sellerId, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get(`/get-seller/${sellerId}`, {
+        withCredentials: true,
+      });
+      console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+// export const update_seller_request = createAsyncThunk(
+//   "seller/update-seller-request",
+//   async (seller, { rejectWithValue, fulfillWithValue }) => {
+//     try {
+//       const { data } = await api.post("/update-seller-request", seller, {
+//         withCredentials: true,
+//       });
+//       console.log(data);
+//       return fulfillWithValue(data);
+//     } catch (error) {
+//       // console.log(error.response.data);
+//       return rejectWithValue(error.response.data);
+//     }
+//   }
+// );
+
 export const sellerReducer = createSlice({
   name: "seller",
   initialState: {
@@ -30,6 +63,7 @@ export const sellerReducer = createSlice({
     errorMessage: "",
     loader: false,
     sellers: [],
+    seller: "",
     totalSellers: 0,
   },
   reducers: {
@@ -38,11 +72,16 @@ export const sellerReducer = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(get_seller_requests.fulfilled, (state, { payload }) => {
-      // Store the totalSellers and sellers values in the seller state store
-      state.totalSellers = payload.totalSellers;
-      state.sellers = payload.sellers;
-    });
+    builder
+      .addCase(get_seller_requests.fulfilled, (state, { payload }) => {
+        // Store the totalSellers and sellers values in the seller state store
+        state.totalSellers = payload.totalSellers;
+        state.sellers = payload.sellers;
+      })
+      .addCase(get_seller.fulfilled, (state, { payload }) => {
+        // Store the seller details in the seller state store
+        state.seller = payload.seller;
+      });
   },
 });
 
