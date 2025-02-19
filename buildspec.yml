@@ -10,7 +10,7 @@ phases:
       - git config --global user.email "igithiu@gmail.com"
       - git config --global user.name "igithiu"
       # Clear existing credential helpers first
-      # - git config --global --unset-all credential.helper
+      - git config --global --unset-all credential.helper
       # Configure GitLab credentials
       # - git config --global credential.helper '!aws codecommit credential-helper $@'
       - git config --global credential.helper store
