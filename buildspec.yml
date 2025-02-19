@@ -10,27 +10,27 @@ phases:
       - git config --global user.email "igithiu@gmail.com"
       - git config --global user.name "igithiu"
       # Clear existing credential helpers first
-      - git config --global --unset-all credential.helper
+      # - git config --global --unset-all credential.helper
       # Configure GitLab credentials
-      - git config --global credential.helper '!aws codecommit credential-helper $@'
-      - git config --global credential.UseHttpPath true
-      - echo "CODEBUILD_RESOLVED_SOURCE_VERSION = $CODEBUILD_RESOLVED_SOURCE_VERSION"
-      # Add GitLab token to credentials
-      - echo "https://oauth2:${GITLAB_TOKEN}@gitlab.com"
-      - echo "https://oauth2:${GITLAB_TOKEN}@gitlab.com" > ~/.git-credentials
+      # - git config --global credential.helper '!aws codecommit credential-helper $@'
       - git config --global credential.helper store
+      - git config --global credential.UseHttpPath true
+      - echo "https://oauth2:${GITLAB_TOKEN}@gitlab.com" > ~/.git-credentials
+      
+      # Debug information
+      - echo "Current directory: $(pwd)"
+      - echo "Git status: $(git status)"
+      - echo "CODEBUILD_RESOLVED_SOURCE_VERSION = $CODEBUILD_RESOLVED_SOURCE_VERSION"
       - git log | head -10
       - git status
       - git describe --all
-
       # List all environment variables at once
-      - echo "=== All Environment Variables ==="
-      - env | sort
+      # - echo "=== All Environment Variables ==="
+      # - env | sort
 
   build:
-    commands:
-      # Clone CodeCommit repository
-      - git clone --mirror $CODECOMMIT_CLONE_URL source
-      - cd source
-      # Push to GitLab
-      - git push --mirror $GITLAB_REPO_URL
+    commands:      
+      # Add GitLab remote and push
+      - git remote add gitlab $GITLAB_REPO_URL
+      - git push gitlab
+      # - git push --mirror $GITLAB_REPO_URL
