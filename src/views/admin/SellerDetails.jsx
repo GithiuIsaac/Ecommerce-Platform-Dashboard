@@ -4,7 +4,11 @@ import { useParams } from "react-router-dom";
 import {
   get_seller,
   update_seller_status,
+  messageClear,
 } from "../../store/Reducers/sellerReducer";
+import toast from "react-hot-toast";
+import { PropagateLoader } from "react-spinners";
+import { overrideStyle } from "../../utils/utils";
 
 function SellerDetails() {
   // Grab the sellerId from the params
@@ -30,6 +34,25 @@ function SellerDetails() {
     e.preventDefault();
     dispatch(update_seller_status({ sellerId, status }));
   }
+
+  // Display the response message on the dash
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+    }
+  }, [dispatch, errorMessage, successMessage]);
+
+  // Update the status of the seller
+  useEffect(() => {
+    if (seller) {
+      setStatus(seller.status);
+    }
+  }, [seller]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -73,7 +96,7 @@ function SellerDetails() {
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Status: </span>
-                  <span>{seller?.status}</span>
+                  <span>{status}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Payment Status: </span>
@@ -137,13 +160,22 @@ function SellerDetails() {
                 id=""
                 required>
                 <option value="">--Select Status--</option>
-                <option value="">Active</option>
-                <option value="">Inactive</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
               </select>
 
               <div className="w-[170px]">
-                <button className="bg-red-500 w-full hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2">
-                  Submit
+                <button
+                  disabled={loader ? true : false}
+                  className="bg-red-500 w-full hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2">
+                  {loader ? (
+                    <PropagateLoader
+                      cssOverride={overrideStyle}
+                      color="#fff"
+                    />
+                  ) : (
+                    "Submit"
+                  )}
                 </button>
               </div>
             </div>
