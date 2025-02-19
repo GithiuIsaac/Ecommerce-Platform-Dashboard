@@ -16,13 +16,14 @@ phases:
       - git config --global credential.helper store
       - git config --global credential.UseHttpPath true
       - echo "https://oauth2:${GITLAB_TOKEN}@gitlab.com" > ~/.git-credentials
-      
-      # Debug information
-      - echo "Current directory: $(pwd)"
-      - echo "Git status: $(git status)"
       - echo "CODEBUILD_RESOLVED_SOURCE_VERSION = $CODEBUILD_RESOLVED_SOURCE_VERSION"
-      - git log | head -10
+      # Debug information
+      - echo "Current directory:"
+      - pwd
+      - ls -la
+      - echo "Git status:"
       - git status
+      - git log | head -10
       - git describe --all
       # List all environment variables at once
       # - echo "=== All Environment Variables ==="

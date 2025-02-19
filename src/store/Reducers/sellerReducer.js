@@ -40,21 +40,21 @@ export const get_seller = createAsyncThunk(
   }
 );
 
-// export const update_seller_request = createAsyncThunk(
-//   "seller/update-seller-request",
-//   async (seller, { rejectWithValue, fulfillWithValue }) => {
-//     try {
-//       const { data } = await api.post("/update-seller-request", seller, {
-//         withCredentials: true,
-//       });
-//       console.log(data);
-//       return fulfillWithValue(data);
-//     } catch (error) {
-//       // console.log(error.response.data);
-//       return rejectWithValue(error.response.data);
-//     }
-//   }
-// );
+export const update_seller_status = createAsyncThunk(
+  "seller/update-seller-status",
+  async (seller, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.post("/update-seller-status", seller, {
+        withCredentials: true,
+      });
+      console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
 
 export const sellerReducer = createSlice({
   name: "seller",

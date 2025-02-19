@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import { get_seller } from "../../store/Reducers/sellerReducer";
+import {
+  get_seller,
+  update_seller_status,
+} from "../../store/Reducers/sellerReducer";
 
 function SellerDetails() {
   // Grab the sellerId from the params
@@ -20,14 +23,13 @@ function SellerDetails() {
     (state) => state.seller
   );
 
-  const [state, setState] = useState({
-    name: "",
-    email: "",
-    role: "",
-    paymentAccount: "",
-    status: "",
-    sellerInfo: {},
-  });
+  const [status, setStatus] = useState("");
+
+  // Toggle seller between active and inactive
+  function toggleSeller(e) {
+    e.preventDefault();
+    dispatch(update_seller_status({ sellerId, status }));
+  }
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -40,10 +42,14 @@ function SellerDetails() {
           <div className="w-0.5/12 flex items-center p-3 justify-center"></div>
           <div className="w-2/12 flex items-center p-3 mr-3">
             <div>
-              <img
-                className="w-full h-[230px] rounded-md"
-                src="/images/demo.jpg"
-              />
+              {!seller?.image ? (
+                <img
+                  className="w-full h-[230px] rounded-md"
+                  src="/images/demo.jpg"
+                />
+              ) : (
+                <span>Image Not Uploaded</span>
+              )}
             </div>
           </div>
 
@@ -55,23 +61,23 @@ function SellerDetails() {
               <div className="flex justify-between text-sm flex-col gap-2 p-4 bg-[#9e97e9] rounded-md">
                 <div className="flex gap-2 font-bold text-black">
                   <span>Name: </span>
-                  <span>{seller.name}</span>
+                  <span>{seller?.name}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Email: </span>
-                  <span>{seller.email}</span>
+                  <span>{seller?.email}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Role: </span>
-                  <span>{seller.role}</span>
+                  <span>{seller?.role}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Status: </span>
-                  <span>{seller.status}</span>
+                  <span>{seller?.status}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Payment Status: </span>
-                  <span>{seller.paymentAccount}</span>
+                  <span>{seller?.paymentAccount}</span>
                 </div>
                 <div className="flex gap-2 font-bold text-black">
                   <span>Location: </span>
@@ -120,12 +126,16 @@ function SellerDetails() {
         </div>
 
         <div>
-          <form>
+          {/* Admin should be able to enable/disable a seller */}
+          <form onSubmit={toggleSeller}>
             <div className="flex gap-4 py-3">
               <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
                 className="px-4 py-2 hover:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                 name=""
-                id="">
+                id=""
+                required>
                 <option value="">--Select Status--</option>
                 <option value="">Active</option>
                 <option value="">Inactive</option>
