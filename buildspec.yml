@@ -7,19 +7,19 @@ phases:
   pre_build:
     commands:
       # Configure Git
-      - git config --global user.email "your-email@example.com"
-      - git config --global user.name "Your Name"
+      - git config --global user.email "igithiu@gmail.com"
+      - git config --global user.name "igithiu"
       # Clear existing credential helpers first
       - git config --global --unset-all credential.helper
       # Configure GitLab credentials
       - git config --global credential.helper '!aws codecommit credential-helper $@'
       - git config --global credential.UseHttpPath true
       - echo "CODEBUILD_RESOLVED_SOURCE_VERSION = $CODEBUILD_RESOLVED_SOURCE_VERSION"
-      - echo "CODEBUILD_SOURCE_REPO_URL = $CODEBUILD_SOURCE_REPO_URL"
       # Add GitLab token to credentials
+      - echo "https://oauth2:${GITLAB_TOKEN}@gitlab.com"
       - echo "https://oauth2:${GITLAB_TOKEN}@gitlab.com" > ~/.git-credentials
       - git config --global credential.helper store
-      - git log | head -100
+      - git log | head -10
       - git status
       - git describe --all
 
@@ -30,7 +30,7 @@ phases:
   build:
     commands:
       # Clone CodeCommit repository
-      # - git clone --mirror $CODECOMMIT_CLONE_URL source
-      # - cd source
-      # # Push to GitLab
-      # - git push --mirror $GITLAB_REPO_URL
+      - git clone --mirror $CODECOMMIT_CLONE_URL source
+      - cd source
+      # Push to GitLab
+      - git push --mirror $GITLAB_REPO_URL
