@@ -24,9 +24,6 @@ phases:
       - git log -5
       - git describe --all
       - git remote -v
-      # List all environment variables at once
-      # - echo "=== All Environment Variables ==="
-      # - env | sort
 
   build:
     commands:      
