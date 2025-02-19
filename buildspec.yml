@@ -25,6 +25,7 @@ phases:
       - git status
       - git log | head -10
       - git describe --all
+      - git remote -v
       # List all environment variables at once
       # - echo "=== All Environment Variables ==="
       # - env | sort
@@ -33,5 +34,6 @@ phases:
     commands:      
       # Add GitLab remote and push
       - git remote add gitlab $GITLAB_REPO_URL
-      - git push gitlab
+      - git remote -v
+      - git push gitlab main
       # - git push --mirror $GITLAB_REPO_URL
