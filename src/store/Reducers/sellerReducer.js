@@ -42,9 +42,9 @@ export const get_seller = createAsyncThunk(
 
 export const update_seller_status = createAsyncThunk(
   "seller/update-seller-status",
-  async (seller, { rejectWithValue, fulfillWithValue }) => {
+  async (sellerInfo, { rejectWithValue, fulfillWithValue }) => {
     try {
-      const { data } = await api.post("/update-seller-status", seller, {
+      const { data } = await api.post("/update-seller-status", sellerInfo, {
         withCredentials: true,
       });
       console.log(data);
@@ -69,6 +69,7 @@ export const sellerReducer = createSlice({
   reducers: {
     messageClear: (state, _) => {
       state.errorMessage = "";
+      state.successMessage = "";
     },
   },
   extraReducers: (builder) => {
@@ -79,6 +80,20 @@ export const sellerReducer = createSlice({
         state.sellers = payload.sellers;
       })
       .addCase(get_seller.fulfilled, (state, { payload }) => {
+        // Store the seller details in the seller state store
+        state.seller = payload.seller;
+      })
+      .addCase(update_seller_status.pending, (state, { payload }) => {
+        state.loader = true;
+      })
+      .addCase(update_seller_status.rejected, (state, { payload }) => {
+        state.loader = false;
+        state.errorMessage = payload.error;
+      })
+      .addCase(update_seller_status.fulfilled, (state, { payload }) => {
+        state.loader = false;
+        // Store the success message in the seller state store
+        state.successMessage = payload.message;
         // Store the seller details in the seller state store
         state.seller = payload.seller;
       });
