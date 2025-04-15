@@ -2,9 +2,20 @@ import { Outlet } from "react-router-dom";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 import Footer from "./Footer";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { socket } from "../utils/utils";
+import { useSelector } from "react-redux";
 
 function MainLayout() {
+  const { userInfo } = useSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (userInfo && userInfo.role === "seller") {
+      socket.emit("add_seller", userInfo._id, userInfo);
+    } else {
+      socket.emit("add_admin", userInfo);
+    }
+  }, [userInfo]);
   const [showSidebar, setShowSidebar] = useState(false);
 
   return (
