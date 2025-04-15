@@ -32,7 +32,7 @@ export const chatReducer = createSlice({
     currentCustomer: {},
     currentSeller: {},
     sellers: [],
-    customers: [],
+    // customers: [],
   },
   reducers: {
     messageClear: (state, _) => {
@@ -41,13 +41,12 @@ export const chatReducer = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder;
-    // .addCase(admin_login.fulfilled, (state, { payload }) => {
-    //   state.loader = false;
-    //   state.messages = payload.messages;
-    //   state.linkedCustomers = payload.linkedCustomers;
-    //   state.currentCustomer = payload.currentCustomer;
-    // })
+    builder.addCase(get_customers.fulfilled, (state, { payload }) => {
+      // state.loader = false;
+      // state.messages = payload.messages;
+      state.linkedCustomers = payload.linkedCustomers;
+      // state.customers = payload.customers;
+    });
   },
 });
 
