@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   get_customer_messages,
   get_customers,
+  send_message,
 } from "../../store/Reducers/chatReducer";
 import { Link, useParams } from "react-router-dom";
 
@@ -15,6 +16,7 @@ function SellerToCustomer() {
     (state) => state.chat
   );
   const [show, setShow] = useState(false);
+  const [msg, setMsg] = useState("");
 
   // Get the customerId from the params
   const { customerId } = useParams();
@@ -29,7 +31,23 @@ function SellerToCustomer() {
     }
   }, [customerId]);
 
-  // const customerId = 65;
+  function sendMessage(e) {
+    e.preventDefault();
+    if (msg) {
+      dispatch(
+        send_message({
+          // Customer is the receiver
+          customerId: customerId,
+          customerName: currentCustomer?.name,
+          msg,
+          sellerId: userInfo._id,
+          sellerName: userInfo?.sellerInfo?.seller_name,
+          // Seller is the sender
+        })
+      );
+      setMsg("");
+    }
+  }
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -73,7 +91,7 @@ function SellerToCustomer() {
               ))}
             </div>
           </div>
-          {currentCustomer ? (
+          {customerId ? (
             <div className="w-full md:w-[calc(100%-200px)] md:pl-4">
               <div className="flex justify-between items-center">
                 {customerId && (
@@ -114,7 +132,10 @@ function SellerToCustomer() {
                             <div className="relative">
                               <img
                                 className="w-[38px] h-[38px] border-green-500 border-2 max-w-[38px] p-[3px] rounded-full"
-                                src="/images/admin.jpg"
+                                // src="/images/admin.jpg"
+                                src={
+                                  currentCustomer?.image || "/images/demo.jpg"
+                                }
                               />
                               <div className="w-[10px] h-[10px] bg-green-500 rounded-full absolute right-0 bottom-0"></div>
                             </div>
@@ -151,12 +172,19 @@ function SellerToCustomer() {
               </div>
 
               {/* Message input form */}
-              <form className="flex gap-3">
+              <form
+                onSubmit={sendMessage}
+                className="flex gap-3">
                 <input
+                  value={msg}
+                  onChange={(e) => setMsg(e.target.value)}
+                  id="message"
+                  name="message"
                   className="w-full flex justify-between h-[60px] px-2 border border-slate-700 py-[5px] focus:border-blue-500 rounded-md outline-none bg-transparent text-[#d0d2d6]"
                   type="text"
-                  placeholder="Type your message here"
+                  placeholder="Send the customer a message"
                 />
+
                 <button className="shadow-lg hover:shadow-cyan-500/50 text-semibold w-[75px] h-[60px] rounded-md text-white flex justify-center items-center">
                   <IoMdSend />
                 </button>
