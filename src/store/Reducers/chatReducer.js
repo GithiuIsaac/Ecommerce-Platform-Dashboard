@@ -38,6 +38,23 @@ export const get_customer_messages = createAsyncThunk(
   }
 );
 
+// The send_message function sends the message, seller and customer info to the backend.
+export const send_message = createAsyncThunk(
+  "chat/send-message",
+  async (info, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.post("/chat/seller/send-message", info, {
+        withCredentials: true,
+      });
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const chatReducer = createSlice({
   name: "chat",
   initialState: {
@@ -72,6 +89,22 @@ export const chatReducer = createSlice({
       .addCase(get_customer_messages.fulfilled, (state, { payload }) => {
         state.messages = payload.messages;
         state.currentCustomer = payload.currentCustomer;
+      })
+      .addCase(send_message.fulfilled, (state, { payload }) => {
+        let customers = state.linkedCustomers;
+        // Update the customer chat position in real time
+        let customerIndex = customers.findIndex(
+          (customer) => customer.userId === payload.message.receiverId
+        );
+        while (customerIndex > 0) {
+          let temp = customers[customerIndex];
+          customers[customerIndex] = customers[customerIndex - 1];
+          customers[customerIndex - 1] = temp;
+          customerIndex--;
+        }
+        state.messages = [...state.messages, payload.message];
+        state.linkedCustomers = customers;
+        state.successMessage = "Message Sent!";
       });
   },
 });
