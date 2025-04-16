@@ -5,16 +5,17 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   get_customer_messages,
   get_customers,
+  messageClear,
   send_message,
 } from "../../store/Reducers/chatReducer";
 import { Link, useParams } from "react-router-dom";
+import { socket } from "../../utils/utils";
 
 function SellerToCustomer() {
   const dispatch = useDispatch();
   const { userInfo } = useSelector((state) => state.auth);
-  const { linkedCustomers, currentCustomer, messages } = useSelector(
-    (state) => state.chat
-  );
+  const { linkedCustomers, currentCustomer, messages, successMessage } =
+    useSelector((state) => state.chat);
   const [show, setShow] = useState(false);
   const [msg, setMsg] = useState("");
 
@@ -48,6 +49,13 @@ function SellerToCustomer() {
       setMsg("");
     }
   }
+
+  useEffect(() => {
+    if (successMessage) {
+      socket.emit("send_seller_message", messages[messages.length - 1]);
+      dispatch(messageClear());
+    }
+  }, [successMessage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
