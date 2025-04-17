@@ -81,10 +81,7 @@ export const chatReducer = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(get_customers.fulfilled, (state, { payload }) => {
-        // state.loader = false;
-        // state.messages = payload.messages;
         state.linkedCustomers = payload.linkedCustomers;
-        // state.customers = payload.customers;
       })
       .addCase(get_customer_messages.fulfilled, (state, { payload }) => {
         state.messages = payload.messages;
