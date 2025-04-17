@@ -7,9 +7,11 @@ import {
   get_customers,
   messageClear,
   send_message,
+  updateMessage,
 } from "../../store/Reducers/chatReducer";
 import { Link, useParams } from "react-router-dom";
 import { socket } from "../../utils/utils";
+import toast from "react-hot-toast";
 
 function SellerToCustomer() {
   const dispatch = useDispatch();
@@ -18,6 +20,8 @@ function SellerToCustomer() {
     useSelector((state) => state.chat);
   const [show, setShow] = useState(false);
   const [msg, setMsg] = useState("");
+  const [receivedMessage, setReceivedMessage] = useState("");
+  // const [activeCustomers, setActiveCustomers] = useState([]);
 
   // Get the customerId from the params
   const { customerId } = useParams();
@@ -56,6 +60,32 @@ function SellerToCustomer() {
       dispatch(messageClear());
     }
   }, [successMessage]);
+
+  useEffect(() => {
+    // Listen for incoming messages from the server
+    socket.on("receive_customer_message", (message) => {
+      // console.log(message);
+      setReceivedMessage(message);
+    });
+    // socket.on("active_customers", (allCustomers) => {
+    //   // console.log(allCustomers);
+    //   setActiveCustomers(allCustomers);
+    // });
+  }, []);
+
+  useEffect(() => {
+    if (receivedMessage) {
+      if (
+        customerId === receivedMessage.senderId &&
+        userInfo._id === receivedMessage.receiverId
+      ) {
+        dispatch(updateMessage(receivedMessage));
+      } else {
+        toast.success(receivedMessage.senderName + " sent you a message");
+        dispatch(messageClear());
+      }
+    }
+  }, [receivedMessage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
