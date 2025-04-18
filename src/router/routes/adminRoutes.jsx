@@ -61,7 +61,12 @@ const adminRoutes = [
     role: "admin",
   },
   {
-    path: "admin/dashboard/chat-sellers",
+    path: "admin/dashboard/chat-seller/:sellerId",
+    element: <ChatSeller />,
+    role: "admin",
+  },
+  {
+    path: "admin/dashboard/chat-seller",
     element: <ChatSeller />,
     // Access the ChatSeller route only as admin
     role: "admin",
