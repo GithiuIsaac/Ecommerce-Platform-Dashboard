@@ -8,7 +8,9 @@ import { Link, useParams } from "react-router-dom";
 function ChatSeller() {
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
-  const { sellers, currentSeller } = useSelector((state) => state.chat);
+  const { sellers, currentSeller, activeSellers } = useSelector(
+    (state) => state.chat
+  );
 
   useEffect(() => {
     dispatch(get_sellers());
@@ -47,7 +49,9 @@ function ChatSeller() {
                       className="w-[38px] h-[38px] border-white border-2 max-w-[38px] p-[2px] rounded-full"
                       src={seller.image || "/images/admin.jpg"}
                     />
-                    <div className="w-[10px] h-[10px] bg-green-500 rounded-full absolute right-0 bottom-0"></div>
+                    {activeSellers?.some((s) => s.sellerId === seller?._id) && (
+                      <div className="w-[10px] h-[10px] bg-green-500 rounded-full absolute right-0 bottom-0"></div>
+                    )}
                   </div>
                   <div className="flex justify-center items-start flex-col w-full">
                     <div className="flex justify-between items-center w-full">
