@@ -55,6 +55,24 @@ export const send_message = createAsyncThunk(
   }
 );
 
+// Seller to Admin Chat Methods
+// The get_sellers function retrieves all the sellers
+export const get_sellers = createAsyncThunk(
+  "chat/get-sellers",
+  async (_, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get("/chat/admin/get-sellers", {
+        withCredentials: true,
+      });
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const chatReducer = createSlice({
   name: "chat",
   initialState: {
@@ -68,9 +86,8 @@ export const chatReducer = createSlice({
     activeSellers: [],
     activeAdmin: "",
     currentCustomer: null,
-    currentSeller: {},
+    currentSeller: null,
     sellers: [],
-    // customers: [],
   },
   reducers: {
     messageClear: (state, _) => {
@@ -79,6 +96,12 @@ export const chatReducer = createSlice({
     },
     updateMessage: (state, { payload }) => {
       state.messages = [...state.messages, payload];
+    },
+    updateSellers: (state, { payload }) => {
+      state.activeSellers = payload;
+    },
+    updateCustomers: (state, { payload }) => {
+      state.activeCustomers = payload;
     },
   },
   extraReducers: (builder) => {
@@ -105,10 +128,14 @@ export const chatReducer = createSlice({
         state.messages = [...state.messages, payload.message];
         state.linkedCustomers = customers;
         state.successMessage = "Message Sent!";
+      })
+      .addCase(get_sellers.fulfilled, (state, { payload }) => {
+        state.sellers = payload.sellers;
       });
   },
 });
 
-export const { messageClear, updateMessage } = chatReducer.actions;
+export const { messageClear, updateMessage, updateSellers, updateCustomers } =
+  chatReducer.actions;
 
 export default chatReducer.reducer;
