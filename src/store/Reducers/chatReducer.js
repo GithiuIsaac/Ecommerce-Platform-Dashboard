@@ -73,6 +73,24 @@ export const get_sellers = createAsyncThunk(
   }
 );
 
+// The send_admin_message function sends the message & seller info to the backend.
+// The sender here is the admin
+export const send_admin_message = createAsyncThunk(
+  "chat/send-admin-message",
+  async (info, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.post("/chat/admin/send-message", info, {
+        withCredentials: true,
+      });
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const chatReducer = createSlice({
   name: "chat",
   initialState: {
