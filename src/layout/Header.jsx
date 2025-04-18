@@ -2,7 +2,7 @@ import { useSelector } from "react-redux";
 import { FaList } from "react-icons/fa";
 
 function Header({ showSidebar, setShowSidebar }) {
-  const { role } = useSelector((state) => state.auth);
+  const { role, userInfo } = useSelector((state) => state.auth);
   return (
     <header>
       <div className="fixed top-0 left-0 w-full py-3 px-1 lg:px-1 z-40">
@@ -27,18 +27,24 @@ function Header({ showSidebar, setShowSidebar }) {
             <div className="flex justify-center items-center">
               <div className="flex justify-center items-center gap-3">
                 <div className="flex justify-center items-center flex-col text-end">
-                  <h2 className="text-md font-semibold">
-                    {role === "seller" ? "Darware Seller" : "Darware Admin"}
-                  </h2>
+                  <h2 className="text-md font-semibold">{userInfo?.name}</h2>
                   <span className="text-[14px] w-full font-normal">
-                    {role === "seller" ? "Seller" : "Admin"}
+                    {userInfo?.role}
                   </span>
                 </div>
-                <img
-                  className="w-[45px] h-[45px] rounded-full overflow-hidden"
-                  src="/images/admin.jpg"
-                  alt="Admin image"
-                />
+                {role === "admin" ? (
+                  <img
+                    className="w-[45px] h-[45px] rounded-full overflow-hidden"
+                    src="/images/admin.jpg"
+                    alt="Admin image"
+                  />
+                ) : (
+                  <img
+                    className="w-[45px] h-[45px] rounded-full overflow-hidden"
+                    src={userInfo?.image || "/images/admin.jpg"}
+                    alt="Admin image"
+                  />
+                )}
               </div>
             </div>
           </div>
