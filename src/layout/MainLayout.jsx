@@ -4,9 +4,11 @@ import Sidebar from "./Sidebar";
 import Footer from "./Footer";
 import { useEffect, useState } from "react";
 import { socket } from "../utils/utils";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { updateCustomers, updateSellers } from "../store/Reducers/chatReducer";
 
 function MainLayout() {
+  const dispatch = useDispatch();
   const { userInfo } = useSelector((state) => state.auth);
 
   useEffect(() => {
@@ -17,6 +19,15 @@ function MainLayout() {
     }
   }, [userInfo]);
   const [showSidebar, setShowSidebar] = useState(false);
+
+  useEffect(() => {
+    socket.on("active_customers", (allCustomers) => {
+      dispatch(updateCustomers(allCustomers));
+    });
+    socket.on("active_sellers", (allSellers) => {
+      dispatch(updateSellers(allSellers));
+    });
+  });
 
   return (
     <div className="bg-[#cdcae9] w-full min-h-screen">
