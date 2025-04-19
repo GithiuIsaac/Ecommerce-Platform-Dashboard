@@ -3,6 +3,7 @@ import { IoMdCloseCircle, IoMdSend } from "react-icons/io";
 import { FaList } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  get_admin_messages,
   get_sellers,
   send_admin_message,
 } from "../../store/Reducers/chatReducer";
@@ -37,12 +38,18 @@ function ChatSeller() {
           receiverId: sellerId,
           msg,
           senderName: "Admin",
-          receiverName: currentSeller?.name,
+          receiverName: currentSeller?.sellerInfo?.seller_name,
         })
       );
       setMsg("");
     }
   }
+
+  useEffect(() => {
+    if (sellerId) {
+      dispatch(get_admin_messages(sellerId));
+    }
+  }, [sellerId]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
