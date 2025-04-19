@@ -149,6 +149,13 @@ export const chatReducer = createSlice({
       })
       .addCase(get_sellers.fulfilled, (state, { payload }) => {
         state.sellers = payload.sellers;
+      })
+      .addCase(send_admin_message.fulfilled, (state, { payload }) => {
+        state.sellerAdminMessages = [
+          ...state.sellerAdminMessages,
+          payload.message,
+        ];
+        state.successMessage = "Message Sent!";
       });
   },
 });
