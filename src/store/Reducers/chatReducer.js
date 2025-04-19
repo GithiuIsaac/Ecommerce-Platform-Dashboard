@@ -74,7 +74,7 @@ export const get_sellers = createAsyncThunk(
 );
 
 // The send_admin_message function sends the message & seller info to the backend.
-// The sender here is the admin
+// The sender here is either the admin or the seller
 export const send_admin_message = createAsyncThunk(
   "chat/send-admin-message",
   async (info, { rejectWithValue, fulfillWithValue }) => {
@@ -94,14 +94,31 @@ export const send_admin_message = createAsyncThunk(
 // The get_admin_messages function retrieves all the messages for the admin for a particular seller.
 export const get_admin_messages = createAsyncThunk(
   "chat/get-admin-messages",
-  async (sellerId, { rejectWithValue, fulfillWithValue }) => {
+  async (receiverId, { rejectWithValue, fulfillWithValue }) => {
     try {
       const { data } = await api.get(
-        `/chat/admin/get-admin-messages/${sellerId}`,
+        `/chat/admin/get-admin-messages/${receiverId}`,
         {
           withCredentials: true,
         }
       );
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+// The get_seller_messages function retrieves all the messages from a particular seller for the admin.
+export const get_seller_messages = createAsyncThunk(
+  "chat/get-seller-messages",
+  async (receiverId, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get("/chat/seller/get-seller-messages", {
+        withCredentials: true,
+      });
       // console.log(data);
       return fulfillWithValue(data);
     } catch (error) {
