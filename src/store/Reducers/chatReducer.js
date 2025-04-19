@@ -91,6 +91,26 @@ export const send_admin_message = createAsyncThunk(
   }
 );
 
+// The get_admin_messages function retrieves all the messages for the admin for a particular seller.
+export const get_admin_messages = createAsyncThunk(
+  "chat/get-admin-messages",
+  async (sellerId, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get(
+        `/chat/admin/get-admin-messages/${sellerId}`,
+        {
+          withCredentials: true,
+        }
+      );
+      // console.log(data);
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const chatReducer = createSlice({
   name: "chat",
   initialState: {
@@ -156,6 +176,10 @@ export const chatReducer = createSlice({
           payload.message,
         ];
         state.successMessage = "Message Sent!";
+      })
+      .addCase(get_admin_messages.fulfilled, (state, { payload }) => {
+        state.sellerAdminMessages = payload.sellerAdminMessages;
+        state.currentSeller = payload.currentSeller;
       });
   },
 });
