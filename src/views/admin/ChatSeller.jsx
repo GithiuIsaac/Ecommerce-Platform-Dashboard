@@ -11,9 +11,13 @@ import { Link, useParams } from "react-router-dom";
 function ChatSeller() {
   const dispatch = useDispatch();
   const [show, setShow] = useState(false);
-  const { sellers, currentSeller, activeSellers } = useSelector(
-    (state) => state.chat
-  );
+  const {
+    sellers,
+    currentSeller,
+    activeSellers,
+    sellerAdminMessages,
+    successMessage,
+  } = useSelector((state) => state.chat);
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
@@ -113,7 +117,7 @@ function ChatSeller() {
               {/* Messages Chat Area */}
               <div className="py-4">
                 <div className="bg-[#475569] h-[calc(95vh-290px)] rounded-md p-3 overflow-y-auto">
-                  {[1, 2, 3, 4].map((message, index) => {
+                  {sellerAdminMessages.map((message, index) => {
                     if (sellerId === message.senderId) {
                       // Seller messages
                       return (
@@ -131,8 +135,8 @@ function ChatSeller() {
                               <div className="w-[10px] h-[10px] bg-green-500 rounded-full absolute right-0 bottom-0"></div>
                             </div>
                             <div className="flex justify-center items-start flex-col w-full bg-blue-500 shadow-lg shadow-blue-500/50 text-white py-1 px-2 rounded-sm">
-                              {/* <span>{message.message}</span> */}
-                              <span>How are you?</span>
+                              <span>{message.message}</span>
+                              {/* <span>How are you?</span> */}
                             </div>
                           </div>
                         </div>
@@ -145,8 +149,8 @@ function ChatSeller() {
                           className="w-full flex justify-end items-center">
                           <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
                             <div className="flex justify-center items-start flex-col w-full bg-red-500 shadow-lg shadow-blue-500/50 text-white py-1 px-2 rounded-sm">
-                              {/* <span>{message.message}</span> */}
-                              <span>I am good, how are you?</span>
+                              <span>{message.message}</span>
+                              {/* <span>I am good, how are you?</span> */}
                             </div>
 
                             <div className="relative">
