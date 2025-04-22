@@ -140,7 +140,7 @@ export const logout = createAsyncThunk(
         withCredentials: true,
       });
       // Remove the token to local storage
-      localStorage.removeItem("accessToken", data.token);
+      localStorage.removeItem("accessToken");
 
       if (role === "admin") {
         navigate("/admin/login");
