@@ -100,7 +100,7 @@ function SellerToAdmin() {
                           <div className="relative">
                             <img
                               className="w-[38px] h-[38px] border-red-500 border-2 max-w-[38px] p-[3px] rounded-full"
-                              src="/images/admin.jpg"
+                              src={userInfo.image || "/images/demo.jpg"}
                             />
                             <div className="w-[10px] h-[10px] bg-green-500 rounded-full absolute right-0 bottom-0"></div>
                           </div>
@@ -109,37 +109,6 @@ function SellerToAdmin() {
                     );
                   }
                 })}
-
-                {/* <div className="w-full flex justify-end items-center">
-                  <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
-                    <div className="flex justify-center items-start flex-col w-full bg-red-500 shadow-lg shadow-blue-500/50 text-white py-1 px-2 rounded-sm">
-                      <span>I am good, how are you?</span>
-                    </div>
-
-                    <div className="relative">
-                      <img
-                        className="w-[38px] h-[38px] border-red-500 border-2 max-w-[38px] p-[3px] rounded-full"
-                        src="/images/admin.jpg"
-                      />
-                      <div className="w-[10px] h-[10px] bg-green-500 rounded-full absolute right-0 bottom-0"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="w-full flex justify-start items-center">
-                  <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
-                    <div className="relative">
-                      <img
-                        className="w-[38px] h-[38px] border-green-500 border-2 max-w-[38px] p-[3px] rounded-full"
-                        src="/images/admin.jpg"
-                      />
-                      <div className="w-[10px] h-[10px] bg-green-500 rounded-full absolute right-0 bottom-0"></div>
-                    </div>
-                    <div className="flex justify-center items-start flex-col w-full bg-blue-500 shadow-lg shadow-blue-500/50 text-white py-1 px-2 rounded-sm">
-                      <span>I am also good</span>
-                    </div>
-                  </div>
-                </div> */}
               </div>
             </div>
 
