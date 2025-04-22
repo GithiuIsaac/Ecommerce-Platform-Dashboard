@@ -152,6 +152,9 @@ export const chatReducer = createSlice({
     updateMessage: (state, { payload }) => {
       state.messages = [...state.messages, payload];
     },
+    updateAdminMessage: (state, { payload }) => {
+      state.sellerAdminMessages = [...state.sellerAdminMessages, payload];
+    },
     updateSellers: (state, { payload }) => {
       state.activeSellers = payload;
     },
@@ -204,7 +207,12 @@ export const chatReducer = createSlice({
   },
 });
 
-export const { messageClear, updateMessage, updateSellers, updateCustomers } =
-  chatReducer.actions;
+export const {
+  messageClear,
+  updateMessage,
+  updateSellers,
+  updateCustomers,
+  updateAdminMessage,
+} = chatReducer.actions;
 
 export default chatReducer.reducer;
