@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IoMdSend } from "react-icons/io";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -8,16 +8,17 @@ import {
   updateAdminMessage,
 } from "../../store/Reducers/chatReducer";
 import { socket } from "../../utils/utils";
-import toast from "react-hot-toast";
 
 function SellerToAdmin() {
   const dispatch = useDispatch();
+
+  // Configure scrolling with useRef()
+  const scrollRef = useRef();
   const { userInfo } = useSelector((state) => state.auth);
-  const { sellerAdminMessages, activeAdmin, successMessage } = useSelector(
+  const { sellerAdminMessages, successMessage } = useSelector(
     (state) => state.chat
   );
   const [msg, setMsg] = useState("");
-  const [receivedMessage, setReceivedMessage] = useState("");
 
   useEffect(() => {
     dispatch(get_seller_messages());
@@ -59,13 +60,9 @@ function SellerToAdmin() {
     });
   }, []);
 
-  // useEffect(() => {
-  //   if (receivedMessage) {
-  //     if (userInfo._id === receivedMessage.receiverId) {
-  //       dispatch(updateAdminMessage(receivedMessage));
-  //     }
-  //   }
-  // }, [receivedMessage]);
+  useEffect(() => {
+    scrollRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [sellerAdminMessages]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -96,6 +93,7 @@ function SellerToAdmin() {
                     return (
                       <div
                         key={index}
+                        ref={scrollRef}
                         className="w-full flex justify-start items-center">
                         <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
                           <div className="relative">
@@ -116,6 +114,7 @@ function SellerToAdmin() {
                     return (
                       <div
                         key={index}
+                        ref={scrollRef}
                         className="w-full flex justify-end items-center">
                         <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
                           <div className="flex justify-center items-start flex-col w-full bg-red-500 shadow-lg shadow-blue-500/50 text-white py-1 px-2 rounded-sm">

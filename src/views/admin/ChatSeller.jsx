@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IoMdCloseCircle, IoMdSend } from "react-icons/io";
 import { FaList } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
@@ -15,6 +15,9 @@ import toast from "react-hot-toast";
 
 function ChatSeller() {
   const dispatch = useDispatch();
+
+  // Configure scrolling with useRef()
+  const scrollRef = useRef();
   const [show, setShow] = useState(false);
   const {
     sellers,
@@ -77,7 +80,10 @@ function ChatSeller() {
 
   useEffect(() => {
     if (receivedMessage) {
-      if (sellerId === receivedMessage.senderId) {
+      if (
+        sellerId === receivedMessage.senderId &&
+        receivedMessage.receiverId === ""
+      ) {
         dispatch(updateAdminMessage(receivedMessage));
       } else {
         toast.success(receivedMessage.senderName + " sent you a message");
@@ -85,6 +91,10 @@ function ChatSeller() {
       }
     }
   }, [receivedMessage]);
+
+  useEffect(() => {
+    scrollRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [sellerAdminMessages]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -168,6 +178,7 @@ function ChatSeller() {
                       return (
                         <div
                           key={index}
+                          ref={scrollRef}
                           className="w-full flex justify-start items-center">
                           <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
                             <div className="relative">
@@ -191,6 +202,7 @@ function ChatSeller() {
                       return (
                         <div
                           key={index}
+                          ref={scrollRef}
                           className="w-full flex justify-end items-center">
                           <div className="flex justify-start items-start gap-2 md:px-3 py-2 max-w-full lg:max-w-[85%]">
                             <div className="flex justify-center items-start flex-col w-full bg-red-500 shadow-lg shadow-blue-500/50 text-white py-1 px-2 rounded-sm">
