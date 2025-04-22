@@ -5,9 +5,13 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   get_admin_messages,
   get_sellers,
+  messageClear,
   send_admin_message,
+  updateAdminMessage,
 } from "../../store/Reducers/chatReducer";
 import { Link, useParams } from "react-router-dom";
+import { socket } from "../../utils/utils";
+import toast from "react-hot-toast";
 
 function ChatSeller() {
   const dispatch = useDispatch();
@@ -20,6 +24,7 @@ function ChatSeller() {
     successMessage,
   } = useSelector((state) => state.chat);
   const [msg, setMsg] = useState("");
+  const [receivedMessage, setReceivedMessage] = useState("");
 
   useEffect(() => {
     dispatch(get_sellers());
@@ -50,6 +55,36 @@ function ChatSeller() {
       dispatch(get_admin_messages(sellerId));
     }
   }, [sellerId]);
+
+  // Pass the latest message to the socket connection
+  // Implement the send_admin_message method in the backend
+  useEffect(() => {
+    if (successMessage) {
+      socket.emit(
+        "send_admin_message",
+        sellerAdminMessages[sellerAdminMessages.length - 1]
+      );
+      dispatch(messageClear());
+    }
+  }, [successMessage]);
+
+  useEffect(() => {
+    // Listen for incoming messages from the server
+    socket.on("receive_seller_message", (message) => {
+      setReceivedMessage(message);
+    });
+  });
+
+  useEffect(() => {
+    if (receivedMessage) {
+      if (sellerId === receivedMessage.senderId) {
+        dispatch(updateAdminMessage(receivedMessage));
+      } else {
+        toast.success(receivedMessage.senderName + " sent you a message");
+        dispatch(messageClear());
+      }
+    }
+  }, [receivedMessage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
