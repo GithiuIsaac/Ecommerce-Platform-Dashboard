@@ -2,10 +2,13 @@ import { useEffect, useState } from "react";
 import { IoMdSend } from "react-icons/io";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  get_admin_messages,
   get_seller_messages,
+  messageClear,
   send_admin_message,
+  updateAdminMessage,
 } from "../../store/Reducers/chatReducer";
+import { socket } from "../../utils/utils";
+import toast from "react-hot-toast";
 
 function SellerToAdmin() {
   const dispatch = useDispatch();
@@ -14,12 +17,7 @@ function SellerToAdmin() {
     (state) => state.chat
   );
   const [msg, setMsg] = useState("");
-
-  useEffect(() => {
-    if (userInfo?._id && userInfo?.role === "seller") {
-      dispatch(get_admin_messages(userInfo._id));
-    }
-  }, [userInfo]);
+  const [receivedMessage, setReceivedMessage] = useState("");
 
   useEffect(() => {
     dispatch(get_seller_messages());
@@ -41,6 +39,33 @@ function SellerToAdmin() {
       setMsg("");
     }
   }
+
+  useEffect(() => {
+    if (successMessage) {
+      socket.emit(
+        "send_seller_to_admin_message",
+        sellerAdminMessages[sellerAdminMessages.length - 1]
+      );
+      dispatch(messageClear());
+    }
+  }, [successMessage]);
+
+  useEffect(() => {
+    // Listen for incoming messages from the server
+    socket.on("receive_admin_message", (message) => {
+      // console.log(message);
+      // setReceivedMessage(message);
+      dispatch(updateAdminMessage(message));
+    });
+  }, []);
+
+  // useEffect(() => {
+  //   if (receivedMessage) {
+  //     if (userInfo._id === receivedMessage.receiverId) {
+  //       dispatch(updateAdminMessage(receivedMessage));
+  //     }
+  //   }
+  // }, [receivedMessage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
