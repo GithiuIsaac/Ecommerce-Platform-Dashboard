@@ -132,6 +132,29 @@ function returnRole(token) {
   }
 }
 
+export const logout = createAsyncThunk(
+  "auth/logout",
+  async ({ navigate, role }, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get("/logout", {
+        withCredentials: true,
+      });
+      // Remove the token to local storage
+      localStorage.removeItem("accessToken", data.token);
+
+      if (role === "admin") {
+        navigate("/admin/login");
+      } else {
+        navigate("/login");
+      }
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 // When a user logs in successfully, their user info is stored in userInfo
 export const authReducer = createSlice({
   name: "auth",
