@@ -56,6 +56,28 @@ export const update_seller_status = createAsyncThunk(
   }
 );
 
+// Called from the admin dashboard sellers page
+export const get_active_sellers = createAsyncThunk(
+  "seller/get-active-sellers",
+  async (
+    { perPage, page, searchValue },
+    { rejectWithValue, fulfillWithValue }
+  ) => {
+    try {
+      const { data } = await api.get(
+        `/get-active-sellers?page=${page}&&searchValue=${searchValue}&&perPage=${perPage}`,
+        {
+          withCredentials: true,
+        }
+      );
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const sellerReducer = createSlice({
   name: "seller",
   initialState: {
@@ -96,6 +118,11 @@ export const sellerReducer = createSlice({
         state.successMessage = payload.message;
         // Store the seller details in the seller state store
         state.seller = payload.seller;
+      })
+      .addCase(get_active_sellers.fulfilled, (state, { payload }) => {
+        // Store the totalSellers and sellers values in the seller state store
+        state.totalSellers = payload.totalSellers;
+        state.sellers = payload.sellers;
       });
   },
 });
