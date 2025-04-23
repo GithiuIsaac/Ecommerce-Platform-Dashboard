@@ -78,6 +78,28 @@ export const get_active_sellers = createAsyncThunk(
   }
 );
 
+// Called from the admin dashboard Manage Sellers page
+export const get_inactive_sellers = createAsyncThunk(
+  "seller/get-inactive-sellers",
+  async (
+    { perPage, page, searchValue },
+    { rejectWithValue, fulfillWithValue }
+  ) => {
+    try {
+      const { data } = await api.get(
+        `/get-inactive-sellers?page=${page}&&searchValue=${searchValue}&&perPage=${perPage}`,
+        {
+          withCredentials: true,
+        }
+      );
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const sellerReducer = createSlice({
   name: "seller",
   initialState: {
@@ -120,6 +142,11 @@ export const sellerReducer = createSlice({
         state.seller = payload.seller;
       })
       .addCase(get_active_sellers.fulfilled, (state, { payload }) => {
+        // Store the totalSellers and sellers values in the seller state store
+        state.totalSellers = payload.totalSellers;
+        state.sellers = payload.sellers;
+      })
+      .addCase(get_inactive_sellers.fulfilled, (state, { payload }) => {
         // Store the totalSellers and sellers values in the seller state store
         state.totalSellers = payload.totalSellers;
         state.sellers = payload.sellers;
