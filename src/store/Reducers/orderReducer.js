@@ -11,7 +11,7 @@ export const get_admin_orders = createAsyncThunk(
   ) => {
     try {
       const { data } = await api.get(
-        `/dashboard/admin/get-admin-orders?page=${page}&&searchValue=${searchValue}&&perPage=${perPage}`,
+        `/dashboard/admin/get-orders?page=${page}&&searchValue=${searchValue}&&perPage=${perPage}`,
         {
           withCredentials: true,
         }
@@ -39,14 +39,13 @@ export const add_product = createAsyncThunk(
   }
 );
 
-export const get_order = createAsyncThunk(
-  "order/get-order",
+export const get_admin_order = createAsyncThunk(
+  "order/get-admin-order",
   async (orderId, { rejectWithValue, fulfillWithValue }) => {
     try {
-      const { data } = await api.get(`/dashboard/get-order/${orderId}`, {
+      const { data } = await api.get(`/dashboard/admin/get-order/${orderId}`, {
         withCredentials: true,
       });
-      // console.log(data);
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
@@ -71,20 +70,20 @@ export const orderReducer = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(get_admin_orders.fulfilled, (state, { payload }) => {
-      // Store the totalOrders and orders values in the order state store
-      state.totalOrders = payload.totalOrders;
-      state.orders = payload.orders;
-    });
+    builder
+      .addCase(get_admin_orders.fulfilled, (state, { payload }) => {
+        // Store the totalOrders and orders values in the order state store
+        state.totalOrders = payload.totalOrders;
+        state.orders = payload.orders;
+      })
+      .addCase(get_admin_order.fulfilled, (state, { payload }) => {
+        // Store order data in the order state store
+        state.currentOrder = payload.currentOrder;
+      });
     //   .addCase(add_product.fulfilled, (state, { payload }) => {
     //     state.loader = false;
     //     state.successMessage = payload.message;
     //     // state.orders = [...state.orders, payload.order];
-    //   })
-
-    //   .addCase(get_order.fulfilled, (state, { payload }) => {
-    //     // Store order data in the order state store
-    //     state.order = payload.order;
     //   })
   },
 });
