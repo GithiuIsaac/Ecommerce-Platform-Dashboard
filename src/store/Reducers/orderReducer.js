@@ -23,6 +23,21 @@ export const get_admin_orders = createAsyncThunk(
   }
 );
 
+export const get_admin_order = createAsyncThunk(
+  "order/get-admin-order",
+  async (orderId, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get(`/dashboard/admin/get-order/${orderId}`, {
+        withCredentials: true,
+      });
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const admin_status_update = createAsyncThunk(
   "order/admin-status-update",
   async ({ orderId, info }, { rejectWithValue, fulfillWithValue }) => {
@@ -42,16 +57,21 @@ export const admin_status_update = createAsyncThunk(
   }
 );
 
-export const get_admin_order = createAsyncThunk(
-  "order/get-admin-order",
-  async (orderId, { rejectWithValue, fulfillWithValue }) => {
+export const get_seller_orders = createAsyncThunk(
+  "order/get-seller-orders",
+  async (
+    { perPage, page, searchValue, sellerId },
+    { rejectWithValue, fulfillWithValue }
+  ) => {
     try {
-      const { data } = await api.get(`/dashboard/admin/get-order/${orderId}`, {
-        withCredentials: true,
-      });
+      const { data } = await api.get(
+        `/dashboard/seller/get-orders/${sellerId}?page=${page}&searchValue=${searchValue}&perPage=${perPage}`,
+        {
+          withCredentials: true,
+        }
+      );
       return fulfillWithValue(data);
     } catch (error) {
-      // console.log(error.response.data);
       return rejectWithValue(error.response.data);
     }
   }
@@ -88,6 +108,10 @@ export const orderReducer = createSlice({
       })
       .addCase(admin_status_update.fulfilled, (state, { payload }) => {
         state.successMessage = payload.message;
+      })
+      .addCase(get_seller_orders.fulfilled, (state, { payload }) => {
+        state.totalOrders = payload.totalOrders;
+        state.orders = payload.orders;
       });
   },
 });
