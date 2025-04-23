@@ -77,6 +77,21 @@ export const get_seller_orders = createAsyncThunk(
   }
 );
 
+export const get_seller_order = createAsyncThunk(
+  "order/get-seller-order",
+  async (orderId, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get(`/dashboard/seller/get-order/${orderId}`, {
+        withCredentials: true,
+      });
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const orderReducer = createSlice({
   name: "order",
   initialState: {
@@ -112,6 +127,9 @@ export const orderReducer = createSlice({
       .addCase(get_seller_orders.fulfilled, (state, { payload }) => {
         state.totalOrders = payload.totalOrders;
         state.orders = payload.orders;
+      })
+      .addCase(get_seller_order.fulfilled, (state, { payload }) => {
+        state.currentOrder = payload.currentOrder;
       });
   },
 });
