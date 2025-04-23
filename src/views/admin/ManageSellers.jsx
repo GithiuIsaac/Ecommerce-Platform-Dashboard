@@ -1,13 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
 import { FaEye } from "react-icons/fa";
+import { useDispatch, useSelector } from "react-redux";
+import { get_inactive_sellers } from "../../store/Reducers/sellerReducer";
 
 function ManageSellers() {
+  const dispatch = useDispatch();
+
+  const { sellers, totalSellers } = useSelector((state) => state.seller);
   const [perPage, setPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchValue, setSearchValue] = useState("");
   const [showOrder, setShowOrder] = useState(false);
+
+  useEffect(() => {
+    const obj = {
+      perPage: parseInt(perPage),
+      page: parseInt(currentPage),
+      searchValue,
+    };
+    dispatch(get_inactive_sellers(obj));
+  }, [perPage, currentPage, searchValue]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -24,6 +38,8 @@ function ManageSellers() {
             <option value="20">20</option>
           </select>
           <input
+            onChange={(e) => setSearchValue(e.target.value)}
+            value={searchValue}
             className="px-4 py-2 focus focus:border-indigo-500 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
             type="text"
             placeholder="Search Sellers"></input>
@@ -78,13 +94,13 @@ function ManageSellers() {
               </tr>
             </thead>
             <tbody>
-              {[1, 2, 3, 4, 5].map((data, index) => (
+              {sellers.map((seller, index) => (
                 <tr key={index}>
                   {/* Number column */}
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    {data}
+                    {index + 1}
                   </td>
 
                   {/* Image column */}
@@ -93,7 +109,7 @@ function ManageSellers() {
                     className="py-1 px-4 font-medium whitespace-nowrap">
                     <img
                       className="w-[45px] h-[45px]"
-                      src={`/images/category/${data}.jpg`}
+                      src={seller.image || "/images/seller.png"}
                     />
                   </td>
 
@@ -101,28 +117,28 @@ function ManageSellers() {
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    Darware Seller
+                    {seller.name}
                   </td>
 
                   {/* Email column */}
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    seller@email.com
+                    {seller.email}
                   </td>
 
                   {/* Payment Status column */}
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    Pending
+                    {seller.paymentAccount}
                   </td>
 
                   {/* Status column */}
                   <td
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
-                    Active
+                    {seller.status}
                   </td>
 
                   {/* Action column */}
@@ -130,7 +146,9 @@ function ManageSellers() {
                     scope="row"
                     className="py-1 px-4 font-medium whitespace-nowrap">
                     <div className="flex justify-start items-center gap-4">
-                      <Link className="p-[6px] bg-green-500 rounded hover:shadow-lg hover:shadow-green-500/50">
+                      <Link
+                        to={`/admin/dashboard/seller-details/${seller._id}`}
+                        className="p-[6px] bg-green-500 rounded hover:shadow-lg hover:shadow-green-500/50">
                         <FaEye />
                       </Link>
                     </div>
@@ -146,7 +164,7 @@ function ManageSellers() {
           <Pagination
             pageNumber={currentPage}
             setPageNumber={setCurrentPage}
-            totalItem={50}
+            totalItem={totalSellers}
             perPage={perPage}
             showItem={3}
           />
