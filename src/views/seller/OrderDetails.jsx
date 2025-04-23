@@ -1,4 +1,20 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useParams } from "react-router-dom";
+import { get_seller_order } from "../../store/Reducers/orderReducer";
+
 function OrderDetails() {
+  // Grab the orderId using useParams()
+  const { orderId } = useParams();
+  const dispatch = useDispatch();
+
+  const { currentOrder } = useSelector((state) => state.order);
+
+  // Call the get_seller_order method, and pass in the orderId
+  useEffect(() => {
+    dispatch(get_seller_order(orderId));
+  }, [orderId]);
+
   return (
     <div className="px-2 lg:px-7 pt-5">
       <div className="w-full p-4 bg-[#6a5fdf] rounded-md">
@@ -8,18 +24,18 @@ function OrderDetails() {
           </h2>
 
           <select className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#475569] border border-slate-700 rounded-md text-[#d0d2d6]">
-            <option value="">Pending</option>
-            <option value="">Processing</option>
-            <option value="">Warehouse</option>
-            <option value="">Completed</option>
-            <option value="">Cancelled</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="warehouse">Warehouse</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
           </select>
         </div>
 
         <div className="p-4">
           <div className="flex gap-2 text-lg text-[#d0d2d6]">
-            <h2>Order ID: #34344</h2>
-            <span>30 Jan 2025</span>
+            <h2>Order ID: # {currentOrder._id}</h2>
+            <span>{currentOrder.order_date}</span>
           </div>
 
           <div className="flex flex-wrap">
@@ -27,7 +43,8 @@ function OrderDetails() {
               <div className="pr-3 text-[#d0d2d6] text-lg">
                 <div className="flex flex-col gap-1">
                   <h2 className="pb-2 font-semibold">
-                    Deliver To: Darware Ecommerce Warehouse
+                    {/* Deliver To: Darware Ecommerce Warehouse */}
+                    Deliver To: {currentOrder.shipping_details}
                   </h2>
                   <p>
                     <span className="text-sm">Warehouse Location</span>
@@ -35,69 +52,37 @@ function OrderDetails() {
                 </div>
                 <div className="flex justify-start items-center gap-3">
                   <h2>Payment Status: </h2>
-                  <span className="text-base">Paid</span>
+                  <span className="text-base">
+                    {currentOrder.payment_status}
+                  </span>
                 </div>
-                <span>Price: KES. 45,000</span>
+                <span>Price: KES. {currentOrder.order_price}</span>
 
-                <div className="mt-4 flex flex-col gap-4 bg-[#8288ed] rounded-md">
-                  <div className="text-[#d0d2d6]">
-                    <div className="flex gap-3 text-md items-center">
-                      <img
-                        className="w-[50px] h-[50px] rounded-md"
-                        src="/images/category/1.jpg"
-                      />
+                {currentOrder.order_products?.map((product, index) => (
+                  <div
+                    key={index}
+                    className="mt-4 p-2 flex flex-col gap-4 bg-[#8288ed] rounded-md">
+                    <div className="text-[#d0d2d6]">
+                      <div className="flex gap-3 text-md items-center">
+                        <img
+                          className="w-[50px] h-[50px] rounded-md"
+                          src={product.images[0]}
+                        />
 
-                      <div>
-                        <h2>Product Name Here</h2>
-                        <p>
-                          <span>Brand: </span>
-                          <span>Darware Brand </span>
-                          <span className="text-lg">Quantity: 3</span>
-                        </p>
+                        <div>
+                          <h2>{product.product_name}</h2>
+                          <p>
+                            <span>Brand: </span>
+                            <span>{product.brand}</span>
+                          </p>
+                          <span className="text-lg">
+                            Quantity: {product.quantity}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-
-                <div className="mt-4 flex flex-col gap-4 bg-[#8288ed] rounded-md">
-                  <div className="text-[#d0d2d6]">
-                    <div className="flex gap-3 text-md items-center">
-                      <img
-                        className="w-[50px] h-[50px] rounded-md"
-                        src="/images/category/2.jpg"
-                      />
-
-                      <div>
-                        <h2>Product Name Here</h2>
-                        <p>
-                          <span>Brand: </span>
-                          <span>Darware Brand </span>
-                          <span className="text-lg">Quantity: 3</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex flex-col gap-4 bg-[#8288ed] rounded-md">
-                  <div className="text-[#d0d2d6]">
-                    <div className="flex gap-3 text-md items-center">
-                      <img
-                        className="w-[50px] h-[50px] rounded-md"
-                        src="/images/category/3.jpg"
-                      />
-
-                      <div>
-                        <h2>Product Name Here</h2>
-                        <p>
-                          <span>Brand: </span>
-                          <span>Darware Brand </span>
-                          <span className="text-lg">Quantity: 3</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
