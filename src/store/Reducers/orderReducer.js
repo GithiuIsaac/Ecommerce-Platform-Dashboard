@@ -23,14 +23,17 @@ export const get_admin_orders = createAsyncThunk(
   }
 );
 
-export const add_product = createAsyncThunk(
-  "order/add-product",
-  async (product, { rejectWithValue, fulfillWithValue }) => {
+export const admin_status_update = createAsyncThunk(
+  "order/admin-status-update",
+  async ({ orderId, info }, { rejectWithValue, fulfillWithValue }) => {
     try {
-      const { data } = await api.post("/add-product", product, {
-        withCredentials: true,
-      });
-      // console.log(data);
+      const { data } = await api.put(
+        `/dashboard/admin/update-order-status/${orderId}`,
+        info,
+        {
+          withCredentials: true,
+        }
+      );
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
@@ -79,12 +82,13 @@ export const orderReducer = createSlice({
       .addCase(get_admin_order.fulfilled, (state, { payload }) => {
         // Store order data in the order state store
         state.currentOrder = payload.currentOrder;
+      })
+      .addCase(admin_status_update.rejected, (state, { payload }) => {
+        state.errorMessage = payload.error;
+      })
+      .addCase(admin_status_update.fulfilled, (state, { payload }) => {
+        state.successMessage = payload.message;
       });
-    //   .addCase(add_product.fulfilled, (state, { payload }) => {
-    //     state.loader = false;
-    //     state.successMessage = payload.message;
-    //     // state.orders = [...state.orders, payload.order];
-    //   })
   },
 });
 
