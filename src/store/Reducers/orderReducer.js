@@ -92,6 +92,25 @@ export const get_seller_order = createAsyncThunk(
   }
 );
 
+export const seller_status_update = createAsyncThunk(
+  "order/seller-status-update",
+  async ({ orderId, info }, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.put(
+        `/dashboard/seller/update-order-status/${orderId}`,
+        info,
+        {
+          withCredentials: true,
+        }
+      );
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const orderReducer = createSlice({
   name: "order",
   initialState: {
@@ -130,6 +149,12 @@ export const orderReducer = createSlice({
       })
       .addCase(get_seller_order.fulfilled, (state, { payload }) => {
         state.currentOrder = payload.currentOrder;
+      })
+      .addCase(seller_status_update.rejected, (state, { payload }) => {
+        state.errorMessage = payload.error;
+      })
+      .addCase(seller_status_update.fulfilled, (state, { payload }) => {
+        state.successMessage = payload.message;
       });
   },
 });
