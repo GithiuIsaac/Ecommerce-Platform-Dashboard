@@ -1,19 +1,52 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
-import { get_seller_order } from "../../store/Reducers/orderReducer";
+import {
+  get_seller_order,
+  messageClear,
+  seller_status_update,
+} from "../../store/Reducers/orderReducer";
+import toast from "react-hot-toast";
 
 function OrderDetails() {
   // Grab the orderId using useParams()
   const { orderId } = useParams();
   const dispatch = useDispatch();
 
-  const { currentOrder } = useSelector((state) => state.order);
+  const { currentOrder, errorMessage, successMessage } = useSelector(
+    (state) => state.order
+  );
+  const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    if (currentOrder) {
+      setStatus(currentOrder.delivery_status);
+    }
+  }, [currentOrder]);
 
   // Call the get_seller_order method, and pass in the orderId
   useEffect(() => {
     dispatch(get_seller_order(orderId));
   }, [orderId]);
+
+  function updateStatus(e) {
+    setStatus(e.target.value);
+    dispatch(
+      seller_status_update({ orderId, info: { orderStatus: e.target.value } })
+    );
+  }
+
+  // Display the response message on the dash
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+    }
+  }, [errorMessage, successMessage]);
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -23,7 +56,12 @@ function OrderDetails() {
             Order Details
           </h2>
 
-          <select className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#475569] border border-slate-700 rounded-md text-[#d0d2d6]">
+          <select
+            onChange={updateStatus}
+            value={status}
+            name="order_status"
+            id="order_status"
+            className="px-4 py-2 focus:border-indigo-500 outline-none bg-[#475569] border border-slate-700 rounded-md text-[#d0d2d6]">
             <option value="pending">Pending</option>
             <option value="processing">Processing</option>
             <option value="warehouse">Warehouse</option>
