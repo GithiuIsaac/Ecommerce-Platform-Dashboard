@@ -1,5 +1,4 @@
 import { lazy } from "react";
-
 const SellerDashboard = lazy(() =>
   import("../../views/seller/SellerDashboard")
 );
@@ -19,6 +18,7 @@ const EditProduct = lazy(() => import("../../views/seller/EditProduct"));
 const OrderDetails = lazy(() => import("../../views/seller/OrderDetails"));
 const Pending = lazy(() => import("../../views/Pending"));
 const Inactive = lazy(() => import("../../views/Inactive"));
+const Success = lazy(() => import("../../views/Success"));
 
 const sellerRoutes = [
   {
@@ -119,6 +119,12 @@ const sellerRoutes = [
     // Access the Seller Profile Dashboard as the seller
     role: "seller",
     // status: "active",
+    visibility: ["active, inactive", "pending"],
+  },
+  {
+    path: "/success?",
+    element: <Success />,
+    role: "seller",
     visibility: ["active, inactive", "pending"],
   },
 ];
