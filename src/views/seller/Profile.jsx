@@ -10,6 +10,7 @@ import {
 } from "../../store/Reducers/authReducer";
 import { PropagateLoader } from "react-spinners";
 import { overrideStyle } from "../../utils/utils";
+import { connect_payment_account } from "../../store/Reducers/sellerReducer";
 
 function Profile() {
   const dispatch = useDispatch();
@@ -60,7 +61,6 @@ function Profile() {
 
   function addUserInfo(e) {
     e.preventDefault();
-    console.log(state);
     dispatch(add_user_profile(state));
   }
 
@@ -145,7 +145,9 @@ function Profile() {
                       Active
                     </span>
                   ) : (
-                    <span className="bg-blue-500 text-white cursor-pointer font-normal p-1 rounded-md">
+                    <span
+                      onClick={() => dispatch(connect_payment_account())}
+                      className="bg-blue-500 text-white cursor-pointer font-normal p-1 rounded-md">
                       Enable
                     </span>
                   )}
