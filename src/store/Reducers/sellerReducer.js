@@ -189,6 +189,17 @@ export const sellerReducer = createSlice({
         // Store the totalSellers and sellers values in the seller state store
         state.totalSellers = payload.totalSellers;
         state.sellers = payload.sellers;
+      })
+      .addCase(enable_payment_account.pending, (state, { payload }) => {
+        state.loader = true;
+      })
+      .addCase(enable_payment_account.rejected, (state, { payload }) => {
+        state.loader = false;
+        state.errorMessage = payload.error;
+      })
+      .addCase(enable_payment_account.fulfilled, (state, { payload }) => {
+        state.loader = false;
+        state.successMessage = payload.message;
       });
   },
 });
