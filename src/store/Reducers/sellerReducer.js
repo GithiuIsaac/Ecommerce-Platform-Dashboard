@@ -100,6 +100,45 @@ export const get_inactive_sellers = createAsyncThunk(
   }
 );
 
+// Called from the seller dashboard profile page
+export const connect_payment_account = createAsyncThunk(
+  "seller/connect-payment-account",
+  async () => {
+    try {
+      const {
+        data: { url },
+      } = await api.get("/payment/connect-payment-account", {
+        withCredentials: true,
+      });
+      window.location.href = url;
+      // return fulfillWithValue(data);
+    } catch (error) {
+      console.log(error.response.data);
+      // return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+// Called from the success page
+export const enable_payment_account = createAsyncThunk(
+  "seller/enable-payment-account",
+  async (activeCode, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.put(
+        `/payment/enable-payment-account/${activeCode}`,
+        {},
+        {
+          withCredentials: true,
+        }
+      );
+      return fulfillWithValue(data);
+    } catch (error) {
+      console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const sellerReducer = createSlice({
   name: "seller",
   initialState: {
