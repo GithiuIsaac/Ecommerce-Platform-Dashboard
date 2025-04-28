@@ -1,5 +1,8 @@
-import { forwardRef } from "react";
+import { forwardRef, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { FixedSizeList as List } from "react-window";
+import { get_payment_requests } from "../../store/Reducers/paymentReducer";
+import moment from "moment";
 
 function handleOnWheel({ deltaY }) {
   console.log("handleOnWheel", deltaY);
@@ -14,7 +17,14 @@ const outerElementType = forwardRef((props, ref) => (
 ));
 
 function PaymentRequest() {
-  const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const dispatch = useDispatch();
+  const { successMessage, errorMessage, pendingWithdrawals } = useSelector(
+    (state) => state.payment
+  );
+
+  useEffect(() => {
+    dispatch(get_payment_requests());
+  }, []);
 
   const Row = ({ index, style }) => {
     return (
@@ -22,13 +32,17 @@ function PaymentRequest() {
         style={style}
         className="flex text-sm text-white font-medium">
         <div className="w-[25%] p-2 whitespace-nowrap">{index + 1}</div>
-        <div className="w-[25%] p-2 whitespace-nowrap">KES. 45,000</div>
+        <div className="w-[25%] p-2 whitespace-nowrap">
+          KES. {pendingWithdrawals[index]?.amount}
+        </div>
         <div className="w-[25%] p-2 whitespace-nowrap">
           <span className="py-[1px] px-[5px] bg-slate-300 text-blue-500 rounded-md text-sm">
-            Pending
+            {pendingWithdrawals[index]?.request_status}
           </span>
         </div>
-        <div className="w-[25%] p-2 whitespace-nowrap">28 Jan 2025</div>
+        <div className="w-[25%] p-2 whitespace-nowrap">
+          {moment(pendingWithdrawals[index]?.createdAt).format("LL")}
+        </div>
         <div className="w-[25%] p-2 whitespace-nowrap">
           <button className="bg-indigo-500 shadow-lg hover:shadow-indigo-500/50 px-3 py-[2px] cursor-pointer text-white rounded-sm text-sm">
             Confirm
@@ -60,7 +74,7 @@ function PaymentRequest() {
                 style={{ minWidth: "340px" }}
                 className="List"
                 height={350}
-                itemCount={100}
+                itemCount={pendingWithdrawals.length}
                 itemSize={35}
                 outerElementType={outerElementType}>
                 {Row}
