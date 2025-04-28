@@ -8,6 +8,7 @@ import {
   submit_payment_request,
 } from "../../store/Reducers/paymentReducer";
 import toast from "react-hot-toast";
+import moment from "moment";
 
 function handleOnWheel({ deltaY }) {
   console.log("handleOnWheel", deltaY);
@@ -46,13 +47,17 @@ function Payments() {
         style={style}
         className="flex text-sm text-white font-medium">
         <div className="w-[25%] p-2 whitespace-nowrap">{index + 1}</div>
-        <div className="w-[25%] p-2 whitespace-nowrap">KES. 45,000</div>
+        <div className="w-[25%] p-2 whitespace-nowrap">
+          KES. {pendingWithdrawals[index]?.amount}
+        </div>
         <div className="w-[25%] p-2 whitespace-nowrap">
           <span className="py-[1px] px-[5px] bg-slate-300 text-blue-500 rounded-md text-sm">
-            Pending
+            {pendingWithdrawals[index]?.request_status}
           </span>
         </div>
-        <div className="w-[25%] p-2 whitespace-nowrap">28 Jan 2025</div>
+        <div className="w-[25%] p-2 whitespace-nowrap">
+          {moment(pendingWithdrawals[index]?.createdAt).format("LL")}
+        </div>
       </div>
     );
   };
@@ -174,7 +179,7 @@ function Payments() {
                   style={{ minWidth: "340px" }}
                   className="List"
                   height={350}
-                  itemCount={10}
+                  itemCount={pendingWithdrawals.length}
                   itemSize={35}
                   outerElementType={outerElementType}>
                   {Row}
@@ -202,7 +207,7 @@ function Payments() {
                 style={{ minWidth: "340px" }}
                 className="List"
                 height={350}
-                itemCount={10}
+                itemCount={successfulWithdrawals.length}
                 itemSize={35}
                 outerElementType={outerElementType}>
                 {Row}
