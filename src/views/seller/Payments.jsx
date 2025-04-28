@@ -1,8 +1,13 @@
 import { MdOutlineCurrencyExchange } from "react-icons/md";
-import { forwardRef, useEffect } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { FixedSizeList as List } from "react-window";
 import { useDispatch, useSelector } from "react-redux";
-import { get_seller_payment_details } from "../../store/Reducers/paymentReducer";
+import {
+  get_seller_payment_details,
+  messageClear,
+  submit_payment_request,
+} from "../../store/Reducers/paymentReducer";
+import toast from "react-hot-toast";
 
 function handleOnWheel({ deltaY }) {
   console.log("handleOnWheel", deltaY);
@@ -21,6 +26,19 @@ function Payments() {
 
   const dispatch = useDispatch();
   const { userInfo } = useSelector((state) => state.auth);
+  const {
+    pendingWithdrawals,
+    successfulWithdrawals,
+    totalSalesAmount,
+    withdrawnAmount,
+    pendingAmount,
+    availableAmount,
+    successMessage,
+    errorMessage,
+    loader,
+  } = useSelector((state) => state.payment);
+
+  const [amount, setAmount] = useState(0);
 
   const Row = ({ index, style }) => {
     return (
@@ -39,16 +57,41 @@ function Payments() {
     );
   };
 
+  function submitRequest(e) {
+    e.preventDefault();
+    if (availableAmount - amount > 10) {
+      dispatch(submit_payment_request({ amount, sellerId: userInfo._id }));
+      setAmount(0);
+    } else {
+      toast.error(
+        `Insufficient balance. You can only withdraw Ksh.${
+          availableAmount - 10
+        }`
+      );
+    }
+  }
+
   useEffect(() => {
     dispatch(get_seller_payment_details(userInfo._id));
   }, []);
+
+  useEffect(() => {
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+    }
+    if (errorMessage) {
+      toast.success(errorMessage);
+      dispatch(messageClear());
+    }
+  }, [successMessage, errorMessage]);
 
   return (
     <div className="px-2 md:px-7 py-5">
       <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-7">
         <div className="flex justify-between items-center p-5 bg-[#fae8e8] rounded-md gap-3">
           <div className="flex flex-col justify-start items-start text-[#5c5a5a]">
-            <h2 className="text-2xl font-bold">KES. 344,569</h2>
+            <h2 className="text-2xl font-bold">KES. {totalSalesAmount}</h2>
             <span className="text-sm font-medium">Total Sales</span>
           </div>
           <div className="w-[40px] h-[47px] rounded-full bg-[#fa0305] flex justify-center items-center text-xl">
@@ -58,7 +101,7 @@ function Payments() {
 
         <div className="flex justify-between items-center p-5 bg-[#fde2ff] rounded-md gap-3">
           <div className="flex flex-col justify-start items-start text-[#5c5a5a]">
-            <h2 className="text-2xl font-bold">KES. 16,000</h2>
+            <h2 className="text-2xl font-bold">KES. {availableAmount}</h2>
             <span className="text-sm font-medium">Available Amount</span>
           </div>
           <div className="w-[40px] h-[47px] rounded-full bg-[#760077] flex justify-center items-center text-xl">
@@ -68,8 +111,8 @@ function Payments() {
 
         <div className="flex justify-between items-center p-5 bg-[#e9feea] rounded-md gap-3">
           <div className="flex flex-col justify-start items-start text-[#5c5a5a]">
-            <h2 className="text-2xl font-bold">KES. 12,405</h2>
-            <span className="text-sm font-medium">Withdrawal Amount</span>
+            <h2 className="text-2xl font-bold">KES. {withdrawnAmount}</h2>
+            <span className="text-sm font-medium">Withdrawn Amount</span>
           </div>
           <div className="w-[40px] h-[47px] rounded-full bg-[#038000] flex justify-center items-center text-xl">
             <MdOutlineCurrencyExchange className="text-[#fae8e8] shadow-lg" />
@@ -78,7 +121,7 @@ function Payments() {
 
         <div className="flex justify-between items-center p-5 bg-[#ecebff] rounded-md gap-3">
           <div className="flex flex-col justify-start items-start text-[#5c5a5a]">
-            <h2 className="text-2xl font-bold">KES. 9,305</h2>
+            <h2 className="text-2xl font-bold">KES. {pendingAmount}</h2>
             <span className="text-sm font-medium">Pending Amount</span>
           </div>
           <div className="w-[40px] h-[47px] rounded-full bg-[#0200f8] flex justify-center items-center text-xl">
@@ -94,17 +137,21 @@ function Payments() {
             Withdrawal Request
           </h2>
           <div className="pt-5">
-            <form>
+            <form onSubmit={submitRequest}>
               <div className="flex gap-4 flex-nowrap">
                 <input
+                  onChange={(e) => setAmount(e.target.value)}
+                  value={amount}
                   name="amount"
                   type="number"
                   min="0"
                   className="px-3 py-2 focus md:w-[85%] focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                   placeholder="Enter Withdrawal Amount in KES"
                 />
-                <button className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-6 py-2">
-                  Submit
+                <button
+                  disabled={loader}
+                  className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-6 py-2">
+                  {loader ? "Processing..." : "Submit"}
                 </button>
               </div>
             </form>
