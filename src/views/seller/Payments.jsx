@@ -1,6 +1,8 @@
 import { MdOutlineCurrencyExchange } from "react-icons/md";
-import { forwardRef } from "react";
+import { forwardRef, useEffect } from "react";
 import { FixedSizeList as List } from "react-window";
+import { useDispatch, useSelector } from "react-redux";
+import { get_seller_payment_details } from "../../store/Reducers/paymentReducer";
 
 function handleOnWheel({ deltaY }) {
   console.log("handleOnWheel", deltaY);
@@ -16,6 +18,9 @@ const outerElementType = forwardRef((props, ref) => (
 
 function Payments() {
   const array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  const dispatch = useDispatch();
+  const { userInfo } = useSelector((state) => state.auth);
 
   const Row = ({ index, style }) => {
     return (
@@ -33,6 +38,10 @@ function Payments() {
       </div>
     );
   };
+
+  useEffect(() => {
+    dispatch(get_seller_payment_details(userInfo._id));
+  }, []);
 
   return (
     <div className="px-2 md:px-7 py-5">
