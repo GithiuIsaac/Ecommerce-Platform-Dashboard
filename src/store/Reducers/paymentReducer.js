@@ -35,6 +35,22 @@ export const submit_payment_request = createAsyncThunk(
   }
 );
 
+// Admin - Get all the payment requests
+export const get_payment_requests = createAsyncThunk(
+  "payment/get-payment-requests",
+  async (_, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get("/payment/payment-requests", {
+        withCredentials: true,
+      });
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const paymentReducer = createSlice({
   name: "payment",
   initialState: {
@@ -83,6 +99,9 @@ export const paymentReducer = createSlice({
           state.availableAmount - payload.paymentRequest.amount;
         state.pendingAmount =
           state.pendingAmount + payload.paymentRequest.amount;
+      })
+      .addCase(get_payment_requests.fulfilled, (state, { payload }) => {
+        state.pendingWithdrawals = payload.paymentRequests;
       });
   },
 });
