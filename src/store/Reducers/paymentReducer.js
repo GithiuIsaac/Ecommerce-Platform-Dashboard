@@ -35,7 +35,8 @@ export const submit_payment_request = createAsyncThunk(
   }
 );
 
-// Admin - Get all the payment requests
+// Admin
+// Get all the pending payment requests
 export const get_payment_requests = createAsyncThunk(
   "payment/get-payment-requests",
   async (_, { rejectWithValue, fulfillWithValue }) => {
@@ -43,6 +44,25 @@ export const get_payment_requests = createAsyncThunk(
       const { data } = await api.get("/payment/payment-requests", {
         withCredentials: true,
       });
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+export const confirm_payment_request = createAsyncThunk(
+  "payment/confirm-payment-request",
+  async (paymentId, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.post(
+        "/payment/confirm-request",
+        { paymentId },
+        {
+          withCredentials: true,
+        }
+      );
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
@@ -102,6 +122,22 @@ export const paymentReducer = createSlice({
       })
       .addCase(get_payment_requests.fulfilled, (state, { payload }) => {
         state.pendingWithdrawals = payload.paymentRequests;
+      })
+      .addCase(confirm_payment_request.pending, (state, { payload }) => {
+        state.loader = true;
+      })
+      .addCase(confirm_payment_request.rejected, (state, { payload }) => {
+        state.loader = false;
+        state.errorMessage = payload.error;
+      })
+      .addCase(confirm_payment_request.fulfilled, (state, { payload }) => {
+        // Filter the pendingWithdrawals data to return all the values except that which matches the payment request Id that has been confirmed
+        const updatedPendingWithdrawals = state.pendingWithdrawals.filter(
+          (request) => request._id !== payload.paymentRequest._id
+        );
+        state.pendingWithdrawals = updatedPendingWithdrawals;
+        state.loader = false;
+        state.successMessage = payload.message;
       });
   },
 });

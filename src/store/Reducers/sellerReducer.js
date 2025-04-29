@@ -111,10 +111,8 @@ export const connect_payment_account = createAsyncThunk(
         withCredentials: true,
       });
       window.location.href = url;
-      // return fulfillWithValue(data);
     } catch (error) {
       console.log(error.response.data);
-      // return rejectWithValue(error.response.data);
     }
   }
 );
