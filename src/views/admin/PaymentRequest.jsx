@@ -1,8 +1,13 @@
-import { forwardRef, useEffect } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { FixedSizeList as List } from "react-window";
-import { get_payment_requests } from "../../store/Reducers/paymentReducer";
+import {
+  confirm_payment_request,
+  get_payment_requests,
+  messageClear,
+} from "../../store/Reducers/paymentReducer";
 import moment from "moment";
+import toast from "react-hot-toast";
 
 function handleOnWheel({ deltaY }) {
   console.log("handleOnWheel", deltaY);
@@ -18,13 +23,29 @@ const outerElementType = forwardRef((props, ref) => (
 
 function PaymentRequest() {
   const dispatch = useDispatch();
-  const { successMessage, errorMessage, pendingWithdrawals } = useSelector(
-    (state) => state.payment
-  );
+  const { successMessage, errorMessage, pendingWithdrawals, loader } =
+    useSelector((state) => state.payment);
+  const [paymentId, setPaymentId] = useState("");
 
   useEffect(() => {
     dispatch(get_payment_requests());
   }, []);
+
+  function confirmRequest(id) {
+    setPaymentId(id);
+    dispatch(confirm_payment_request(id));
+  }
+
+  useEffect(() => {
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+    }
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+  }, [successMessage, errorMessage]);
 
   const Row = ({ index, style }) => {
     return (
@@ -44,8 +65,13 @@ function PaymentRequest() {
           {moment(pendingWithdrawals[index]?.createdAt).format("LL")}
         </div>
         <div className="w-[25%] p-2 whitespace-nowrap">
-          <button className="bg-indigo-500 shadow-lg hover:shadow-indigo-500/50 px-3 py-[2px] cursor-pointer text-white rounded-sm text-sm">
-            Confirm
+          <button
+            disabled={loader}
+            onClick={() => confirmRequest(pendingWithdrawals[index]?._id)}
+            className="bg-indigo-500 shadow-lg hover:shadow-indigo-500/50 px-3 py-[2px] cursor-pointer text-white rounded-sm text-sm">
+            {loader && paymentId === pendingWithdrawals[index]?._id
+              ? "Processing..."
+              : "Confirm"}
           </button>
         </div>
       </div>
