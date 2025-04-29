@@ -41,7 +41,7 @@ function Payments() {
 
   const [amount, setAmount] = useState(0);
 
-  const Row = ({ index, style }) => {
+  const PendingRow = ({ index, style }) => {
     return (
       <div
         style={style}
@@ -57,6 +57,27 @@ function Payments() {
         </div>
         <div className="w-[25%] p-2 whitespace-nowrap">
           {moment(pendingWithdrawals[index]?.createdAt).format("LL")}
+        </div>
+      </div>
+    );
+  };
+
+  const SuccessRow = ({ index, style }) => {
+    return (
+      <div
+        style={style}
+        className="flex text-sm text-white font-medium">
+        <div className="w-[25%] p-2 whitespace-nowrap">{index + 1}</div>
+        <div className="w-[25%] p-2 whitespace-nowrap">
+          KES. {successfulWithdrawals[index]?.amount}
+        </div>
+        <div className="w-[25%] p-2 whitespace-nowrap">
+          <span className="py-[1px] px-[5px] bg-slate-300 text-blue-500 rounded-md text-sm">
+            {successfulWithdrawals[index]?.request_status}
+          </span>
+        </div>
+        <div className="w-[25%] p-2 whitespace-nowrap">
+          {moment(successfulWithdrawals[index]?.createdAt).format("LL")}
         </div>
       </div>
     );
@@ -86,7 +107,7 @@ function Payments() {
       dispatch(messageClear());
     }
     if (errorMessage) {
-      toast.success(errorMessage);
+      toast.error(errorMessage);
       dispatch(messageClear());
     }
   }, [successMessage, errorMessage]);
@@ -182,7 +203,7 @@ function Payments() {
                   itemCount={pendingWithdrawals.length}
                   itemSize={35}
                   outerElementType={outerElementType}>
-                  {Row}
+                  {PendingRow}
                 </List>
               }
             </div>
@@ -210,7 +231,7 @@ function Payments() {
                 itemCount={successfulWithdrawals.length}
                 itemSize={35}
                 outerElementType={outerElementType}>
-                {Row}
+                {SuccessRow}
               </List>
             }
           </div>
