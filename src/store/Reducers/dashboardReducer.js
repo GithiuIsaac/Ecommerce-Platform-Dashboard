@@ -10,7 +10,20 @@ export const get_admin_dashboard = createAsyncThunk(
       });
       return fulfillWithValue(data);
     } catch (error) {
-      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
+export const get_seller_dashboard = createAsyncThunk(
+  "dashboard/get-seller-dashboard",
+  async (_, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.get("/dashboard/seller/home", {
+        withCredentials: true,
+      });
+      return fulfillWithValue(data);
+    } catch (error) {
       return rejectWithValue(error.response.data);
     }
   }
@@ -50,6 +63,14 @@ export const dashboardReducer = createSlice({
         state.totalProducts = payload.totalProducts;
         state.totalSellers = payload.totalSellers;
         state.totalOrders = payload.totalOrders;
+        state.recentOrders = payload.recentOrders;
+        state.recentMessages = payload.recentMessages;
+      })
+      .addCase(get_seller_dashboard.fulfilled, (state, { payload }) => {
+        state.totalSalesAmount = payload.totalSalesAmount;
+        state.totalProducts = payload.totalProducts;
+        state.totalOrders = payload.totalOrders;
+        state.pendingOrders = payload.pendingOrders;
         state.recentOrders = payload.recentOrders;
         state.recentMessages = payload.recentMessages;
       });
