@@ -6,8 +6,26 @@ import { FaCartPlus } from "react-icons/fa";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import Chart from "react-apexcharts";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+import { get_seller_dashboard } from "../../store/Reducers/dashboardReducer";
+import moment from "moment";
 
 function SellerDashboard() {
+  const dispatch = useDispatch();
+
+  const {
+    totalSalesAmount,
+    totalProducts,
+    totalOrders,
+    pendingOrders,
+    recentOrders,
+    recentMessages,
+  } = useSelector((state) => state.dashboard);
+
+  useEffect(() => {
+    dispatch(get_seller_dashboard());
+  }, []);
   const state = {
     series: [
       { name: "Orders", data: [23, 34, 45, 56, 76, 34, 23, 76, 87, 78, 94] },
@@ -93,7 +111,13 @@ function SellerDashboard() {
       <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-7">
         <div className="flex justify-between items-center p-5 bg-[#fae8e8] rounded-md gap-3">
           <div className="flex flex-col justify-start items-start text-[#5c5a5a]">
-            <h2 className="text-3xl font-bold">KES. 34,456</h2>
+            <h2 className="text-3xl font-bold">
+              KES.{" "}
+              {new Intl.NumberFormat("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              }).format(totalSalesAmount)}
+            </h2>
             <span className="text-md font-medium">Total Sales</span>
           </div>
           <div className="w-[40px] h-[47px] rounded-full bg-[#fa0305] flex justify-center items-center text-xl">
@@ -103,7 +127,7 @@ function SellerDashboard() {
 
         <div className="flex justify-between items-center p-5 bg-[#fde2ff] rounded-md gap-3">
           <div className="flex flex-col justify-start items-start text-[#5c5a5a]">
-            <h2 className="text-3xl font-bold">50</h2>
+            <h2 className="text-3xl font-bold">{totalProducts}</h2>
             <span className="text-md font-medium">Products</span>
           </div>
           <div className="w-[40px] h-[47px] rounded-full bg-[#760077] flex justify-center items-center text-xl">
@@ -113,7 +137,7 @@ function SellerDashboard() {
 
         <div className="flex justify-between items-center p-5 bg-[#e9feea] rounded-md gap-3">
           <div className="flex flex-col justify-start items-start text-[#5c5a5a]">
-            <h2 className="text-3xl font-bold">10</h2>
+            <h2 className="text-3xl font-bold">{totalOrders}</h2>
             <span className="text-md font-medium">Orders</span>
           </div>
           <div className="w-[40px] h-[47px] rounded-full bg-[#038000] flex justify-center items-center text-xl">
@@ -123,7 +147,7 @@ function SellerDashboard() {
 
         <div className="flex justify-between items-center p-5 bg-[#ecebff] rounded-md gap-3">
           <div className="flex flex-col justify-start items-start text-[#5c5a5a]">
-            <h2 className="text-3xl font-bold">8</h2>
+            <h2 className="text-3xl font-bold">{pendingOrders}</h2>
             <span className="text-md font-medium">Pending Orders</span>
           </div>
           <div className="w-[40px] h-[47px] rounded-full bg-[#0200f8] flex justify-center items-center text-xl">
@@ -145,78 +169,48 @@ function SellerDashboard() {
           </div>
         </div>
 
-        {/* Recent Seller Messages Section */}
+        {/* Recent Customer-Seller Messages Section */}
         <div className="w-full lg:w-5/12 lg:pl-4 mt-6 lg:mt-0">
           <div className="w-full bg-[#6a5fdf] p-4 rounded-md text-[#d0d2d6]">
             <div className="flex justify-between items-center">
               <h2 className="font-semibold text-lg text-[#d0d2d6] pb-0">
                 Recent Customer Messages
               </h2>
-              <Link className="font-semibold text-sm text-[#d0d2d6]">
+              <Link
+                to="chat-customer"
+                className="font-semibold text-sm text-[#d0d2d6]">
                 View All
               </Link>
             </div>
             <div className="flex flex-col gap-2 pt-6 text-[#d0d2d6]">
               <ol className="relative border-1 border-slate-600 ml-4">
-                <li className="mb-3 ml-6">
-                  <div className="flex absolute -left-5 shadow-lg justify-center items-center w-10 h-10 p-[6px] bg-[#4c7fe2] rounded-full z-10">
-                    <img
-                      className="w-full h-full rounded-full shadow-lg"
-                      src="/images/admin.jpg"
-                    />
-                  </div>
-                  <div className="p-3 bg-slate-800 rounded-lg border border-slate-600 shadow-sm">
-                    <div className="flex justify-between items-center mb-2">
-                      <Link className="text-md font-normal">Seller</Link>
-                      <time className="mb-1 text-sm font-normal sm:order-last sm:mb-0">
-                        2 days ago
-                      </time>
+                {recentMessages.map((message, index) => (
+                  <li
+                    key={index}
+                    className="mb-3 ml-6">
+                    <div className="flex absolute -left-5 shadow-lg justify-center items-center w-10 h-10 p-[6px] bg-[#4c7fe2] rounded-full z-10">
+                      <img
+                        className="w-full h-full rounded-full shadow-lg"
+                        src="/images/user.png"
+                      />
                     </div>
-                    <div className="p-2 text-xs font-normal bg-slate-700 rounded-lg border border-slate-800">
-                      How are you?
+                    <div className="p-3 bg-slate-800 rounded-lg border border-slate-600 shadow-sm">
+                      <div className="flex justify-between items-center mb-2">
+                        <Link
+                          to={`chat-customer/${message?.senderId}`}
+                          className="text-md font-normal">
+                          {message?.senderName}
+                        </Link>
+                        <time className="mb-1 text-sm font-normal sm:order-last sm:mb-0">
+                          {moment(message.createdAt).startOf("hour").fromNow()}
+                        </time>
+                      </div>
+                      <div className="p-2 text-xs font-normal bg-slate-700 rounded-lg border border-slate-800">
+                        {message?.message}
+                      </div>
                     </div>
-                  </div>
-                </li>
-
-                <li className="mb-3 ml-6">
-                  <div className="flex absolute -left-5 shadow-lg justify-center items-center w-10 h-10 p-[6px] bg-[#4c7fe2] rounded-full z-10">
-                    <img
-                      className="w-full h-full rounded-full shadow-lg"
-                      src="/images/admin.jpg"
-                    />
-                  </div>
-                  <div className="p-3 bg-slate-800 rounded-lg border border-slate-600 shadow-sm">
-                    <div className="flex justify-between items-center mb-2">
-                      <Link className="text-md font-normal">Admin</Link>
-                      <time className="mb-1 text-sm font-normal sm:order-last sm:mb-0">
-                        2 days ago
-                      </time>
-                    </div>
-                    <div className="p-2 text-xs font-normal bg-slate-700 rounded-lg border border-slate-800">
-                      How are you?
-                    </div>
-                  </div>
-                </li>
-
-                <li className="mb-3 ml-6">
-                  <div className="flex absolute -left-5 shadow-lg justify-center items-center w-10 h-10 p-[6px] bg-[#4c7fe2] rounded-full z-10">
-                    <img
-                      className="w-full h-full rounded-full shadow-lg"
-                      src="/images/admin.jpg"
-                    />
-                  </div>
-                  <div className="p-3 bg-slate-800 rounded-lg border border-slate-600 shadow-sm">
-                    <div className="flex justify-between items-center mb-2">
-                      <Link className="text-md font-normal">Customer</Link>
-                      <time className="mb-1 text-sm font-normal sm:order-last sm:mb-0">
-                        2 days ago
-                      </time>
-                    </div>
-                    <div className="p-2 text-xs font-normal bg-slate-700 rounded-lg border border-slate-800">
-                      How are you?
-                    </div>
-                  </div>
-                </li>
+                  </li>
+                ))}
               </ol>
             </div>
           </div>
@@ -229,7 +223,11 @@ function SellerDashboard() {
           <h2 className="font-semibold text-lg text-[#d0d2d6] pb-3">
             Recent Orders
           </h2>
-          <Link className="font-semibold text-sm text-[#d0d2d6]">View All</Link>
+          <Link
+            to="orders"
+            className="font-semibold text-sm text-[#d0d2d6]">
+            View All
+          </Link>
         </div>
 
         {/* Recent Orders Table */}
@@ -265,32 +263,36 @@ function SellerDashboard() {
               </tr>
             </thead>
             <tbody>
-              {[1, 2, 3, 4, 5].map((data, index) => (
+              {recentOrders.map((order, index) => (
                 <tr key={index}>
                   <td
                     scope="row"
                     className="py-3 px-4 font-medium whitespace-nowrap">
-                    #34344
+                    #{order._id}
                   </td>
                   <td
                     scope="row"
                     className="py-3 px-4 font-medium whitespace-nowrap">
-                    KES. 45,000
+                    KES.{" "}
+                    {new Intl.NumberFormat("en-US", {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    }).format(order.order_price)}
                   </td>
                   <td
                     scope="row"
                     className="py-3 px-4 font-medium whitespace-nowrap">
-                    Pending
+                    {order.payment_status}
                   </td>
                   <td
                     scope="row"
                     className="py-3 px-4 font-medium whitespace-nowrap">
-                    Pending
+                    {order.delivery_status}
                   </td>
                   <td
                     scope="row"
                     className="py-3 px-4 font-medium whitespace-nowrap">
-                    <Link>View</Link>
+                    <Link to={`order/details/${order._id}`}>View</Link>
                   </td>
                 </tr>
               ))}
