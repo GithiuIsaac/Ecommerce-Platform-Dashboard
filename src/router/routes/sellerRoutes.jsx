@@ -15,6 +15,7 @@ const SellerToCustomer = lazy(() =>
 const SellerToAdmin = lazy(() => import("../../views/seller/SellerToAdmin"));
 const Profile = lazy(() => import("../../views/seller/Profile"));
 const EditProduct = lazy(() => import("../../views/seller/EditProduct"));
+const AddBanner = lazy(() => import("../../views/seller/AddBanner"));
 const OrderDetails = lazy(() => import("../../views/seller/OrderDetails"));
 const Pending = lazy(() => import("../../views/Pending"));
 const Inactive = lazy(() => import("../../views/Inactive"));
@@ -51,6 +52,13 @@ const sellerRoutes = [
     path: "/seller/dashboard/edit-product/:productId",
     element: <EditProduct />,
     // Access the Edit Product Dashboard as the seller
+    role: "seller",
+    status: "active",
+  },
+  {
+    path: "/seller/dashboard/add-banner/:productId",
+    element: <AddBanner />,
+    // Access the Add Product Banner Dashboard as the seller
     role: "seller",
     status: "active",
   },

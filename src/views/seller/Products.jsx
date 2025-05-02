@@ -4,7 +4,7 @@ import { MdOutlineDeleteForever } from "react-icons/md";
 import { Link } from "react-router-dom";
 import Pagination from "../Pagination";
 import Search from "../components/Search";
-import { FaEye } from "react-icons/fa";
+import { FaEye, FaImages } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { get_products } from "../../store/Reducers/productReducer";
 
@@ -153,6 +153,12 @@ function Products() {
                         to={`/seller/dashboard/edit-product/${data._id}`}
                         className="p-[6px] bg-yellow-500 rounded hover:shadow-lg hover:shadow-yellow-500/50">
                         <RiEditBoxLine />
+                      </Link>
+                      <Link
+                        // Add Banner image for a product
+                        to={`/seller/dashboard/add-banner/${data._id}`}
+                        className="p-[6px] bg-sky-500 rounded hover:shadow-lg hover:shadow-yellow-500/50">
+                        <FaImages />
                       </Link>
 
                       <Link className="p-[6px] bg-green-500 rounded hover:shadow-lg hover:shadow-green-500/50">
