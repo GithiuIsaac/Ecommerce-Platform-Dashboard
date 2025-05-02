@@ -1,15 +1,13 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import api from "../../api/api";
 
-// Get specific seller details
-export const get_seller = createAsyncThunk(
-  "seller/get-seller",
-  async (sellerId, { rejectWithValue, fulfillWithValue }) => {
+export const add_banner = createAsyncThunk(
+  "banner/add-banner",
+  async (info, { rejectWithValue, fulfillWithValue }) => {
     try {
-      const { data } = await api.get(`/get-seller/${sellerId}`, {
+      const { data } = await api.post("/dashboard/seller/add-banner", info, {
         withCredentials: true,
       });
-      console.log(data);
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
@@ -18,13 +16,17 @@ export const get_seller = createAsyncThunk(
   }
 );
 
-export const add_banner = createAsyncThunk(
-  "banner/add-banner",
-  async (info, { rejectWithValue, fulfillWithValue }) => {
+// Get the existing banner image for a product
+export const get_banner = createAsyncThunk(
+  "banner/get-banner",
+  async (productId, { rejectWithValue, fulfillWithValue }) => {
     try {
-      const { data } = await api.post("/dashboard/seller/add-banner", info, {
-        withCredentials: true,
-      });
+      const { data } = await api.get(
+        `/dashboard/seller/get-banner/${productId}`,
+        {
+          withCredentials: true,
+        }
+      );
       return fulfillWithValue(data);
     } catch (error) {
       // console.log(error.response.data);
@@ -60,8 +62,11 @@ export const bannerReducer = createSlice({
       .addCase(add_banner.fulfilled, (state, { payload }) => {
         state.loader = false;
         state.successMessage = payload.message;
-        state.banner = payload.banner
+        state.banner = payload.banner;
       })
+      .addCase(get_banner.fulfilled, (state, { payload }) => {
+        state.banner = payload.banner;
+      });
   },
 });
 
