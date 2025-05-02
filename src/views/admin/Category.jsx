@@ -12,6 +12,7 @@ import {
   add_category,
   messageClear,
   get_category,
+  update_category,
 } from "../../store/Reducers/categoryReducer";
 import { useDispatch, useSelector } from "react-redux";
 import Search from "../components/Search";
@@ -27,6 +28,8 @@ function Category() {
   const [searchValue, setSearchValue] = useState("");
   const [showOrder, setShowOrder] = useState(false);
   const [showImage, setShowImage] = useState("");
+  const [isEdit, setIsEdit] = useState(false);
+  const [categoryId, setCategoryId] = useState(null);
 
   const [state, setState] = useState({
     category_name: "",
@@ -47,10 +50,14 @@ function Category() {
     }
   }
 
-  function addCategory(e) {
+  function addOrUpdateCategory(e) {
     e.preventDefault();
     // console.log(state);
-    dispatch(add_category(state));
+    if (isEdit) {
+      dispatch(update_category({ categoryId: categoryId, ...state }));
+    } else {
+      dispatch(add_category(state));
+    }
   }
 
   useEffect(() => {
@@ -67,8 +74,10 @@ function Category() {
         image: "",
       });
       setShowImage("");
+      setIsEdit(false);
+      setCategoryId(null);
     }
-  }, [dispatch, errorMessage, successMessage]);
+  }, [errorMessage, successMessage]);
 
   useEffect(() => {
     const obj = {
@@ -78,6 +87,23 @@ function Category() {
     };
     dispatch(get_category(obj));
   }, [searchValue, currentPage, perPage]);
+
+  // Edit Button
+  function categoryEdit(category) {
+    setState({
+      category_name: category.category_name,
+      image: category.image,
+    });
+    setShowImage(category.image);
+    setCategoryId(category._id);
+    setIsEdit(true);
+    setShowOrder(true);
+  }
+
+  // Delete Button
+  function categoryDelete(category) {
+    console.log("Delete Category");
+  }
 
   return (
     <div className="px-2 lg:px-7 pt-5">
@@ -154,11 +180,15 @@ function Category() {
                         scope="row"
                         className="py-1 px-4 font-medium whitespace-nowrap">
                         <div className="flex justify-start items-center gap-4">
-                          <Link className="p-[6px] bg-yellow-500 rounded hover:shadow-lg hover:shadow-yellow-500/50">
+                          <Link
+                            onClick={() => categoryEdit(data)}
+                            className="p-[6px] bg-yellow-500 rounded hover:shadow-lg hover:shadow-yellow-500/50">
                             <RiEditBoxLine />
                           </Link>
 
-                          <Link className="p-[6px] bg-red-500 rounded hover:shadow-lg hover:shadow-red-500/50">
+                          <Link
+                            onClick={() => categoryDelete(data)}
+                            className="p-[6px] bg-red-500 rounded hover:shadow-lg hover:shadow-red-500/50">
                             <MdOutlineDeleteForever />
                           </Link>
                         </div>
@@ -192,7 +222,7 @@ function Category() {
             <div className="bg-[#6a5fdf] h-screen lg:h-auto px-3 py-2 lg:rounded-md text-[#d0d2d6]">
               <div className="flex justify-between items-center mb-4">
                 <h1 className="text-[#d0d2d6] font-semibold text-xl mb-3 mt-2 w-full text-center">
-                  Add Category
+                  {isEdit ? "Edit Category" : "Add Category"}
                 </h1>
 
                 <div
@@ -201,7 +231,8 @@ function Category() {
                   <IoMdCloseCircle />
                 </div>
               </div>
-              <form onSubmit={addCategory}>
+              {/* <form onSubmit={isEdit ? categoryEdit : addCategory}> */}
+              <form onSubmit={addOrUpdateCategory}>
                 <div className="flex flex-col w-full gap-1 mt-2 mb-0">
                   <label
                     className="px-2"
@@ -256,6 +287,8 @@ function Category() {
                           cssOverride={overrideStyle}
                           color="#fff"
                         />
+                      ) : isEdit ? (
+                        "Update Category"
                       ) : (
                         "Add Category"
                       )}
