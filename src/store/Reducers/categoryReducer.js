@@ -42,6 +42,33 @@ export const get_category = createAsyncThunk(
   }
 );
 
+export const update_category = createAsyncThunk(
+  "category/update-category",
+  async (
+    { categoryId, category_name, image },
+    { rejectWithValue, fulfillWithValue }
+  ) => {
+    try {
+      const formData = new FormData();
+      formData.append("category_name", category_name);
+      if (image) {
+        formData.append("image", image);
+      }
+      const { data } = await api.put(
+        `/update-category/${categoryId}`,
+        formData,
+        {
+          withCredentials: true,
+        }
+      );
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const categoryReducer = createSlice({
   name: "category",
   initialState: {
@@ -70,11 +97,24 @@ export const categoryReducer = createSlice({
         state.successMessage = payload.message;
         state.categories = [...state.categories, payload.category];
       })
-
       .addCase(get_category.fulfilled, (state, { payload }) => {
         // Store the totalCategories and categories values in the category state store
         state.totalCategories = payload.totalCategories;
         state.categories = payload.categories;
+      })
+      .addCase(update_category.fulfilled, (state, { payload }) => {
+        state.loader = false;
+        state.successMessage = payload.message;
+        const index = state.categories.findIndex(
+          (cat) => cat._id === payload.category._id
+        );
+        if (index !== -1) {
+          state.categories[index] = payload.category;
+        }
+      })
+      .addCase(update_category.rejected, (state, { payload }) => {
+        state.loader = false;
+        state.errorMessage = payload.error;
       });
   },
 });
