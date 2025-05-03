@@ -132,6 +132,22 @@ function returnRole(token) {
   }
 }
 
+// Change password method
+export const change_password = createAsyncThunk(
+  "auth/change-password",
+  async (info, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const { data } = await api.post("/change-password", info, {
+        withCredentials: true,
+      });
+      return fulfillWithValue(data);
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const logout = createAsyncThunk(
   "auth/logout",
   async ({ navigate, role }, { rejectWithValue, fulfillWithValue }) => {
@@ -169,7 +185,7 @@ export const authReducer = createSlice({
   reducers: {
     messageClear: (state, _) => {
       state.errorMessage = "";
-      // state.successMessage = "";
+      state.successMessage = "";
     },
   },
   extraReducers: (builder) => {
@@ -187,7 +203,6 @@ export const authReducer = createSlice({
         state.token = payload.token;
         state.role = returnRole(payload.token);
       })
-
       .addCase(seller_login.pending, (state, { payload }) => {
         state.loader = true;
       })
@@ -201,7 +216,6 @@ export const authReducer = createSlice({
         state.token = payload.token;
         state.role = returnRole(payload.token);
       })
-
       .addCase(seller_register.pending, (state, { payload }) => {
         state.loader = true;
       })
@@ -215,12 +229,10 @@ export const authReducer = createSlice({
         state.token = payload.token;
         state.role = returnRole(payload.token);
       })
-
       .addCase(get_user_info.fulfilled, (state, { payload }) => {
         state.loader = false;
         state.userInfo = payload.userInfo;
       })
-
       .addCase(add_profile_image.pending, (state, { payload }) => {
         state.loader = true;
       })
@@ -233,7 +245,6 @@ export const authReducer = createSlice({
         state.userInfo = payload.userInfo;
         state.successMessage = payload.message;
       })
-
       .addCase(add_user_profile.pending, (state, { payload }) => {
         state.loader = true;
       })
@@ -244,6 +255,17 @@ export const authReducer = createSlice({
       .addCase(add_user_profile.fulfilled, (state, { payload }) => {
         state.loader = false;
         state.userInfo = payload.userInfo;
+        state.successMessage = payload.message;
+      })
+      .addCase(change_password.pending, (state) => {
+        state.loader = true;
+      })
+      .addCase(change_password.rejected, (state, { payload }) => {
+        state.loader = false;
+        state.errorMessage = payload.error;
+      })
+      .addCase(change_password.fulfilled, (state, { payload }) => {
+        state.loader = false;
         state.successMessage = payload.message;
       });
   },
