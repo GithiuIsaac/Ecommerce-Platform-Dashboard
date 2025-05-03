@@ -7,6 +7,7 @@ import {
   add_profile_image,
   messageClear,
   add_user_profile,
+  change_password,
 } from "../../store/Reducers/authReducer";
 import { PropagateLoader } from "react-spinners";
 import { overrideStyle } from "../../utils/utils";
@@ -49,19 +50,36 @@ function Profile() {
   useEffect(() => {
     if (errorMessage) {
       toast.error(errorMessage);
-      messageClear();
-      // dispatch(messageClear());
+      dispatch(messageClear());
     }
     if (successMessage) {
       toast.success(successMessage);
-      messageClear();
-      // dispatch(messageClear());
+      dispatch(messageClear());
     }
   }, [dispatch, errorMessage, successMessage]);
 
   function addUserInfo(e) {
     e.preventDefault();
     dispatch(add_user_profile(state));
+  }
+
+  // Change password functionality
+  const [pwdData, setPwdData] = useState({
+    seller_email: "",
+    current_password: "",
+    new_password: "",
+  });
+
+  function handlePwdInput(e) {
+    setPwdData({
+      ...pwdData,
+      [e.target.name]: e.target.value,
+    });
+  }
+
+  function updatePassword(e) {
+    e.preventDefault();
+    dispatch(change_password(pwdData));
   }
 
   return (
@@ -234,48 +252,67 @@ function Profile() {
           </div>
         </div>
 
+        {/* Change Password Section */}
         <div className="w-full md:w-6/12">
           <div className="w-full pl-0 md:pl-7 mt-6 md:mt-0">
             <div className="bg-[#6a5fdf] rounded-md text-[#d0d2d6] p-4">
               <h1 className="text-[#d0d2d6] text-lg mb-3 font-semibold">
                 Change Password
               </h1>
-              <form>
+              <form onSubmit={updatePassword}>
                 <div className="flex flex-col w-full gap-1 mb-2">
                   <label htmlFor="seller_email">Email</label>
                   <input
+                    onChange={handlePwdInput}
+                    value={pwdData.seller_email}
                     className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                     type="text"
                     name="seller_email"
                     id="seller_email"
                     placeholder="Seller Email"
+                    required
                   />
                 </div>
 
                 <div className="flex flex-col w-full gap-1 mb-2">
                   <label htmlFor="current_password">Current Password</label>
                   <input
+                    onChange={handlePwdInput}
+                    value={pwdData.current_password}
                     className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                     type="password"
                     name="current_password"
                     id="current_password"
                     placeholder="Current Password"
+                    required
                   />
                 </div>
 
                 <div className="flex flex-col w-full gap-1 mb-2">
                   <label htmlFor="new_password">New Password</label>
                   <input
+                    onChange={handlePwdInput}
+                    value={pwdData.new_password}
                     className="px-4 py-2 focus:border-indigo-200 outline-none bg-[#6a5fdf] border border-slate-700 rounded-md text-[#d0d2d6]"
                     type="password"
                     name="new_password"
                     id="new_password"
                     placeholder="New Password"
+                    required
                   />
                 </div>
                 <div className="flex">
-                  <button className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2">
-                    Change Password
+                  <button
+                    disabled={loader}
+                    className="bg-red-500 hover:shadow-red-500/40 hover:shadow-md text-white rounded-md px-7 py-2 my-2 w-[75%]">
+                    {loader ? (
+                      <PropagateLoader
+                        cssOverride={overrideStyle}
+                        color="#fff"
+                      />
+                    ) : (
+                      "Change Password"
+                    )}
                   </button>
                 </div>
               </form>
