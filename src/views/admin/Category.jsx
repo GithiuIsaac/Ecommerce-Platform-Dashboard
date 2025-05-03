@@ -13,6 +13,7 @@ import {
   messageClear,
   get_category,
   update_category,
+  delete_category,
 } from "../../store/Reducers/categoryReducer";
 import { useDispatch, useSelector } from "react-redux";
 import Search from "../components/Search";
@@ -101,8 +102,10 @@ function Category() {
   }
 
   // Delete Button
-  function categoryDelete(category) {
-    console.log("Delete Category");
+  function categoryDelete(categoryId) {
+    if (window.confirm("Are you sure you want to delete?")) {
+      dispatch(delete_category(categoryId));
+    }
   }
 
   return (
@@ -187,7 +190,7 @@ function Category() {
                           </Link>
 
                           <Link
-                            onClick={() => categoryDelete(data)}
+                            onClick={() => categoryDelete(data._id)}
                             className="p-[6px] bg-red-500 rounded hover:shadow-lg hover:shadow-red-500/50">
                             <MdOutlineDeleteForever />
                           </Link>
