@@ -69,6 +69,19 @@ export const update_category = createAsyncThunk(
   }
 );
 
+export const delete_category = createAsyncThunk(
+  "category/delete-category",
+  async (categoryId, { rejectWithValue }) => {
+    try {
+      const response = await api.delete(`/delete-category/${categoryId}`);
+      return response;
+    } catch (error) {
+      // console.log(error.response.data);
+      return rejectWithValue(error.response.data);
+    }
+  }
+);
+
 export const categoryReducer = createSlice({
   name: "category",
   initialState: {
@@ -81,6 +94,7 @@ export const categoryReducer = createSlice({
   reducers: {
     messageClear: (state, _) => {
       state.errorMessage = "";
+      state.successMessage = "";
     },
   },
   extraReducers: (builder) => {
@@ -115,6 +129,15 @@ export const categoryReducer = createSlice({
       .addCase(update_category.rejected, (state, { payload }) => {
         state.loader = false;
         state.errorMessage = payload.error;
+      })
+      .addCase(delete_category.fulfilled, (state, action) => {
+        state.categories = state.categories.filter(
+          (category) => category._id !== action.meta.arg
+        );
+        state.successMessage = action.payload.data.message;
+      })
+      .addCase(delete_category.rejected, (state, action) => {
+        state.errorMessage = action.payload.data.error;
       });
   },
 });
