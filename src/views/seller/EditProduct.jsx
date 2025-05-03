@@ -74,12 +74,10 @@ function EditProduct() {
         (item) =>
           item.category_name.toLowerCase().indexOf(value.toLowerCase()) > -1
       );
-      console.log(srcValue);
       setAllCategories(srcValue);
     } else {
       // If the search value is empty, return all categories
       setAllCategories(categories);
-      // console.log(allCategories);
     }
   }
 
@@ -97,20 +95,17 @@ function EditProduct() {
           newImage: files[0],
         })
       );
-
-      console.log(img);
-      console.log(files[0]);
     }
   }
 
   // Update the product
   function updateProduct(e) {
     e.preventDefault();
-    console.log("Edit Product");
     const obj = {
       productId: productId,
       product_name: state.product_name,
       description: state.description,
+      category: Category,
       discount: state.discount,
       price: state.price,
       brand: state.brand,
@@ -137,13 +132,11 @@ function EditProduct() {
 
       // setCategory assigns the product category
       setCategory(product.category);
-
       // setShowImage assigns the product image(s)
       // product.images may be undefined when the component first renders,
       // before the product data is fetched
       setShowImage(product.images);
     }
-    // console.log(showImage);
   }, [product]);
 
   // Display the response message on the dash
@@ -153,7 +146,6 @@ function EditProduct() {
       dispatch(messageClear());
     }
     if (successMessage) {
-      console.log(successMessage);
       toast.success(successMessage);
       dispatch(messageClear());
       // There is no need to reset the form fields
@@ -163,7 +155,6 @@ function EditProduct() {
   // Retrieve categories from backend
   useEffect(() => {
     setAllCategories(categories);
-    // console.log(categories);
   }, [categories]);
 
   return (
